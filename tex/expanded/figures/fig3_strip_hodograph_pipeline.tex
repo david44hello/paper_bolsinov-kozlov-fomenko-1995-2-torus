@@ -1,0 +1,59 @@
+\begin{figure}[ht!]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\footnotesize,
+  stepbox/.style={draw=blue!55!black, fill=blue!6, rounded corners=3pt, minimum height=2.05cm, text width=3.10cm, align=center, line width=0.8pt, inner sep=3.5pt}
+]
+
+\node[anchor=west, font=\small\bfseries] at (-6.95, 3.40) {(a) Strip-preserving geometry of the holomorphic difference inverse $\mathcal{I}^{(T)}$ and $\mathcal{I}_{\mathrm{odd}}^{(T)}$ on $H^\infty_{1/10}$};
+
+\fill[blue!6] (-6.0, 0.15) rectangle (7.55, 2.55);
+\fill[green!45!black!26] (-6.0, 0.75) rectangle (7.55, 1.95);
+
+\draw[blue!60!black, densely dashed, line width=0.75pt] (-6.0, 2.55) -- (7.55, 2.55);
+\draw[blue!60!black, densely dashed, line width=0.75pt] (-6.0, 0.15) -- (7.55, 0.15);
+\draw[green!45!black, line width=0.95pt] (-6.0, 1.95) -- (7.55, 1.95);
+\draw[green!45!black, line width=0.95pt] (-6.0, 0.75) -- (7.55, 0.75);
+
+\draw[->, >=Stealth, black, line width=0.7pt] (-6.0, 1.35) -- (7.85, 1.35) node[right, font=\scriptsize] {$\operatorname{Re} z$};
+\draw[->, >=Stealth, black, line width=0.7pt] (-6.0, -0.10) -- (-6.0, 2.95) node[right, font=\scriptsize] {$\operatorname{Im} z$};
+
+\node[left, font=\scriptsize] at (-6.08, 2.55) {$+1$};
+\node[left, font=\scriptsize] at (-6.08, 1.95) {$+1/2$};
+\node[left, font=\scriptsize] at (-6.08, 1.35) {$0$};
+\node[left, font=\scriptsize] at (-6.08, 0.75) {$-1/2$};
+\node[left, font=\scriptsize] at (-6.08, 0.15) {$-1$};
+
+\node[anchor=west, font=\scriptsize, text=blue!65!black] at (-5.78, 2.25) {Input strip $\{|\operatorname{Im} z| < 1\}$: $g, g_A, g_B$ holomorphic ($|\operatorname{Im}(\omega_j\xi_j)| < \sqrt{3}/2 < 1$)};
+\node[anchor=west, font=\scriptsize\bfseries, text=green!38!black] at (-5.78, 1.66) {Working strip $\mathcal{S}_{1/2} = \{|\operatorname{Im} z| < 1/2\}$: zero strip loss under $\mathcal{I}^{(T)}, \mathcal{I}_{\mathrm{odd}}^{(T)}$};
+\node[anchor=west, font=\scriptsize, text=green!30!black] at (-5.78, 1.03) {Symmetric across $\operatorname{Im} z = 0$ (real-valued on $\mathbb{R}$); Cauchy bounds $g'$ on $\mathcal{S}_{1/2}$};
+
+\draw[blue!65!black, densely dashed, line width=0.7pt] (5.45, 1.62) circle (0.48cm);
+\fill[black] (5.45, 1.62) circle (1.8pt);
+\node[font=\tiny, text=black, left=1.5pt] at (5.45, 1.62) {$z$};
+\draw[->, >=Stealth, green!38!black, line width=0.95pt] (5.53, 1.62) -- (6.68, 1.62);
+\fill[green!38!black] (6.76, 1.62) circle (1.8pt);
+\node[font=\tiny, text=green!35!black, above, inner sep=1.2pt] at (6.30, 1.64) {$+T$};
+\node[font=\tiny, text=green!35!black, right=1.5pt, inner sep=1pt] at (6.76, 1.62) {$z{+}T$};
+
+\node[draw=gray!65!black, fill=gray!10, double, double distance=1.0pt, rounded corners=2pt, font=\scriptsize, align=center, inner sep=3pt, line width=0.75pt] at (0.775, -0.38)
+  {Nearest poles of $(1+e^{\pm z/2})^{-1}$ lie at $\operatorname{Im} z = \pm 2\pi$ (far outside $\{|\operatorname{Im} z|<1\}$)};
+
+\node[anchor=west, font=\small\bfseries] at (-6.95, -1.12) {(b) Unfolded linear Tsarev--Goursat--hodograph pipeline (no unknown composition, no small divisors)};
+
+\node[stepbox] (p1) at (-5.15, -2.55) {\textbf{1.\ Profile input}\\Even $g$ (or $g_A,g_B$)\\on $\{|\operatorname{Im} z|<1\}$\\$\tilde R_j=1+\varepsilon g_j(\omega_j\xi_j)$\\[-1pt]{\scriptsize $\omega_j\in\{1,\sqrt{2},\sqrt{3}\}$}};
+\node[stepbox] (p2) at (-1.30, -2.55) {\textbf{2.\ Linear lift}\\Compatible (TS$_d$) lift\\on fixed strip $\mathcal{S}_{1/2}^{(d)}$\\{\scriptsize (Lemma~\ref{lem:lift})}};
+\node[stepbox] (p3) at (2.55, -2.55) {\textbf{3.\ Zero defects}\\$\mathcal{I}_{\mathrm{odd}}^{(T)}$ contraction +\\central inversion\\{\scriptsize (+ $C_3$-cocycle for $n=6$)}};
+\node[stepbox, draw=red!74!black, fill=red!18, line width=1.65pt] (p4) at (6.40, -2.55) {\textbf{\textcolor{red!74!black}{4.\ $C^\omega$ recovery}}\\Invertible diagonal\\Jacobian IFT $\Rightarrow$\\global $(\met_\varepsilon, F_n)\in C^\omega$};
+
+\draw[->, >=Stealth, line width=1.15pt, blue!60!black] (p1.east) -- (p2.west);
+\draw[->, >=Stealth, line width=1.15pt, blue!60!black] (p2.east) -- (p3.west);
+\draw[->, >=Stealth, line width=1.25pt, red!74!black] (p3.east) -- (p4.west);
+
+\end{tikzpicture}%
+}
+\caption{Analytic architecture of the linear Tsarev--Goursat construction. (a)~Working on the fixed half-width strip $\mathcal{S}_{1/2}=\{|\operatorname{Im} z|<1/2\}$ inside the profile strip $\{|\operatorname{Im} z|<1\}$ keeps all rescaled arguments $\omega_j\xi_j$ ($\omega_j\in\{1,\sqrt{2},\sqrt{3}\}$, $|\operatorname{Im}(\omega_j\xi_j)|<\sqrt{3}/2<1$) strictly inside the analyticity domain, giving uniform Cauchy bounds on $g'$ (dashed disk) while horizontal shifts $z\mapsto z+T$ stay inside $\mathcal{S}_{1/2}$ and the nearest poles of $(1+e^{\pm z/2})^{-1}$ sit far away at $\operatorname{Im} z=\pm 2\pi$. On $\mathcal{S}_{1/2}$, $\mathcal{I}^{(T)}$ is a bounded right inverse to $\Delta_T$ on all of $H^\infty_\alpha$, and its odd part $\mathcal{I}_{\mathrm{odd}}^{(T)}$ preserves oddness and inverts $\Delta_T$ on forcing functions satisfying $F(-z-T)=F(z)$ (Lemma~\ref{lem:Iodd}). (b)~Unfolding to hodograph coordinates $(\xi_1,\dots,\xi_d)$ turns the quasilinear PDE into a linear compatible Volterra system whose exact lattice quasiperiodicity (using central inversion for all $n\in\{3,4,6\}$, plus the $C_3$-cocycle identity for $n=6$) and invertible diagonal-Jacobian real-analytic IFT produce global $C^\omega$ counterexamples $(\met_\varepsilon, F_n)$.}
+\label{fig:pipeline}
+\end{figure}

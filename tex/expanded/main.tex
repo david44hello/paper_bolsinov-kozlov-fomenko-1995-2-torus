@@ -1,0 +1,886 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,pdftitle={Expanded Version of "The Bolsinov-Kozlov-Fomenko (1995) conjecture on the 2-torus is false"},pdfauthor={Dave Goel}]{hyperref}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Thex}{\mathbb{T}^2_{\mathrm{hex}}}
+\newcommand{\Tsq}{\mathbb{T}^2_{\mathrm{sq}}}
+\newcommand{\Ghex}{\Gamma_{\mathrm{hex}}}
+\newcommand{\Gsq}{\Gamma_{\mathrm{sq}}}
+\newcommand{\Grhomb}{\Gamma_{\mathrm{rhomb}}}
+\newcommand{\BMB}{B_N^{\mathrm{MB}}}
+\newcommand{\met}{\mathsf{g}}
+\def\isexpanded{1}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\id}{id}
+
+\title{Expanded Version of ``The Bolsinov--Kozlov--Fomenko (1995)\\conjecture on the 2-torus is false''}
+\author{Dave Goel}
+\date{First version: December 2, 2026. This version: December 3, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Goel2026Focused}: \url{https://doi.org/10.5281/zenodo.24770088}
+\end{center}
+
+\begin{abstract}
+A classical conjecture of Bolsinov, Kozlov, and Fomenko (1995), refining Kozlov's conjecture on geodesic flows on the two-dimensional torus $\T^2$, predicts that any Riemannian metric on $\T^2$ admitting a higher-degree polynomial or Bott (Morse--Bott) first integral functionally independent of the kinetic energy $H$ must already admit a linear or quadratic first integral functionally independent of $H$. In the cubic case, later refinements further predicted a Killing vector field. We refute the 1995 conjecture in both the real-analytic ($C^\omega$) and smooth ($C^\infty$) Morse--Bott categories by constructing minimal-degree counterexamples of degrees $n = 3, 4,$ and $6$, and our cubic ($n=3$) construction refutes the cubic Killing-field conjectures in both regularity classes. Specifically, we construct non-flat real-analytic Riemannian metrics on the hexagonal torus ($n=3,6$) and the square torus ($n=4$) whose geodesic flows admit irreducible homogeneous degree-$n$ polynomial first integrals and no nontrivial polynomial integral with $C^1$ coefficients of any lower degree, with critical set on every positive energy surface consisting solely of disjoint non-degenerate Morse--Bott circles. For every integer $N\ge 1$, these constructions yield continuous topological embeddings of $[0,1]^N$ into the space of Riemannian isometry classes under the Gromov--Hausdorff topology. The proof is self-contained and purely analytic, combining a short complex-variable proof of Tsarev semi-Hamiltonian compatibility for every $n\ge 3$ with a linear fixed-strip hodograph inversion. We also develop an independent smooth characteristic-contraction proof producing smooth integrable solutions up to a universal existence amplitude (yielding counterexamples below a profile-dependent threshold), analyze the non-crystallographic degree-$5$ frontier, and report supplementary spectral diagnostics.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+\input{figures/fig1_before_after_survey.tex}
+
+Imagine a particle moving freely along geodesics on a closed curved surface. When does its motion obey an extra conservation law---a polynomial function of momentum that stays constant along every geodesic, functionally independent of the kinetic energy $H$? A landmark topological theorem of Kozlov~\cite{Kozlov1979} proves that no closed orientable surface of genus $g\ge 2$ admits a real-analytic first integral functionally independent of $H$, and Kolokol'tsov~\cite{Kolokoltsov1982} extended this obstruction to smooth metrics with polynomial integrals. Only two closed orientable surfaces remain: the 2-sphere $S^2$ and the 2-torus $\T^2$.
+
+First integrals of degree~$1$ (linear in momentum) correspond to continuous symmetries, namely Killing vector fields; integrals of degree~$2$ (quadratic in momentum) correspond classically to local Liouville separation of variables, classified globally on $S^2$ and $\T^2$ by Kolokol'tsov~\cite{Kolokoltsov1982}. For degrees $n\ge 3$, a striking dichotomy persisted for decades. On the 2-sphere $S^2$, Bolsinov, Kozlov, and Fomenko~\cite{BKF1995} constructed explicit metrics with irreducible cubic and quartic integrals descending from rigid-body dynamics, and Kiyohara~\cite{Kiyohara2001} constructed $C^\infty$ Zoll metrics admitting polynomial integrals of arbitrarily high degree~$k$ (for which Matveev~\cite{Matveev2025} recently proved the absence of nontrivial lower-degree polynomial integrals and polynomial non-superintegrability). On the 2-torus $\T^2$, by contrast, every known Riemannian geodesic flow with a polynomial integral reduced to degree~$1$ or~$2$.
+
+In Section~6 of their 1995 paper~\cite{BKF1995} (attributing the prediction to Kozlov and Fomenko, a prediction endorsed by all three authors on the torus), Bolsinov, Kozlov, and Fomenko (BKF) formulated three conjectures on higher-degree integrable geodesic flows. Their Conjecture~(a) predicts that every Riemannian metric on $\T^2$ whose geodesic flow is integrable by a Bott (Morse--Bott) or polynomial-in-momenta first integral admits a nontrivial linear or quadratic integral. The polynomial case is stated as Conjecture~A in~\cite[\S15.4]{BolsinovFomenko2004} (see also~\cite{Kozlov1996,BolsinovFomenko2000}). The cubic specialization (predicting a Killing vector field, i.e., a linear integral, whenever a cubic integral exists) appears prominently as Conjecture~3.2 of the Royal Society open-problems survey of Bolsinov, Matveev, Miranda, and Tabachnikov (BMMT)~\cite{BMMT2018}, and as Conjecture~10.2.1 of the geodesic open-problems survey of Burns and Matveev~\cite{BurnsMatveev2021}; its real-analytic formulation was emphasized by Matveev and Shevchishin~\cite{MatveevShevchishin2010}. Very recently, Matveev~\cite{Matveev2025} solved the other two Section~6 Bolsinov--Kozlov--Fomenko conjectures---Conjectures~(b) and~(c) on $S^2$ (via Kiyohara's metrics~\cite{Kiyohara2001})---explicitly noting that the existence of irreducible polynomial integrals of degree $n\ge 3$ on a non-flat 2-torus remained completely open.
+
+Strong partial obstructions reinforced the conjecture. Kozlov and Denisova~\cite{KozlovDenisova1994} proved reducibility for geodesic flows whenever the conformal factor $\Lambda$ is a finite trigonometric polynomial (see also~\cite{DenisovaKozlov2000} for reversible potential systems on a flat torus). Bialy and Mironov~\cite{BialyMironov2011a,BialyMironov2011b} reformulated polynomial integrability on $\T^2$ as a semi-Hamiltonian (rich) quasilinear system of hydrodynamic type~\cite{Tsarev1991} and proved that irreducible cubic and quartic integrals on $\T^2$ cannot have elliptic regions (where the characteristic system has a nonreal conjugate eigenvalue pair). Later, Bialy and Mironov~\cite{BialyMironov2015} constructed formal doubly periodic power series in degree~$4$ (with convergence left open), while Agapov, Bialy, and Mironov~\cite{AgapovBialyMironov2017} built single-energy magnetic (non-Riemannian) quadratic examples. Taimanov~\cite{Taimanov2016} surveyed the torus problem in connection with dispersionless soliton limits, and Henheik~\cite{Henheik2025} established deformational rigidity for specified conformal deformations of non-flat Liouville metrics on $\T^2$ preserving rational invariant tori. Yet no global smooth or real-analytic Riemannian counterexample on $\T^2$ of any degree $n\ge 3$ was known.
+
+\subsection{Main results}
+
+We disprove the Bolsinov--Kozlov--Fomenko (1995) conjecture~\cite[\S6(a)]{BKF1995} and Kozlov's polynomial integrability conjecture on $\T^2$ in both the real-analytic ($C^\omega$) and smooth ($C^\infty$) Morse--Bott categories by constructing non-flat real-analytic counterexamples of minimal degrees $n=3, 4,$ and $6$. In particular, our cubic ($n=3$) counterexamples on the hexagonal torus immediately refute Bolsinov--Matveev--Miranda--Tabachnikov (2018) Conjecture~3.2~\cite{BMMT2018} and Burns--Matveev (2021) Conjecture~10.2.1~\cite{BurnsMatveev2021} in both regularity classes. Figure~\ref{fig:before-after} (page~\pageref{fig:before-after}) and Table~\ref{tab:before-after} summarize the status before and after this paper.
+
+To state our three main theorems precisely, we fix notation. Identifying $\R^2\cong\C$ via $(x,y)\mapsto x+iy$ when writing dual frequencies, let $\Ghex := \Z\gamma_1 + \Z\gamma_2$ with $\gamma_1 := (2\pi, \frac{2\pi}{\sqrt{3}})$ and $\gamma_2 := (2\pi, -\frac{2\pi}{\sqrt{3}})$, so $\Thex := \R^2/\Ghex$ has dual lattice $\Ghex^* = \Z + \Z\omega$ ($\omega := e^{i\pi/3} = (\frac{1}{2},\frac{\sqrt{3}}{2})$), and let $\Gsq := (2\pi\Z)^2$, $\Tsq := \R^2/\Gsq$ ($\Gsq^* = \Z^2$). For each integer $N\ge 1$, define the compact $N$-dimensional parameter cube
+\begin{equation}
+\label{eq:BMB}
+\BMB := \Bigl\{\mathbf{c}\in\R^N : c_1 \in \Bigl[\tfrac{1}{4},\tfrac{1}{2}\Bigr],\; c_m \in \Bigl[\tfrac{1}{16 N^3},\tfrac{1}{8 N^3}\Bigr]\ (2\le m\le N)\Bigr\},
+\quad
+g_{\mathbf{c}}(\xi) := \sum_{m=1}^N c_m \cos(m\xi).
+\end{equation}
+For any positive function $\Lambda$ on a torus $\R^2/\Gamma$, the Riemannian metric $\met = \Lambda(x,y)(dx^2 + dy^2)$ has geodesic Hamiltonian $H = \frac{p_1^2 + p_2^2}{2\Lambda(x,y)}$ on $T^*(\R^2/\Gamma)$. A \emph{$C^1$ polynomial first integral} means a polynomial in the momenta $(p_1,p_2)$ with $C^1$ coefficients on $\R^2/\Gamma$ that is constant along every geodesic trajectory (equivalently, $\{H,F\}\equiv 0$ on $T^*(\R^2/\Gamma)$). A first integral $F$ is \emph{Bott (Morse--Bott)} on an isoenergy manifold $\Sigma_E := \{H=E\}$ ($E>0$) if its critical set on $\Sigma_E$ is a disjoint union of smooth embedded submanifolds along which the transverse Hessian of $F|_{\Sigma_E}$ is non-degenerate. Throughout Theorems~\ref{thm:main1}--\ref{thm:main3}, we equip the space of Riemannian isometry classes of compact metric surfaces with the Gromov--Hausdorff topology (a metric, hence Hausdorff, topology in which $C^0$-convergence of positive conformal factors on a fixed torus $\R^2/\Gamma$ implies convergence of the corresponding isometry classes).
+
+\begin{theorem}[Real-analytic Morse--Bott disproof for $n=3$ on $\Thex$]
+\label{thm:main1}
+Fix any even, $2\pi$-periodic, real-valued function $g(\xi)$ extending to a bounded holomorphic function on the strip $\{|\operatorname{Im}\xi|<1\}$ with nonzero first Fourier coefficient $\hat g_1 := \frac{1}{2\pi}\int_0^{2\pi} g(\xi)\cos\xi\,d\xi \neq 0$ (for example, $g(\xi)=\cos\xi$). Then there exists $\varepsilon_*(g)>0$ such that for every $\varepsilon\in(0,\varepsilon_*(g)]$, there exists a strictly positive, $D_6$-invariant real-analytic function $\Lambda_\varepsilon\in C^\omega(\Thex,\R_{>0})$ whose Riemannian metric $\met_\varepsilon = \Lambda_\varepsilon(x,y)(dx^2+dy^2)$ satisfies:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item Its geodesic flow admits a real-analytic ($C^\omega$) homogeneous cubic momentum first integral $F_\varepsilon$ functionally independent of $H_\varepsilon$;
+  \item $\met_\varepsilon$ is non-flat: its Gaussian curvature $K_{\met_\varepsilon}$ takes both strictly positive and strictly negative values on $\Thex$;
+  \item $(\Thex, \met_\varepsilon)$ admits no nonzero Killing vector field (no nontrivial $C^1$ linear first integral); and
+  \item Every $C^1$ polynomial first integral (homogeneous or inhomogeneous) of degree $\le 2$ in the momenta has the form $c_2 H_\varepsilon + c_0$ ($c_2,c_0\in\R$).
+\end{enumerate}
+Moreover, for every integer $N\ge 1$, there exists $\varepsilon_N>0$ such that for every fixed $\varepsilon\in(0,\varepsilon_N]$, applying the construction to $g_{\mathbf{c}}$ ($\mathbf{c}\in\BMB$) yields a continuous topological embedding of $\BMB\cong[0,1]^N$ into the space of Riemannian isometry classes of real-analytic Morse--Bott counterexamples satisfying \textup{(1)--(4)}. On every isoenergy manifold $\Sigma_E := \{H_{\varepsilon,\mathbf{c}}=E\}\cong\T^3$ ($E>0$), the restriction $F_{\varepsilon,\mathbf{c}}|_{\Sigma_E}$ is a Bott (Morse--Bott) integral whose critical set consists of exactly $12$ disjoint real-analytic non-degenerate critical circles $S^1$.
+\end{theorem}
+
+\begin{theorem}[Real-analytic minimal-degree-4 Morse--Bott disproof on $\Tsq$]
+\label{thm:main2}
+Fix any two even, $2\pi$-periodic, real-valued functions $g_A,g_B$ extending to bounded holomorphic functions on $\{|\operatorname{Im}\xi|<1\}$ with $\hat g_{A,1},\hat g_{B,1}\neq 0$ (following the convention of Theorem~\ref{thm:main1}; for example, $g_A=g_B=\cos\xi$). Then there exists $\varepsilon_*(g_A,g_B)>0$ such that for every $\varepsilon\in(0,\varepsilon_*]$, there exists a strictly positive, $D_4$-invariant real-analytic metric $\met_\varepsilon = \Lambda_\varepsilon(x,y)(dx^2+dy^2)$ on $\Tsq$ satisfying:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item Its geodesic flow admits a real-analytic homogeneous quartic (degree~$4$) momentum first integral $F_{4,\varepsilon}$ functionally independent of $H_\varepsilon$;
+  \item $\met_\varepsilon$ is non-flat ($K_{\met_\varepsilon}$ takes both signs); and
+  \item Every $C^1$ polynomial first integral (homogeneous or inhomogeneous) of degree $\le 3$ has the form $c_2 H_\varepsilon + c_0$ ($c_2,c_0\in\R$), ruling out linear, quadratic, and cubic integrals simultaneously.
+\end{enumerate}
+Moreover, for every integer $N\ge 1$, there exists $\varepsilon_N>0$ such that for every fixed $\varepsilon\in(0,\varepsilon_N]$, taking $g_A = g_{\mathbf{c}}$ ($\mathbf{c}\in\BMB$) and $g_B(\xi)=\cos\xi$ embeds $\BMB\cong[0,1]^N$ continuously into the space of Riemannian isometry classes of real-analytic Morse--Bott minimal-degree-$4$ counterexamples on $\Tsq$, each having exactly $16$ disjoint real-analytic non-degenerate critical circles on every $\{H_{\varepsilon,\mathbf{c}}=E\}\cong\T^3$.
+\end{theorem}
+
+\begin{theorem}[Real-analytic minimal-degree-6 Morse--Bott disproof on $\Thex$]
+\label{thm:main3}
+Fix any two even, $2\pi$-periodic, real-valued functions $g_A,g_B$ extending to bounded holomorphic functions on $\{|\operatorname{Im}\xi|<1\}$ with $\hat g_{A,1},\hat g_{B,1}\neq 0$. Then there exists $\varepsilon_*(g_A,g_B)>0$ such that for every $\varepsilon\in(0,\varepsilon_*]$, there exists a strictly positive, $D_6$-invariant real-analytic metric $\met_\varepsilon = \Lambda_\varepsilon(x,y)(dx^2+dy^2)$ on $\Thex$ satisfying:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item Its geodesic flow admits a real-analytic homogeneous sextic (degree~$6$) momentum first integral $F_{6,\varepsilon}$ functionally independent of $H_\varepsilon$;
+  \item $\met_\varepsilon$ is non-flat ($K_{\met_\varepsilon}$ takes both signs); and
+  \item Every $C^1$ polynomial first integral (homogeneous or inhomogeneous) of degree $\le 5$ is a polynomial in $H_\varepsilon$ alone ($c_4 H_\varepsilon^2 + c_2 H_\varepsilon + c_0$), ruling out degrees $1,2,3,4,$ and $5$ simultaneously.
+\end{enumerate}
+Moreover, for every integer $N\ge 1$, there exists $\varepsilon_N>0$ such that for every fixed $\varepsilon\in(0,\varepsilon_N]$, taking $g_A = g_{\mathbf{c}}$ ($\mathbf{c}\in\BMB$) and $g_B(\xi)=\cos\xi$ embeds $\BMB\cong[0,1]^N$ continuously into the space of Riemannian isometry classes of real-analytic Morse--Bott minimal-degree-$6$ counterexamples on $\Thex$, each having exactly $24$ disjoint real-analytic non-degenerate critical circles on every $\{H_{\varepsilon,\mathbf{c}}=E\}\cong\T^3$.
+\end{theorem}
+
+\FloatBarrier
+\begin{table}[ht!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.485\textwidth}@{\hspace{0.03\textwidth}}>{\raggedright\arraybackslash}p{0.485\textwidth}@{}}
+\toprule
+\textbf{Conjecture \& prior status (1995--2026)} & \textbf{Disproof \& new results in this paper} \\
+\midrule
+\textbf{Cubic integrals ($n=3$) on $\T^2$:} Conjectured NONE in both $C^\infty$ and $C^\omega$ categories (BKF 1995~\cite{BKF1995}; Matveev--Shevchishin 2010~\cite{MatveevShevchishin2010}; BMMT 2018 Conj.~3.2~\cite{BMMT2018}; Burns--Matveev 2021 Conj.~10.2.1~\cite{BurnsMatveev2021}; Matveev 2025~\cite{Matveev2025}). Known: finite trigonometric-polynomial $\Lambda$ reduce~\cite{KozlovDenisova1994}; elliptic regions reduce~\cite{BialyMironov2011b}; sphere examples exist~\cite{BKF1995,Kiyohara2001,Matveev2025}. &
+\textbf{DISPROVED (Theorem~\ref{thm:main1}, $n=3$ on $\Thex$):} Continuous embeddings of $[0,1]^N$ ($\forall N\ge 1$) into moduli of pairwise non-isometric, non-flat \emph{real-analytic} ($C^\omega$) metrics admitting an irreducible cubic Morse--Bott integral ($12$ critical circles on every $\{H=E\}\cong\T^3$) and \emph{no nontrivial $C^1$ polynomial integral of degree $1$ or $2$}. \\
+\addlinespace
+\textbf{Quartic integrals ($n=4$) on $\T^2$:} Conjectured NONE; formal doubly periodic power series only (convergence left open; Bialy--Mironov 2015~\cite{BialyMironov2015}); no global smooth or real-analytic Riemannian example excluding degrees $\le 3$ was known. &
+\textbf{DISPROVED (Theorem~\ref{thm:main2}, $n=4$ on $\Tsq$):} Continuous embeddings of $[0,1]^N$ ($\forall N\ge 1$) into moduli of pairwise non-isometric, non-flat $C^\omega$ metrics admitting an irreducible quartic Morse--Bott integral ($16$ critical circles) and \emph{no nontrivial $C^1$ polynomial integral of degree $1,2,$ or $3$}. \\
+\addlinespace
+\textbf{Sextic integrals ($n=6$) on $\T^2$:} Conjectured NONE (Kozlov's conjecture on $\T^2$); no global minimal-degree-$6$ Riemannian example on $\T^2$ was known. &
+\textbf{DISPROVED (Theorem~\ref{thm:main3}, $n=6$ on $\Thex$):} Continuous embeddings of $[0,1]^N$ ($\forall N\ge 1$) into moduli of pairwise non-isometric, non-flat $C^\omega$ metrics admitting an irreducible sextic Morse--Bott integral ($24$ critical circles) and \emph{no nontrivial $C^1$ polynomial integral of degree $1,2,3,4,$ or $5$}. \\
+\addlinespace
+\textbf{Semi-Hamiltonian structure:} Established for polynomial integrals by Bialy--Mironov~\cite{BialyMironov2011a} following Tsarëv~\cite{Tsarev1991}; global periodic analytic inversion remained open. &
+\textbf{Lemmas~\ref{lem:tsarev}, \ref{lem:Iodd}, and~\ref{lem:lift}:} Short complex-variable proof of Tsarev compatibility for \emph{every} $n\ge 3$, paired with an explicit strip-preserving holomorphic difference inverse yielding global periodic $C^\omega$ counterexamples for $n\in\{3,4,6\}$. \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of the prior status of the Bolsinov--Kozlov--Fomenko (1995) and Kozlov conjectures on $\T^2$ with the counterexamples and analytic machinery proved in this paper.}
+\label{tab:before-after}
+\end{table}
+
+Because every real-analytic ($C^\omega$) metric is automatically smooth ($C^\infty$), Theorems~\ref{thm:main1}--\ref{thm:main3} immediately refute all of these conjectures in both regularity classes. In addition, Section~\ref{sec:cinfty} develops an independent smooth ($C^\infty$) characteristic-contraction proof producing smooth integrable metrics for arbitrary normalized even non-analytic $C^\infty$ profiles up to a universal existence amplitude $\varepsilon_0$ independent of higher derivatives (Theorems~\ref{thm:cinfty3}, \ref{thm:cinfty4}, and~\ref{thm:cinfty6}). Section~\ref{sec:n5frontier} gives a flat-background analysis and structural periodicity-obstruction count for the non-crystallographic $n=5$ frontier, and Section~\ref{sec:numerics} reports supplementary spectral diagnostics.
+
+\subsection{Proof overview}
+
+Why do nonlinear waves on a closed torus normally break into shocks, and how do our metrics avoid both shock blow-up and small-divisor divergence? The proof unfolds in four geometric steps:
+
+\emph{1. From integrability to mirror-closed transport characteristics.} Expressing the Poisson-bracket equation $\{H,F_n\}=0$ in terms of the $n$ angular critical values (Riemann invariants) $r_1,\dots,r_n$ of $F_n|_{H=1/2}$ converts integrability into an $n\times n$ strictly hyperbolic quasilinear transport system along $n$ characteristic directions $\theta_1,\dots,\theta_n$ (Lemma~\ref{lem:RI}). On a crystallographic torus ($\Thex$ with $D_6$ for $n=3,6$, or $\Tsq$ with $D_4$ for $n=4$), each characteristic family is paired with orthogonal lattice reflections that reverse its transverse drift across its unperturbed direction (for example, the horizontal drift rate $dx/dy = \cot\theta_1$ for a vertical family) over half a period. Consequently, every characteristic curve of the transport PDE undoes its displacement over each period and closes smoothly without forming shocks (Figure~\ref{fig:characteristics}).
+
+\emph{2. Universal Tsarev compatibility and fixed-strip hodograph linearization.} To construct global \emph{real-analytic} solutions without Nash--Moser iteration or small-divisor estimates, we first give a short complex-variable proof that $\{H,F_n\}=0$ satisfies full Tsarev semi-Hamiltonian compatibility for every degree $n\ge 3$ (Lemma~\ref{lem:tsarev}). Introducing $n$-dimensional hodograph coordinates $\xi=(\xi_1,\dots,\xi_n)$ on the fixed half-width complex strip $\mathcal{S}_{1/2}^{(n)} = \{|\operatorname{Im}\xi_j|<1/2\}$, each characteristic family is represented by its support-function line equation
+\[
+x\cos\varphi_i(\xi) + y\sin\varphi_i(\xi) = \widetilde S_i(\xi) \qquad (i=1,\dots,n),
+\]
+where $\varphi_i = \theta_i \pm \frac{\pi}{2}$ is the normal angle. In these coordinates the nonlinear PDE becomes a \emph{linear}, identically compatible Volterra system~\eqref{eq:TSn} on a constant domain, with zero composition of unknown functions and zero derivative loss (Lemma~\ref{lem:lift}).
+
+\emph{3. Torus periodicity via a strip-preserving difference inverse and zero-defect symmetry.} Enforcing double periodicity on $\R^2/\Gamma$ reduces to choosing odd holomorphic coordinate-axis data $\phi_m(\xi_m)$ solving a period-shift difference equation $\phi_m(\xi_m+T)-\phi_m(\xi_m)=\text{given}$. An explicit bounded operator $\mathcal{I}_{\mathrm{odd}}^{(T)}$ (Lemma~\ref{lem:Iodd}; Figure~\ref{fig:pipeline}) inverts this shift with zero strip shrinkage, yielding a single linear Banach contraction on an exponentially weighted Banach space $H^{\infty,\mathrm{odd}}_{1/10}$ of odd holomorphic functions on $\mathcal{S}_{1/2}$ (Section~\ref{sec:machinery}). Short symmetry arguments---central inversion for $n=3,4,6$, together with a $C_3$-cocycle identity for the double-period axis at $n=6$---then force all lattice periodicity defects to vanish identically on $\mathcal{S}_{1/2}^{(n)}$. (By contrast, at the non-crystallographic degree $n=5$, the absence of full reflection symmetry leaves two residual 1D obstructions unconstrained; Section~\ref{sec:discussion}.)
+
+\emph{4. Real-analytic recovery and dual-lattice Fourier exclusion.} Because the hodograph map $\mathcal{F}_i(x,y;\xi) := x\cos\varphi_i(\xi)+y\sin\varphi_i(\xi)-\widetilde S_i(\xi)$ has identically vanishing off-diagonal derivatives on $\{\mathcal{F}=0\}$, recovering $\xi(x,y)\in C^\omega$ reduces to one application of the real-analytic Implicit Function Theorem on an invertible diagonal Jacobian. Finally, crystallographic symmetry forces the Fourier support of $\Lambda_\varepsilon$ to populate $3$, $4$, or $6$ distinct lines through the origin in the dual lattice (Figure~\ref{fig:fourier}), ruling out flatness and every nontrivial lower-degree polynomial integral via Liouville's theorem and elementary Wirtinger--Parseval elimination.
+
+\input{figures/fig2_characteristic_closure.tex}
+
+\section{Setup, Riemann-invariant equivalence, and universal Tsarev compatibility}
+\label{sec:setup}
+
+Throughout, we identify $\R^2\cong\C$ via $z=x+iy$, write $p=p_1+ip_2$, $\partial_z := \frac{1}{2}(\partial_x - i\partial_y)$, $\partial_{\bar z} := \frac{1}{2}(\partial_x + i\partial_y)$, $\partial_p := \frac{1}{2}(\partial_{p_1} - i\partial_{p_2})$, $\partial_{\bar p} := \frac{1}{2}(\partial_{p_1} + i\partial_{p_2})$, and use the canonical Poisson bracket $\{H,G\} := \nabla_p H\cdot\nabla_x G - \nabla_x H\cdot\nabla_p G$ on $T^*\T^2$. For $H = \frac{p_1^2+p_2^2}{2\Lambda(x,y)}$, direct substitution yields the complex identity
+\begin{equation}
+\label{eq:PB}
+\Lambda^2\{H,G\} = \Lambda(p\partial_z + \bar p\partial_{\bar z})G + |p|^2(\Lambda_{\bar z}\partial_p + \Lambda_z\partial_{\bar p})G.
+\end{equation}
+
+\subsection{Hexagonal and square lattice duality}
+
+For any full-rank lattice $\Gamma\subset\R^2$, we define its dual lattice by $\Gamma^* := \{k\in\R^2 : k\cdot\gamma \in 2\pi\Z\text{ for all }\gamma\in\Gamma\}$ and the area-normalized Fourier coefficients of $f\in L^1(\R^2/\Gamma)$ by
+\[
+\widehat{f}(k) := \frac{1}{|\R^2/\Gamma|} \int_{\R^2/\Gamma} f(x,y)\,e^{-i k\cdot(x,y)}\,dx\,dy \qquad (k\in\Gamma^*),
+\]
+so that $f(x,y) = \sum_{k\in\Gamma^*}\widehat{f}(k)\,e^{i k\cdot(x,y)}$ whenever $f\in C^2(\R^2/\Gamma)$. For $\Ghex = \Z\gamma_1 + \Z\gamma_2$ with $\gamma_1=(2\pi,\frac{2\pi}{\sqrt{3}})$ and $\gamma_2=(2\pi,-\frac{2\pi}{\sqrt{3}})$, set $\omega := e^{i\pi/3} = (\frac{1}{2},\frac{\sqrt{3}}{2})$. Since $(1,0)\cdot\gamma_1 = (1,0)\cdot\gamma_2 = \omega\cdot\gamma_1 = 2\pi$, $\omega\cdot\gamma_2=0$, and $\det(\gamma_1,\gamma_2)\det((1,0),\omega)=-(2\pi)^2$, the exact dual lattice is $\Ghex^* = \Z\cdot(1,0) + \Z\cdot\omega$. Counterclockwise rotations $R_{120^\circ}$ and $R_{240^\circ}$ satisfy $R_{120^\circ}(\gamma_1)=-\gamma_2$ and $R_{120^\circ}(\gamma_2)=\gamma_1-\gamma_2=(0,\frac{4\pi}{\sqrt{3}})\in\Ghex$; together with the reflections $S_x(x,y)=(-x,y)$ and $S_y(x,y)=(x,-y)$ (whose product $S_x\circ S_y = -I$ combines with $R_{240^\circ}$ to yield $R_{60^\circ} = -R_{240^\circ}$), the order-$12$ dihedral group $D_6$ preserves both $\Ghex$ and $\Ghex^*$, whose shortest nonzero vectors in $\Ghex$ have length $\frac{4\pi}{\sqrt{3}}$. Similarly, for $\Gsq=(2\pi\Z)^2$ ($\Gsq^*=\Z^2$), $D_4 = \langle S_y, S_{xy}\rangle$ ($S_{xy}(x,y)=(y,x)$) preserves $\Gsq$ and $\Gsq^*$, with shortest nonzero vectors $(\pm 2\pi,0),(0,\pm 2\pi)$ of length $2\pi$.
+
+\subsection{Universal Riemann-invariant equivalence}
+
+\begin{lemma}[Universal Riemann-invariant equivalence]
+\label{lem:RI}
+Let $n\ge 2$, let $\Gamma\subset\R^2$ be a full-rank lattice, let $\met=\Lambda(x,y)(dx^2+dy^2)$ with $\Lambda\in C^1(\R^2/\Gamma,\R_{>0})$, and let
+\[
+F_n(x,y,p_1,p_2) = F_n^{(0)}(p_1,p_2) + (p_1^2+p_2^2)\,Q_{n-2}(x,y,p_1,p_2)
+\]
+be a $C^1$ homogeneous degree-$n$ momentum polynomial, where $F_n^{(0)}$ is a constant-coefficient binary form not divisible by $p_1^2+p_2^2$ and $Q_{n-2}$ is homogeneous of degree $n-2$ with $C^1(\R^2/\Gamma)$ coefficients. Write $F_n|_{H=1/2} = \Lambda^{n/2} g_n(x,y,\theta)$ in polar coordinates $p=\sqrt{\Lambda}(\cos\theta,\sin\theta)$. Suppose $\theta\mapsto g_n(x,y,\theta)$ admits $n$ globally single-valued continuous critical-angle branches $\theta_1,\dots,\theta_n : \R^2/\Gamma \to \R/2\pi\Z$ that are pairwise distinct modulo $\pi$ and non-degenerate ($\partial_\theta^2 g_n(x,y,\theta_i)\neq 0$) everywhere, and set
+\[
+r_i(x,y) := \Lambda(x,y)^{n/2}\,g_n\bigl(x,y,\theta_i(x,y)\bigr) \qquad (i=1,\dots,n).
+\]
+Then $\theta_i\in C^1(\R^2/\Gamma,\R/2\pi\Z)$, $r_i\in C^1(\R^2/\Gamma)$, and the pointwise $1$-jet equivalence holds at each $(x,y)\in\R^2/\Gamma$ separately: $\{H,F_n\}(x,y,p)=0$ for all $p\in\R^2$ if and only if
+\begin{equation}
+\label{eq:RIn}
+\cos\theta_i(x,y)\,\frac{\partial r_i}{\partial x}(x,y) + \sin\theta_i(x,y)\,\frac{\partial r_i}{\partial y}(x,y) = 0 \qquad (i=1,\dots,n).
+\end{equation}
+In particular, $\{H,F_n\}\equiv 0$ on $T^*(\R^2/\Gamma)$ if and only if~\eqref{eq:RIn} holds everywhere on $\R^2/\Gamma$.
+\end{lemma}
+
+\begin{proof}
+Since $\partial_\theta g_n(x,y,\theta_i)=0$ and $\partial_\theta^2 g_n(x,y,\theta_i)\neq 0$, the local Implicit Function Theorem implies each globally defined branch $\theta_i$ is $C^1$, so $p^{(i)}:=\sqrt{\Lambda}(\cos\theta_i,\sin\theta_i)$ and $r_i=F_n(x,y,p^{(i)})$ are globally single-valued $C^1$ functions on $\R^2/\Gamma$. Because $\theta_i$ is a critical point of $p\mapsto F_n(x,y,p)$ on $|p|^2=\Lambda$, $\nabla_p F_n(x,y,p^{(i)})$ is parallel to $p^{(i)}$. By Euler's homogeneous function theorem ($p^{(i)}\cdot\nabla_p F_n = n F_n$) and $|p^{(i)}|^2=\Lambda$, we obtain $\nabla_p F_n(x,y,p^{(i)}) = \frac{n F_n(x,y,p^{(i)})}{\Lambda} p^{(i)}$. Setting $v^{(i)}:=\nabla_p H(x,y,p^{(i)}) = p^{(i)}/\Lambda = \Lambda^{-1/2}(\cos\theta_i,\sin\theta_i)$ and differentiating $|p^{(i)}|^2=\Lambda$ along $v^{(i)}$ gives $p^{(i)}\cdot(v^{(i)}\cdot\nabla_x p^{(i)}) = \frac{1}{2} v^{(i)}\cdot\nabla_x\Lambda$, whence
+\[
+\nabla_p F_n\cdot(v^{(i)}\cdot\nabla_x p^{(i)})
+= \frac{n F_n}{2\Lambda}\Bigl(\frac{p^{(i)}}{\Lambda}\cdot\nabla_x\Lambda\Bigr)
+= \nabla_p F_n\cdot\Bigl(\frac{\nabla_x\Lambda}{2\Lambda}\Bigr)
+= -\nabla_p F_n\cdot\nabla_x H(x,y,p^{(i)}).
+\]
+By the chain rule, $v^{(i)}\cdot\nabla_x r_i = v^{(i)}\cdot\nabla_x F_n + \nabla_p F_n\cdot(v^{(i)}\cdot\nabla_x p^{(i)}) = \{H,F_n\}(x,y,p^{(i)})$. Because $F_n^{(0)}$ has constant coefficients, $\nabla_x F_n = (p_1^2+p_2^2)\nabla_x Q_{n-2}$ and $\nabla_x H = -\frac{p_1^2+p_2^2}{2\Lambda^2}\nabla_x\Lambda$, so
+\[
+P_{n-1}(x,y,p_1,p_2) := \frac{2\Lambda^2\{H,F_n\}}{p_1^2+p_2^2} = 2\Lambda(p_1 Q_{n-2,x}+p_2 Q_{n-2,y}) + (\Lambda_x F_{n,p_1}+\Lambda_y F_{n,p_2})
+\]
+is a homogeneous binary form of degree $n-1$ in $(p_1,p_2)$. A nonzero binary form of degree $n-1$ has at most $n-1$ roots in $\R\mathbb{P}^1$; hence, at each point $(x,y)$ separately, $P_{n-1}(x,y,\cdot)$ vanishes identically if and only if it vanishes along the $n$ pairwise non-collinear directions $p^{(1)},\dots,p^{(n)}$, which is precisely~\eqref{eq:RIn}.
+\end{proof}
+
+\subsection{Universal all-degrees Tsarev compatibility}
+
+The semi-Hamiltonian (rich) structure of polynomial integrals on $\T^2$ was established earlier by Bialy and Mironov~\cite{BialyMironov2011a} in the framework of Tsarëv~\cite{Tsarev1991}. We give a short, coordinate-free complex proof valid for every degree $n\ge 3$ that yields directly the compatible linear support-function system~\eqref{eq:TSn} (representing the characteristic lines $x\cos\varphi_i + y\sin\varphi_i = \widetilde S_i(\xi)$) used throughout Sections~\ref{sec:machinery}--\ref{sec:n6}.
+
+\begin{lemma}[Universal all-degrees Tsarev compatibility]
+\label{lem:tsarev}
+Let $n\ge 3$ and consider a homogeneous degree-$n$ momentum polynomial in normal form
+\[
+F_n(x,y,p_1,p_2) = \operatorname{Re}(c\,p^n) + |p|^2\operatorname{Re}\bigl(A(x,y)\,p^{n-2}\bigr) + |p|^4 Q_{n-4}(x,y,p_1,p_2),
+\]
+where $c\in\C\setminus\{0\}$ is constant, $A(x,y)\in\C$, and $Q_{n-4}$ is homogeneous of degree $n-4$ (zero for $n=3$). Suppose on a connected open neighborhood $Q_{\delta_0}\subset\R^n$ of a regular base point in the $n$-dimensional parameter space of coefficients of $(\Lambda,Q_{n-2})$ ($1$ real parameter for $\Lambda$ plus $n-1$ real coefficients for the degree-$(n-2)$ binary form $Q_{n-2}:=\operatorname{Re}(A p^{n-2})+|p|^2 Q_{n-4}$) that the signed Riemann invariants $\tilde R=(\tilde R_1,\dots,\tilde R_n)$ ($\tilde R_i := \pm r_i$ with fixed signs) form real-analytic local coordinates with pairwise distinct (modulo $\pi$) critical angles $\theta_1(\tilde R),\dots,\theta_n(\tilde R)\in\R/2\pi\Z$ and $\partial_{\tilde R_i}\Lambda\neq 0$ for all $i=1,\dots,n$. Let $Q_{\delta_0}^{\C}\subset\C^n$ be a complexified polydisk neighborhood of $Q_{\delta_0}$ on which the $\theta_i(\tilde R)$ extend holomorphically with $\sin(\theta_j-\theta_i)\neq 0$ ($i\neq j$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item For any constant $\theta_0\in\R$ with $\sin(\theta_i(\tilde R)-\theta_0)\neq 0$ on $Q_{\delta_0}^{\C}$ (which always exists after shrinking $Q_{\delta_0}^{\C}$, since $\{\theta_i\bmod\pi\}$ is finite at the base point), setting $\mu_i(\tilde R) := \cot(\theta_i(\tilde R)-\theta_0)$ and $\beta_{ij}(\tilde R) := \frac{\partial_{\tilde R_j}\mu_i}{\mu_j-\mu_i}$ ($i\neq j$), every triple of distinct indices $(i,j,k)\in\{1,\dots,n\}^3$ and all $\tilde R\in Q_{\delta_0}^{\C}$ satisfy
+  \begin{equation}
+  \label{eq:TCn}
+  \partial_{\tilde R_k}\beta_{ij} = \partial_{\tilde R_j}\beta_{ik} = \beta_{ij}\beta_{jk} + \beta_{ik}\beta_{kj} - \beta_{ij}\beta_{ik}.
+  \end{equation}
+  \item Consequently (independently of $\theta_0$), for any choice of real-analytic normal angles $\varphi_i(\tilde R) = \theta_i(\tilde R)\pm\frac{\pi}{2}$ (with fixed signs) and any holomorphic unfolding $\tilde R_j = \tilde R_j(\xi_j)$ depending only on $\xi_j$, setting $\Gamma_{ij}(\xi) := \frac{\partial_{\xi_j}\varphi_i(\xi)}{\sin(\varphi_j(\xi)-\varphi_i(\xi))}$ and $c_{ij}(\xi) := \cos(\varphi_j(\xi)-\varphi_i(\xi))$, the $n$-dimensional linear support-function system
+  \begin{equation}
+  \label{eq:TSn}
+  \frac{\partial\widetilde S_i}{\partial\xi_j} = \Gamma_{ij}(\xi)\bigl(\widetilde S_j - c_{ij}(\xi)\widetilde S_i\bigr) \qquad (i\neq j\in\{1,\dots,n\})
+  \end{equation}
+  is identically compatible: the mixed partials $\partial_{\xi_k}(\partial_{\xi_j}\widetilde S_i) - \partial_{\xi_j}(\partial_{\xi_k}\widetilde S_i)$ vanish identically as linear combinations of $(\widetilde S_1,\dots,\widetilde S_n)$ modulo~\eqref{eq:TSn}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Rescaling $F_n$ by $|c|^{-1}$ multiplies every $r_i$ by $|c|^{-1}$, and applying the cotangent lift of a constant rotation of $(x,y)$ shifts all angles $\theta_i,\varphi_i,\theta_0$ by the same constant, leaving all angle differences, $\Gamma_{ij}$, $c_{ij}$, and~\eqref{eq:TCn}--\eqref{eq:TSn} unchanged; thus we may normalize $c=1$. Write $F_n = \frac{1}{2}(p^n+\bar p^n) + \frac{1}{2} p\bar p(A p^{n-2}+\bar A\bar p^{n-2}) + p^2\bar p^2 Q_{n-4}$. For $n\ge 3$, every term in~\eqref{eq:PB} coming from $p^2\bar p^2 Q_{n-4}$ or $\bar A p\bar p^{n-1}$ is divisible by $\bar p^2$, so the exact coefficient of $p^n\bar p$ in $\Lambda^2\{H,F_n\}=0$ is $\frac{1}{2}[\partial_z(\Lambda A) + n\,\partial_{\bar z}\Lambda]=0$. Writing $\Lambda A = U+iV$ and setting $P:=n\Lambda+U$, $Q:=V$, $R:=n\Lambda-U$ (so $P+R\equiv 2n\Lambda$), the real and imaginary parts of $2[\partial_z(\Lambda A)+n\,\partial_{\bar z}\Lambda]=0$ yield the paired conservation laws (cf.~\cite{BialyMironov2011a,BialyMironov2015})
+\[
+P_x + Q_y = 0, \qquad Q_x + R_y = 0, \qquad P + R \equiv 2n\Lambda.
+\]
+At any $\tilde R\in Q_{\delta_0}$ and fixed $i\in\{1,\dots,n\}$, evaluate the algebraic $1$-jet $(\tilde R_i)_x = \sin\theta_i$, $(\tilde R_i)_y = -\cos\theta_i$, $\nabla\tilde R_j = 0$ ($j\neq i$) (realized locally by a smooth $Q_{\delta_0}$-valued map on $\R^2/\Gamma$). Since~\eqref{eq:RIn} holds pointwise, Lemma~\ref{lem:RI} forces $\{H,F_n\}=0$ at that point, hence $P_i\sin\theta_i = Q_i\cos\theta_i$ and $Q_i\sin\theta_i = R_i\cos\theta_i$ (where $P_i:=\partial_{\tilde R_i}P$, etc.). With $\rho_i := P_i+R_i = 2n\,\partial_{\tilde R_i}\Lambda \neq 0$, this forces $(P_i,Q_i,R_i)=\rho_i(\cos^2\theta_i,\cos\theta_i\sin\theta_i,\sin^2\theta_i)$ for all $\theta_i$ (including horizontal and vertical directions).
+
+Thus $P_i - R_i + 2iQ_i = \rho_i e^{2i\theta_i}$. Cross-differentiating $\partial_j(\rho_i e^{2i\theta_i}) = \partial_i(\rho_j e^{2i\theta_j})$ with $\rho_{ij}:=\partial_j\rho_i=\partial_i\rho_j$ gives
+\[
+\rho_{ij}\bigl(e^{2i\theta_i}-e^{2i\theta_j}\bigr) + 2i\rho_i(\partial_j\theta_i)e^{2i\theta_i} - 2i\rho_j(\partial_i\theta_j)e^{2i\theta_j} = 0.
+\]
+Multiplying by $\frac{1}{2i}e^{-i(\theta_i+\theta_j)}$ and separating imaginary and real parts (using $\sin(\theta_j-\theta_i)\neq 0$ and constancy of the sign of $\rho_i$ on connected $Q_{\delta_0}$) yields $\rho_i\partial_j\theta_i = -\rho_j\partial_i\theta_j$ and $\partial_j\ln|\rho_i| = 2\cot(\theta_j-\theta_i)\partial_j\theta_i$. Expanding $\sin(\theta_j-\theta_0)=\sin((\theta_j-\theta_i)+(\theta_i-\theta_0))$ gives
+\begin{align*}
+\beta_{ij}
+&= \frac{\partial_j\mu_i}{\mu_j-\mu_i}
+= \frac{\sin(\theta_j-\theta_0)}{\sin(\theta_i-\theta_0)\sin(\theta_j-\theta_i)}\,\partial_j\theta_i \\
+&= \bigl(\cot(\theta_i-\theta_0)+\cot(\theta_j-\theta_i)\bigr)\,\partial_j\theta_i
+= \frac{1}{2}\partial_j\ln\bigl(|\rho_i|\sin^2(\theta_i-\theta_0)\bigr),
+\end{align*}
+so $\partial_k\beta_{ij}=\partial_j\beta_{ik}$. Equating $\partial_k(\partial_j\mu_i)=\partial_j(\partial_k\mu_i)$ on $\partial_j\mu_i=\beta_{ij}(\mu_j-\mu_i)$ and dividing by $\mu_j-\mu_k\neq 0$ gives~\eqref{eq:TCn} on $Q_{\delta_0}$ and by analytic continuation on $Q_{\delta_0}^{\C}$, proving~(1).
+
+For~(2), differentiating $\partial_j W_i=\beta_{ij}(W_j-W_i)$ shows its mixed partials commute identically modulo~\eqref{eq:TCn}. Writing $\varphi_i = \theta_i + s_i\frac{\pi}{2}$ ($s_i\in\{\pm 1\}$) gives $\sin(\varphi_j-\varphi_i)=s_i s_j\sin(\theta_j-\theta_i)$ and $\cos(\varphi_j-\varphi_i)=s_i s_j\cos(\theta_j-\theta_i)$, so the invertible diagonal rescaling $\widetilde S_i := s_i\sin(\theta_i-\theta_0)W_i$ converts $\partial_{\tilde R_j}W_i=\beta_{ij}(W_j-W_i)$ identically into~\eqref{eq:TSn} (since $\cos(\theta_i-\theta_0)\sin(\theta_j-\theta_i)-\sin(\theta_j-\theta_0)=-\cos(\theta_j-\theta_i)\sin(\theta_i-\theta_0)$), which is independent of $\theta_0$ and hence holds globally on $Q_{\delta_0}^{\C}$ by analytic continuation. Finally, composition with $\tilde R_j=\tilde R_j(\xi_j)$ multiplies both sides by $\tilde R_j'(\xi_j)$ without division.
+\end{proof}
+
+\subsection{General reduction-exclusion and isometry invariant}
+
+\begin{theorem}[Reduction-exclusion for degrees $\le 2$ and isometry invariant]
+\label{thm:exclusion}
+Let $\Gamma\subset\R^2$ be a full-rank lattice and let $\Lambda\in C^2(\R^2/\Gamma,\R_{>0})$ be non-constant whose Fourier support $\supp(\hat\Lambda)\subset\Gamma^*$ contains three nonzero vectors lying on three distinct lines through the origin. Let $\met=\Lambda(dx^2+dy^2)$ and $H=\frac{p_1^2+p_2^2}{2\Lambda}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item The Gaussian curvature $K_{\met} = -\frac{\Delta\log\Lambda}{2\Lambda}$ is not identically zero and takes both strictly positive and strictly negative values on $\R^2/\Gamma$;
+  \item There is no nonzero $C^1$ first integral linear in the momenta (no nonzero Killing field);
+  \item Every $C^1$ polynomial first integral (homogeneous or inhomogeneous) of degree $\le 2$ has the form $c_2 H + c_0$ ($c_2,c_0\in\R$);
+  \item Any homogeneous degree-$n$ integral $F_n = \operatorname{Re}(c\,p^n)+|p|^2 Q_{n-2}$ ($c\neq 0$, $n\ge 3$) is functionally independent of $H$ on every energy surface $H=E>0$ ($dH\wedge dF_n\neq 0$ on a dense open subset of $\{H=E\}$); and
+  \item If $\Gamma=\Ghex$ or $\Gsq$, let $\Aut(\Gamma) := \{A\in O(2) : A\Gamma=\Gamma\}$ denote its orthogonal symmetry group ($D_6$ for $\Ghex$ and $D_4$ for $\Gsq$). If $\phi : (\R^2/\Gamma,\Lambda_1|dz|^2)\to(\R^2/\Gamma,\Lambda_2|dz|^2)$ is a Riemannian isometry between two $\Aut(\Gamma)$-invariant conformal metrics, then $|\widehat{\Lambda_1}(k)| = |\widehat{\Lambda_2}(k)|$ for all $k\in\Gamma^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~If $\Delta\log\Lambda\equiv 0$, integrating $(\log\Lambda)\Delta\log\Lambda$ by parts forces $\nabla\log\Lambda\equiv 0$, contradiction; since $\int_{\R^2/\Gamma}\Delta\log\Lambda\,dx\,dy=0$, $K_{\met}$ takes both signs.
+
+(2)~For $F_1=\frac{1}{2}(Bp+\bar B\bar p)$, the $p^2$-coefficient of~\eqref{eq:PB} is $\frac{1}{2}\Lambda(\partial_z B)p^2=0$, so $\bar B$ is holomorphic on compact $\C/\Gamma$ and hence constant ($B\equiv B_0$) by Liouville's theorem. If $B_0\neq 0$, rotating orthogonal coordinates $(x,y)\mapsto(\tilde u,\tilde v)$ so $F_1=|B_0|p_{\tilde u}$ forces $\Lambda_{\tilde u}\equiv 0$, whence $(k\cdot e_{\tilde u})\hat\Lambda(k)=0$ for all $k\in\Gamma^*$, confining $\supp(\hat\Lambda)$ to the single line $e_{\tilde u}^\perp$, a contradiction.
+
+(3)~Since $\{H,\cdot\}$ raises momentum degree by $+1$, $F=F_2+F_1+F_0$ separates into $\{H,F_j\}\equiv 0$, giving $F_0\equiv c_0$ and $F_1\equiv 0$. Write $F_2 = \frac{1}{2}(Bp^2+\bar B\bar p^2)+2\psi H$. The $p^3$-coefficient of~\eqref{eq:PB} gives $\partial_z B\equiv 0$, so $B\equiv B_0$ is constant by Liouville's theorem. If $B_0=0$, $2H\{H,\psi\}\equiv 0$ forces $\psi\equiv\frac{1}{2}c_2$. If $B_0\neq 0$, rescaling and rotating gives $F_2=\frac{1}{2}(p_{\tilde u}^2-p_{\tilde v}^2)+2\psi H$, and $\{H,F_2\}\equiv 0$ yields $\Lambda_{\tilde u}+2\psi_{\tilde u}\equiv 0$ and $-\Lambda_{\tilde v}+2\psi_{\tilde v}\equiv 0$. Multiplying by $e^{-ik\cdot(x,y)}$, integrating by parts (valid for $\psi\in C^1$), and eliminating $\hat\psi(k)$ forces $(k\cdot e_{\tilde u})(k\cdot e_{\tilde v})\hat\Lambda(k)=0$ for all $k\in\Gamma^*$, confining $\supp(\hat\Lambda)$ to the union of two orthogonal lines $\R e_{\tilde u}\cup\R e_{\tilde v}$, contradicting the three-distinct-lines hypothesis.
+
+(4)~On each fiber circle of $\{H=E>0\}$, $F_n|_{H=E} = (2E\Lambda)^{n/2}[\operatorname{Re}(c\,e^{in\theta}) + \text{harmonics of order }\le n-2]$ is a trigonometric polynomial of exact degree $n$ in $\theta$, so $\partial_\theta(F_n|_{H=E})\not\equiv 0$ has at most $2n$ zeros per fiber; hence $dH\wedge dF_n\neq 0$ on a dense open subset of $\{H=E\}$.
+
+(5)~Any isometry $\phi$ is conformal or anti-conformal; composing with $z\mapsto\bar z$ if orientation-reversing (which preserves $\Gamma$, $|dz|^2$, and $\Lambda_1$), its holomorphic lift $\tilde\phi:\C\to\C$ has $\Gamma$-periodic entire derivative $\tilde\phi'$, so $\tilde\phi(z)=\alpha z+\beta$. Bijectivity of $\phi$ gives $\alpha\Gamma=\Gamma$, so permuting shortest nonzero lattice vectors forces $|\alpha|=1$. Thus $\phi(z)=\sigma(z)+\beta$ with $\sigma\in\Aut(\Gamma)$ and $\Lambda_2(\sigma(z)+\beta)=\Lambda_1(z)$. Changing variables in the Fourier integral and using $\Aut(\Gamma)$-invariance of $\Lambda_2$ gives $\widehat{\Lambda_1}(k)=e^{i(\sigma k)\cdot\beta}\widehat{\Lambda_2}(k)$, hence $|\widehat{\Lambda_1}(k)|=|\widehat{\Lambda_2}(k)|$ for all $k\in\Gamma^*$.
+\end{proof}
+
+\section{Unified linear Tsarev--Goursat machinery on the half-width strip}
+\label{sec:machinery}
+
+Fix the exponential weight $\alpha := \frac{1}{10}$. Let $H^\infty_\alpha$ be the Banach space of holomorphic functions $F : \{|\operatorname{Im} z|<\frac{1}{2}\}\to\C$ that are real-valued on $\R$ ($\overline{F(\bar z)}=F(z)$) with finite norm
+\[
+\|F\|_\alpha := \sup_{|\operatorname{Im} z|<1/2} e^{-\alpha|\operatorname{Re} z|}|F(z)| < \infty,
+\]
+and let $H^{\infty,\mathrm{odd}}_\alpha := \{\phi\in H^\infty_\alpha : \phi(-z)=-\phi(z)\}$. Note that $\phi_0(z):=z$ belongs to $H^{\infty,\mathrm{odd}}_\alpha$ with $\|\phi_0\|_\alpha = \sup_{x\ge 0,|y|<1/2} e^{-x/10}\sqrt{x^2+y^2} < 12$.
+
+\input{figures/fig3_strip_hodograph_pipeline.tex}
+
+\begin{lemma}[Explicit zero-strip-loss holomorphic inverse to $\Delta_T$ on $H^\infty_\alpha$]
+\label{lem:Iodd}
+Fix any real period step $T\in[\frac{2\pi}{\sqrt{3}}, 2\pi]$ (specifically $T\in\{2\pi,\sqrt{2}\pi,\frac{2\pi}{\sqrt{3}}\}$), and define the period-shift difference operator $(\Delta_T f)(z) := f(z+T)-f(z)$. For $F\in H^\infty_\alpha$, define
+\[
+F_+(z) := \frac{F(z)}{1+e^{-z/2}}, \qquad
+F_-(z) := \frac{F(z)}{1+e^{+z/2}}, \qquad
+(\mathcal{I}^{(T)}F)(z) := \sum_{k=1}^\infty F_+(z-kT) - \sum_{k=0}^\infty F_-(z+kT),
+\]
+and set $(\mathcal{I}_{\mathrm{odd}}^{(T)}F)(z) := \frac{1}{2}\bigl((\mathcal{I}^{(T)}F)(z) - (\mathcal{I}^{(T)}F)(-z)\bigr)$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item $\mathcal{I}^{(T)}:H^\infty_\alpha\to H^\infty_\alpha$ and $\mathcal{I}_{\mathrm{odd}}^{(T)}:H^\infty_\alpha\to H^{\infty,\mathrm{odd}}_\alpha$ are bounded linear operators with $\|\mathcal{I}_{\mathrm{odd}}^{(2\pi)}\|\le 8$, $\|\mathcal{I}_{\mathrm{odd}}^{(\sqrt{2}\pi)}\|\le 10$, and $\|\mathcal{I}_{\mathrm{odd}}^{(2\pi/\sqrt{3})}\|\le 12$;
+  \item $(\mathcal{I}^{(T)}F)(z+T) - (\mathcal{I}^{(T)}F)(z) \equiv F(z)$ on $\{|\operatorname{Im} z|<\frac{1}{2}\}$; and
+  \item Whenever $F(-z-T)\equiv F(z)$, we have $(\mathcal{I}_{\mathrm{odd}}^{(T)}F)(z+T) - (\mathcal{I}_{\mathrm{odd}}^{(T)}F)(z) \equiv F(z)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $z=x+iy$ with $|y|<\frac{1}{2}$. Because $\cos(y/2) > \cos(\frac{1}{4}) > \frac{1}{2}$, we have $\operatorname{Re}(1+e^{-z/2}) = 1 + e^{-x/2}\cos(y/2) \ge \max(1,\frac{1}{2}e^{-x/2})$ uniformly up to the boundary (the nearest poles lie at $\operatorname{Im} z=\pm 2\pi$; Figure~\ref{fig:pipeline}(a)). Hence $|F_+(z)| \le \|F\|_\alpha e^{\alpha x}$ for $x\ge 0$ and $|F_+(z)| \le 2\|F\|_\alpha e^{-(\frac{1}{2}-\alpha)|x|} = 2\|F\|_\alpha e^{-\frac{2}{5}|x|}$ for $x<0$, with symmetric bounds for $F_-$. Splitting each series according to the sign of $\operatorname{Re}(z\mp kT)$ yields, for both $x\ge 0$ and $x<0$,
+\[
+|(\mathcal{I}^{(T)}F)(z)| \le \left[\frac{1+e^{-\alpha T}}{1-e^{-\alpha T}} + \frac{4}{1-e^{-\frac{2}{5}T}}\right] \|F\|_\alpha e^{\alpha|x|}.
+\]
+Direct evaluation gives $< 3.3+4.4 = 7.7 < 8$ for $T=2\pi$ ($e^{-2\pi\alpha}<0.534$, $e^{-4\pi/5}<0.082$), $< 4.6+4.9 = 9.5 < 10$ for $T=\sqrt{2}\pi$ ($e^{-\sqrt{2}\pi\alpha}<0.642$, $e^{-2\sqrt{2}\pi/5}<0.170$), and $< 5.6+5.3 = 10.9 < 12$ for $T=\frac{2\pi}{\sqrt{3}}$ ($e^{-\alpha T}<0.696$, $e^{-\frac{2}{5}T}<0.235$). Uniform convergence on compact subsets, together with the reality symmetry $\overline{(\mathcal{I}^{(T)}F)(\bar z)}=(\mathcal{I}^{(T)}F)(z)$ (inherited from $\overline{F(\bar z)}=F(z)$ and $T\in\R$), gives $\mathcal{I}^{(T)}F\in H^\infty_\alpha$ and the same operator bounds for $\mathcal{I}_{\mathrm{odd}}^{(T)}$. Telescoping yields $(\mathcal{I}^{(T)}F)(z+T)-(\mathcal{I}^{(T)}F)(z) = F_+(z)+F_-(z) = F(z)$, and if $F(-z-T)=F(z)$ then $(\mathcal{I}_{\mathrm{odd}}^{(T)}F)(z+T)-(\mathcal{I}_{\mathrm{odd}}^{(T)}F)(z) = \frac{1}{2}(F(z)+F(-z-T)) = F(z)$.
+\end{proof}
+
+\begin{lemma}[Global $d$-dimensional hierarchical Volterra lift and unified slab bounds]
+\label{lem:lift}
+Let $d\ge 2$, let \textup{(TS$_d$)} denote a compatible linear system of the form~\eqref{eq:TSn} (with $n=d$) on $\mathcal{S}_{1/2}^{(d)} := \{\xi\in\C^d : |\operatorname{Im}\xi_j|<\frac{1}{2}\}$ with $|\Gamma_{ij}|\le C_0\varepsilon$ and $|c_{ij}|\le 2$, fix a slab radius $R\in[2\pi,\frac{5\pi}{2}]$, and assume $33 C_0\varepsilon\le\frac{1}{2}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item \textup{(2D Darboux contraction for $d=3$ on $\{\xi_2=0\}$)} When $d=3$, on $\Omega_{2\pi} := \{|\operatorname{Im} a|,|\operatorname{Im} c|<\frac{1}{2},\; |\operatorname{Re} c|\le 2\pi\}$ equipped with $\|(U,V)\|_{\mathcal{X}_\alpha} := \sup_{\Omega_{2\pi}} e^{-\alpha|\operatorname{Re} a|}\max(|U|,|V|)$, for any $\phi_1,\phi_3\in H^\infty_\alpha$ the linear integral system
+  \begin{align}
+  \label{eq:2DD}
+  U(a,c) &= \phi_1(a) + \int_0^c \Gamma_{13}(a,0,t)(V-c_{13}U)\,dt, \notag\\
+  V(a,c) &= \phi_3(c) + \int_0^a \Gamma_{31}(s,0,c)(U-c_{31}V)\,ds
+  \end{align}
+  is a strict $\frac{1}{2}$-contraction on $\mathcal{X}_\alpha$ whose unique solution satisfies
+  \[
+  \|(U,V)\|_{\mathcal{X}_\alpha} \le 2\max\bigl(\|\phi_1\|_\alpha,\, e^{2\pi\alpha}\|\phi_3\|_\alpha\bigr) \le 4\max\bigl(\|\phi_1\|_\alpha,\,\|\phi_3\|_\alpha\bigr).
+  \]
+  \item \textup{(Global $d$-dimensional Goursat lift and unified slab bound)} For any $d$-tuple $(\phi_1,\dots,\phi_d)\in(H^\infty_\alpha)^d$ (with no requirement that $\phi_m(0)=0$), there exists a unique holomorphic solution $\widetilde S=(\widetilde S_1,\dots,\widetilde S_d)$ of all $d(d-1)$ equations of \textup{(TS$_d$)} on $\mathcal{S}_{1/2}^{(d)}$ satisfying the coordinate-axis data $\widetilde S_m(0,\dots,\xi_m,\dots,0)=\phi_m(\xi_m)$ ($m=1,\dots,d$). On each single-unbounded-coordinate slab $\mathcal{S}_{1/2,R}^{(d,k)} := \{\xi\in\mathcal{S}_{1/2}^{(d)} : |\operatorname{Re}\xi_j|\le R\ \forall j\neq k\}$ ($k=1,\dots,d$),
+  \begin{equation}
+  \label{eq:SLd}
+  \sup_{\mathcal{S}_{1/2,R}^{(d,k)}} e^{-\alpha|\operatorname{Re}\xi_k|}\max_{1\le m\le d}|\widetilde S_m(\xi)| \le A_d(R)\max_{1\le m\le d}\|\phi_m\|_\alpha, \qquad A_d(R) := 2^{d-1}e^{\alpha R}.
+  \end{equation}
+  In particular, $A_3(2\pi)<8$, $A_4(2\pi)<16$, and $A_6(\frac{5\pi}{2})<96$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $|\Gamma_{ij}(\widetilde S_j-c_{ij}\widetilde S_i)|\le 3 C_0\varepsilon\max_m|\widetilde S_m|$, integrating along a bounded coordinate $\xi_j$ ($|\operatorname{Re}\xi_j|\le R\le\frac{5\pi}{2}$, $|\operatorname{Im}\xi_j|<\frac{1}{2}$, straight segment length $\le\frac{5\pi}{2}+\frac{1}{2}<9$) contributes at most $27 C_0\varepsilon\le\frac{1}{2}$ (and at most $24 C_0\varepsilon$ when $R=2\pi$). Integrating along the sole unbounded coordinate $\xi_k$ from $0$ to $\operatorname{Re}\xi_k$ along $\R$ and vertically to $\xi_k$ (length $<\frac{1}{2}<1$) contributes at most $3 C_0\varepsilon(\frac{1}{\alpha}+1)=33 C_0\varepsilon\le\frac{1}{2}$ in the $\xi_k$-weighted norm $\sup e^{-\alpha|\operatorname{Re}\xi_k|}|\cdot|$. This immediately proves~(1) (using $e^{2\pi\alpha}=e^{\pi/5}<2$).
+
+For~(2), we induct on dimension $r=2,\dots,d$ in three steps.
+
+\emph{Step 1 (Cyclic Volterra lift on bounded boxes).} On every bounded box $B_M := \{|\operatorname{Im}\xi_j|<\frac{1}{2},\ |\operatorname{Re}\xi_j|\le M\}$, on each coordinate $r$-subspace with cyclic indices $i_1,\dots,i_r$ ($i_{r+1}:=i_1$), consider the cyclic Volterra system
+\begin{equation}
+\label{eq:Vr}
+\widetilde S_{i_a} = \widetilde S_{i_a}\big|_{\xi_{i_{a+1}}=0} + \int_0^{\xi_{i_{a+1}}} \Gamma_{i_a,i_{a+1}}\bigl(\widetilde S_{i_{a+1}} - c_{i_a,i_{a+1}}\widetilde S_{i_a}\bigr)\,dt \qquad (a=1,\dots,r).
+\end{equation}
+Equipping $B_M$ with the weighted norm $\sup_{B_M} e^{-L\sum_m|\xi_m|}|\cdot|$ for $L$ exceeding twice the sum of coefficient bounds makes each straight-segment integral contract by at most $\frac{1}{2}$, giving unconditional convergence and uniqueness on $B_M$; uniqueness glues all $B_M$ onto $\mathcal{S}_{1/2}^{(d)}$. Because each coordinate axis prescribes only its own component $\widetilde S_m$, no compatibility condition $\phi_m(0)=0$ is needed.
+
+\emph{Step 2 (Face consistency and vanishing of off-cycle residuals).} Restrict~\eqref{eq:Vr} to any coordinate $(r-1)$-face $\{\xi_{i_{a+1}}=0\}$. Here the $a$-th integral vanishes, fixing $\widetilde S_{i_a}$ to its prescribed $(r-1)$-face datum (which solves the $(r-1)$-dimensional system by induction). The remaining $r-2$ active components decouple into an acyclic backward chain of one-dimensional linear Volterra equations along the index order $i_a\to i_{a-1}\to\dots\to i_{a+2}$, followed by a final equation for $\widetilde S_{i_{a+1}}$. Uniqueness along this chain forces every active component $\widetilde S_{i_c}$ ($c\neq a,a+1$) on $\{\xi_{i_{a+1}}=0\}$ to coincide with the exact $(r-1)$-dimensional solution. Consequently, each of the $r(r-2)$ off-cycle residuals
+\[
+Q_{i_a,i_b} := \partial_{\xi_{i_b}}\widetilde S_{i_a} - \Gamma_{i_a,i_b}(\widetilde S_{i_b}-c_{i_a,i_b}\widetilde S_{i_a}) \qquad (b\neq a,a+1)
+\]
+vanishes on $\{\xi_{i_{a+1}}=0\}$. Differentiating $Q_{i_a,i_b}$ in $\xi_{i_{a+1}}$ and applying Lemma~\ref{lem:tsarev}'s compatibility cancels all $\widetilde S_m$ terms identically, leaving the closed homogeneous linear system
+\[
+\partial_{\xi_{i_{a+1}}} Q_{i_a,i_b} = \Gamma_{i_a,i_{a+1}} Q_{i_{a+1},i_b} - \Gamma_{i_a,i_{a+1}}c_{i_a,i_{a+1}} Q_{i_a,i_b} - \Gamma_{i_a,i_b} Q_{i_b,i_{a+1}}
+\]
+(where $Q_{i_{a+1},i_{a+2}}\equiv 0$, so the first term vanishes whenever $b=a+2$ and remains a residual in the system otherwise) with zero initial data on $\{\xi_{i_{a+1}}=0\}$. The same $e^{-L\sum|\xi_m|}$ contraction forces $Q_{i_a,i_b}\equiv 0$ on every $B_M$ and hence on $\mathcal{S}_{1/2}^{(d)}$.
+
+\emph{Step 3 (Inductive slab bounds).} Fix $k\in\{1,\dots,d\}$ and equip each coordinate $r$-subspace of $\mathcal{S}_{1/2,R}^{(d,k)}$ ($1\le r\le d$) with the unweighted $L^\infty$ norm if it excludes $\xi_k$, and with the $\xi_k$-weighted norm $\sup e^{-\alpha|\operatorname{Re}\xi_k|}|\cdot|$ if it contains $\xi_k$. At $r=1$, every axis datum $\phi_m$ has norm at most $e^{\alpha R}M_\phi$ ($M_\phi:=\max_m\|\phi_m\|_\alpha$). Passing from $r$ to $r+1$, every boundary face of~\eqref{eq:Vr} has norm at most $2^{r-1}e^{\alpha R}M_\phi$ in the target norm (since boundary data on $\{\xi_k=0\}$ are independent of $\xi_k$ and $\sup_{\xi_k} e^{-\alpha|\operatorname{Re}\xi_k|}=1$, their unweighted and $\xi_k$-weighted $L^\infty$ bounds coincide), and every integral contracts by at most $33 C_0\varepsilon\le\frac{1}{2}$, multiplying the norm by at most~$2$. At $r=d$ this yields~\eqref{eq:SLd} (with the slab fixed point coinciding with the glued global solution by uniqueness on $B_M\cap\mathcal{S}_{1/2,R}^{(d,k)}$), with $e^{2\pi\alpha}<2$ and $e^{\frac{5\pi}{2}\alpha}=e^{\pi/4}<3$.
+\end{proof}
+
+\section{Real-analytic minimal-degree-3 disproof on \texorpdfstring{$\Thex$}{T2\_hex} (Theorem~\ref{thm:main1})}
+\label{sec:n3}
+
+In this section we prove Theorem~\ref{thm:main1}, constructing the cubic ($n=3$) counterexamples on the hexagonal torus $\Thex$. Because all three characteristic directions form a single $C_3$-orbit under $D_6$, the entire periodicity problem reduces to a single scalar odd function $\phi_*\in H^{\infty,\mathrm{odd}}_\alpha$, and central inversion kills both period defects in two short steps.
+
+\subsection{Cubic normal form \texorpdfstring{$\Psi_3$}{Psi\_3} and exact \texorpdfstring{$D_6$}{D\_6} symmetries}
+
+Specialize Lemma~\ref{lem:RI} to $n=3$, $F_3^{(0)}=4p_2^3$, and
+\[
+F_3(x,y,p_1,p_2) := 4p_2^3 + (p_1^2+p_2^2)\bigl(a_0(x,y)p_1 + a_1(x,y)p_2\bigr).
+\]
+Using $4\sin^3\theta = 3\sin\theta - \sin(3\theta)$ and setting $u := a_1+3$, $v := a_0$, we have $F_3|_{H=1/2} = \Lambda^{3/2} g_3(\theta;u,v)$ where $g_3(\theta;u,v) := v\cos\theta + u\sin\theta - \sin(3\theta)$. At the flat hexagonal background $(u,v,\Lambda)=(0,0,1)$, $g_3'(\theta;0,0)=-3\cos(3\theta)=0$ has three simple critical angles in $(0,\pi)$:
+\[
+\theta_1^{(0)} = \frac{\pi}{2}, \qquad \theta_2^{(0)} = \frac{\pi}{6}, \qquad \theta_3^{(0)} = \frac{5\pi}{6},
+\]
+with $g_3''(\theta_1^{(0)};0,0)=-9$ and $g_3''(\theta_2^{(0)};0,0)=g_3''(\theta_3^{(0)};0,0)=+9$. Near $(0,0)$, the real-analytic Implicit Function Theorem yields unique real-analytic branches $\theta_i(u,v)\in(0,\pi)$ with $\theta_i(0,0)=\theta_i^{(0)}$. Define the $120^\circ$-symmetrized Riemann invariants
+\begin{align*}
+\Psi_3(u,v,\Lambda) &:= (\tilde R_1,\tilde R_2,\tilde R_3) := (r_1, -r_2, -r_3) \\
+&\phantom{:}= \bigl(\Lambda^{3/2}g_3(\theta_1;u,v),\; -\Lambda^{3/2}g_3(\theta_2;u,v),\; -\Lambda^{3/2}g_3(\theta_3;u,v)\bigr).
+\end{align*}
+
+\begin{lemma}[Local inversion of $\Psi_3$ and exact $D_6$ symmetries]
+\label{lem:Psi3}
+There exists $\delta_0\in(0,\frac{1}{4})$ such that on the complex polydisk $Q_{\delta_0}^{\C}:=\{|\tilde R_j-1|\le\delta_0\}$ (and real cube $Q_{\delta_0}:=[1-\delta_0,1+\delta_0]^3$), $\Psi_3$ admits a holomorphic inverse $(u,v,\Lambda)=\Psi_3^{-1}(\tilde R)$ with $\Lambda>\frac{1}{2}$ on $Q_{\delta_0}$ and
+\begin{equation}
+\label{eq:L3}
+\Lambda(\tilde R) = 1 + \frac{2}{9}\bigl((\tilde R_1-1)+(\tilde R_2-1)+(\tilde R_3-1)\bigr) + O\bigl(|\tilde R-(1,1,1)|^2\bigr).
+\end{equation}
+Defining the normal angles $\varphi_1:=\theta_1-\frac{\pi}{2}$, $\varphi_2:=\theta_2+\frac{\pi}{2}$, $\varphi_3:=\theta_3+\frac{\pi}{2}$ (so $\varphi_1,\varphi_2,\varphi_3$ equal $0,\frac{2\pi}{3},\frac{4\pi}{3}$ at $(1,1,1)$), we have $|\sin(\varphi_j-\varphi_i)|\ge\frac{1}{2}$ on $Q_{\delta_0}^{\C}$ ($i\neq j$), $\Lambda$ is $S_3$-symmetric in $(\tilde R_1,\tilde R_2,\tilde R_3)$, and
+\begin{equation}
+\label{eq:A1}
+\varphi_1(\tilde R_1,\tilde R_3,\tilde R_2) = -\varphi_1(\tilde R), \quad
+\varphi_2(\tilde R) = \varphi_1(\tilde R_2,\tilde R_3,\tilde R_1)+\frac{2\pi}{3}, \quad
+\varphi_3(\tilde R) = \varphi_1(\tilde R_3,\tilde R_1,\tilde R_2)+\frac{4\pi}{3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $(0,0,1)$, $\Psi_3(0,0,1)=(1,1,1)$. Setting $\delta:=\frac{3}{2}(\Lambda-1)$, the envelope theorem ($g_3'(\theta_i^{(0)})=0$) gives $d\tilde R_1 = d\delta + du$, $d\tilde R_2 = d\delta - \frac{1}{2}du - \frac{\sqrt{3}}{2}dv$, $d\tilde R_3 = d\delta - \frac{1}{2}du + \frac{\sqrt{3}}{2}dv$, with Jacobian determinant $-\frac{9\sqrt{3}}{4}\neq 0$ and sum $d\tilde R_1+d\tilde R_2+d\tilde R_3=\frac{9}{2}d\Lambda$, proving holomorphic invertibility and~\eqref{eq:L3}. Reflection $(u,v)\mapsto(u,-v)$ satisfies $g_3(\pi-\theta;u,-v)=g_3(\theta;u,v)$, sending $(\theta_1,\theta_2,\theta_3)\mapsto(\pi-\theta_1,\pi-\theta_3,\pi-\theta_2)$ and $\Psi_3\mapsto(\tilde R_1,\tilde R_3,\tilde R_2)$, giving the first identity of~\eqref{eq:A1}. Rotation $(u',v'):=(-\frac{1}{2}u+\frac{\sqrt{3}}{2}v,-\frac{\sqrt{3}}{2}u-\frac{1}{2}v)$ satisfies $g_3(\theta+\frac{2\pi}{3};u',v')=g_3(\theta;u,v)$ and $g_3(\theta-\frac{\pi}{3};u',v')=-g_3(\theta;u,v)$, sending $\Psi_3\mapsto(\tilde R_3,\tilde R_1,\tilde R_2)$ and giving the cyclic relations of~\eqref{eq:A1} and $S_3$-invariance of $\Lambda$.
+\end{proof}
+
+\subsection{3D linear Tsarev--Goursat contraction and zero-defect proofs}
+
+Given $g$ bounded and holomorphic on $\{|\operatorname{Im}\xi|<1\}$, set $M_g := \|g\|_{H^\infty(|\operatorname{Im}\xi|<1)}$, work on $\mathcal{S}_{1/2}:=\mathcal{S}_{1/2}^{(3)}$, and set $\tilde R_j(\xi_j):=1+\varepsilon g(\xi_j)$ for $\varepsilon\in(0,\delta_0/(2M_g)]$. By Cauchy's integral formula on disks of radius $\frac{1}{2}$, $\|g'\|_{H^\infty(|\operatorname{Im}\xi|<1/2)}\le 2M_g$, so the $2\pi$-periodic holomorphic coefficients of~\eqref{eq:TSn} ($n=3$) obey $|\Gamma_{ij}(\xi)|\le C_0\varepsilon$ and $|c_{ij}(\xi)|\le 2$ uniformly on $\mathcal{S}_{1/2}$ ($C_0$ depending only on $\Psi_3^{-1}$ and $M_g$). By Lemma~\ref{lem:tsarev} ($\partial_{\tilde R_i}\Lambda|_{\text{flat}}=\frac{2}{9}>0$), (TS$_3$) is identically compatible on $\mathcal{S}_{1/2}$.
+
+For any $v=(v_1,v_2)\in\R^2$, the affine support function $U_i^{(v)}(\xi) := v_1\cos\varphi_i(\xi) + v_2\sin\varphi_i(\xi)$ solves (TS$_3$) identically (as $\partial_{\xi_j}U_i^{(v)} = (-v_1\sin\varphi_i+v_2\cos\varphi_i)\partial_{\xi_j}\varphi_i = \Gamma_{ij}(U_j^{(v)}-c_{ij}U_i^{(v)})$). In particular, $U_i^{(1)}:=U_i^{(\gamma_1)}$ and $U_i^{(2)}:=U_i^{(\gamma_2)}$ solve (TS$_3$) with exact axis values (by~\eqref{eq:A1}):
+\begin{equation}
+\label{eq:U3axis}
+U_1^{(1)}(a,0,0)=U_1^{(2)}(a,0,0)=U_1^{(1)}(a,0,2\pi)=U_1^{(2)}(a,0,2\pi)=2\pi,
+\end{equation}
+and $U_2^{(1)}(0,b,0)=0$, $U_2^{(2)}(0,b,0)=-2\pi$, $U_3^{(1)}(0,0,c)=-2\pi$, $U_3^{(2)}(0,0,c)=0$.
+
+For any $\phi\in H^{\infty,\mathrm{odd}}_\alpha$, Lemma~\ref{lem:lift} ($d=3$, $R=2\pi$, $33C_0\varepsilon\le\frac{1}{2}$) produces the unique global holomorphic lift $\widetilde S[\phi]$ with axis data $(\phi,\phi,\phi)$. By uniqueness and~\eqref{eq:A1}, $\widetilde S[\phi]$ is real on $\R^3$ and $D_6$-symmetric: $\widetilde S_1(a,c,b)=\widetilde S_1(a,b,c)$, $\widetilde S_1(-\xi)=-\widetilde S_1(\xi)$, $\widetilde S_2(a,b,c)=\widetilde S_1(b,c,a)$, and $\widetilde S_3(a,b,c)=\widetilde S_1(c,a,b)$. Define
+\[
+\mathcal{G}(\phi)(a) := \widetilde S_1[\phi](a+2\pi,0,-2\pi) - \widetilde S_1[\phi](a+2\pi,0,0), \qquad
+\mathcal{G}_{\mathrm{sym}}(\phi)(a) := \frac{1}{2}\bigl(\mathcal{G}(\phi)(a)+\mathcal{G}(\phi)(-a-2\pi)\bigr),
+\]
+and set $\mathcal{L}(\phi)(a) := a - \mathcal{I}_{\mathrm{odd}}^{(2\pi)}(\mathcal{G}_{\mathrm{sym}}(\phi))(a)$. By Lemma~\ref{lem:lift}(1) (segment length $2\pi<8$, slab factor $4$, and shift factor $e^{2\pi\alpha}<2$), $\|\mathcal{G}(\phi)\|_\alpha \le 24C_0\varepsilon\cdot 4\|\phi\|_\alpha\cdot 2 = 192C_0\varepsilon\|\phi\|_\alpha$ and $\|\mathcal{G}_{\mathrm{sym}}(\phi)\|_\alpha \le \frac{1+e^{2\pi\alpha}}{2}\|\mathcal{G}(\phi)\|_\alpha \le 288C_0\varepsilon\|\phi\|_\alpha$. By Lemma~\ref{lem:Iodd} ($\|\mathcal{I}_{\mathrm{odd}}^{(2\pi)}\|\le 8$), fixing $\varepsilon_0\in(0,\delta_0/(2M_g)]$ with $4608C_0\varepsilon_0\le 1$ makes $\mathcal{L}$ a strict $\frac{1}{2}$-contraction on $H^{\infty,\mathrm{odd}}_\alpha$, yielding a unique fixed point $\phi_*\in H^{\infty,\mathrm{odd}}_\alpha$ satisfying
+\begin{equation}
+\label{eq:F1}
+\|\phi_*-\phi_0\|_\alpha \le 4608C_0\varepsilon\|\phi_0\|_\alpha \le C_1\varepsilon, \qquad
+\phi_*(a+2\pi)-\phi_*(a) = 2\pi - \mathcal{G}_{\mathrm{sym}}(\phi_*)(a).
+\end{equation}
+
+\begin{proposition}[Exact global $\Ghex$-quasiperiodicity on $\mathcal{S}_{1/2}$]
+\label{prop:QP3}
+At $\widetilde S := \widetilde S[\phi_*]$, for all $\xi=(a,b,c)\in\mathcal{S}_{1/2}$ and $i\in\{1,2,3\}$,
+\begin{equation}
+\label{eq:QP3}
+\widetilde S_i(a+2\pi,b,c-2\pi) - \widetilde S_i(\xi) \equiv U_i^{(1)}(\xi), \qquad
+\widetilde S_i(a+2\pi,b-2\pi,c) - \widetilde S_i(\xi) \equiv U_i^{(2)}(\xi).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Define the defect triples $D_1\widetilde S_i(\xi):=\widetilde S_i(a+2\pi,b,c-2\pi)-\widetilde S_i(\xi)-U_i^{(1)}(\xi)$ and $D_2\widetilde S_i(\xi):=\widetilde S_i(a+2\pi,b-2\pi,c)-\widetilde S_i(\xi)-U_i^{(2)}(\xi)$; both solve homogeneous (TS$_3$) on $\mathcal{S}_{1/2}$.
+
+\emph{Step 1 ($\delta(a):=D_1\widetilde S_1(a,0,0)\equiv 0$).} By~\eqref{eq:F1} and~\eqref{eq:U3axis}, $\delta(a)=\phi_*(a+2\pi)-\phi_*(a)+\mathcal{G}(\phi_*)(a)-2\pi = \mathcal{G}(\phi_*)(a)-\mathcal{G}_{\mathrm{sym}}(\phi_*)(a)\in H^\infty_\alpha$. By oddness of $\widetilde S_1$, $\mathcal{G}(\phi_*)(-a-2\pi)=-(\widetilde S_1(a,0,2\pi)-\widetilde S_1(a,0,0))$, so $D_1\widetilde S_1(a,0,2\pi)=-\delta(a)$. On the $c$-axis, $D_6$ symmetry and oddness give $D_1\widetilde S_3(0,0,c)=\widetilde S_1(c-2\pi,0,2\pi)-\widetilde S_1(c,0,0)+2\pi=-\delta(-c)$. Unconditional Volterra uniqueness on compact boxes identifies $(D_1\widetilde S_1,D_1\widetilde S_3)|_{b=0}$ with the unique $\mathcal{X}_\alpha$-solution of~\eqref{eq:2DD} for data $(\delta(a),-\delta(-c))$, giving $\|(D_1\widetilde S_1,D_1\widetilde S_3)\|_{\mathcal{X}_\alpha}\le 4\|\delta\|_\alpha$. Evaluating~\eqref{eq:2DD} at $c=2\pi$ yields
+\[
+-2\delta(a) = \int_0^{2\pi}\Gamma_{13}(a,0,t)\bigl(D_1\widetilde S_3 - c_{13}D_1\widetilde S_1\bigr)\,dt,
+\]
+so $2\|\delta\|_\alpha\le 96C_0\varepsilon\|\delta\|_\alpha < \|\delta\|_\alpha$, forcing $\delta\equiv 0$ and $D_1\widetilde S_1(a,0,c)\equiv 0$ (in particular $D_1\widetilde S_1(a,0,2\pi)\equiv 0$).
+
+\emph{Step 2 ($E(a):=\widetilde S_1(a,-2\pi,2\pi)-\widetilde S_1(a,0,0)\equiv 0$).} By Lemma~\ref{lem:lift}(2), $E\in H^\infty_\alpha$. On $\{b=0\}$, $b\leftrightarrow c$ symmetry gives $D_2\widetilde S_1(a,0,0)=D_1\widetilde S_1(a,0,0)\equiv 0$, while $D_2\widetilde S_3(0,0,c)=\widetilde S_1(c,2\pi,-2\pi)-\widetilde S_1(c,0,0)=E(c)$. Thus $\|(D_2\widetilde S_1,D_2\widetilde S_3)\|_{\mathcal{X}_\alpha}\le 4\|E\|_\alpha$. Subtracting $D_1\widetilde S_1(a,0,2\pi)\equiv 0$ from $D_2\widetilde S_1(a,0,2\pi)$ (using~\eqref{eq:U3axis}) gives
+\[
+E(a+2\pi) = D_2\widetilde S_1(a,0,2\pi) = \int_0^{2\pi}\Gamma_{13}(a,0,t)\bigl(D_2\widetilde S_3 - c_{13}D_2\widetilde S_1\bigr)\,dt,
+\]
+whence $\|E\|_\alpha \le 2\cdot 24C_0\varepsilon\cdot 4\|E\|_\alpha = 192C_0\varepsilon\|E\|_\alpha < \frac{1}{2}\|E\|_\alpha$, forcing $E\equiv 0$. Since $D_1\widetilde S_2(0,b,0)=E(b)\equiv 0$ and $D_2\widetilde S_2(0,b,0)=D_1\widetilde S_3(0,0,b)\equiv 0$, both $D_1\widetilde S$ and $D_2\widetilde S$ vanish on all three coordinate axes, hence identically on $\mathcal{S}_{1/2}$ by Lemma~\ref{lem:lift}(2).
+\end{proof}
+
+\subsection{Real-analytic hodograph recovery, moduli embedding, and 12 Morse--Bott circles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main1}]
+\emph{Hodograph recovery and properties~(1)--(4).} Define the real-analytic hodograph map $\mathcal{F}:\R^2\times\R^3\to\R^3$ by
+\begin{equation}
+\label{eq:HOD3}
+\mathcal{F}_i(x,y;\xi_1,\xi_2,\xi_3) := x\cos\varphi_i(\xi) + y\sin\varphi_i(\xi) - \widetilde S_i(\xi) \qquad (i=1,2,3).
+\end{equation}
+Whenever $\mathcal{F}(x,y;\xi)=0$, solving $\mathcal{F}_i=\mathcal{F}_j=0$ ($i\neq j$) yields $-x\sin\varphi_i+y\cos\varphi_i = \frac{\widetilde S_j-c_{ij}\widetilde S_i}{\sin(\varphi_j-\varphi_i)}$, so differentiating $\mathcal{F}_i$ in $\xi_j$ ($j\neq i$) cancels identically by (TS$_3$):
+\[
+\frac{\partial\mathcal{F}_i}{\partial\xi_j}\Big|_{\mathcal{F}=0} = (-x\sin\varphi_i+y\cos\varphi_i)\partial_{\xi_j}\varphi_i - \partial_{\xi_j}\widetilde S_i \equiv 0 \qquad (i\neq j).
+\]
+Shrinking $\varepsilon$ so that $3C_0\varepsilon(5\pi+1)\le\frac{1}{2}$ makes the unweighted Volterra lift~\eqref{eq:Vr} a $\frac{1}{2}$-contraction on the complexified box $\{|\operatorname{Re}\xi_j|\le 5\pi+\frac{1}{4},\;|\operatorname{Im}\xi_j|\le\frac{1}{4}\}$; combining~\eqref{eq:F1} with Cauchy's integral formula in all three coordinates yields $\widetilde S_i(\xi)=\xi_i+O_{C^1}(\varepsilon)$ and $\varphi_i(\xi)=\varphi_i^{(0)}+O_{C^1}(\varepsilon)$ on the compact real box $K:=[-5\pi,5\pi]^3$. For every $(x,y)\in[-3\pi,3\pi]^2$, the flat projection $\xi_i^{(0)}(x,y):=x\cos\varphi_i^{(0)}+y\sin\varphi_i^{(0)}$ obeys $|\xi_i^{(0)}|\le\frac{1+\sqrt{3}}{2}(3\pi)<4.10\pi$, staying strictly inside $K$ with margin $>\frac{\pi}{2}$. Thus $\xi\mapsto\xi+\mathcal{F}(x,y;\xi)$ maps $\overline{B}(\xi^{(0)}(x,y),\frac{\pi}{2})\subset K$ into itself with Jacobian $I+\partial_\xi\mathcal{F}=O(\varepsilon)$ (a $\frac{1}{2}$-contraction for small $\varepsilon>0$), giving a unique solution $\xi(x,y)$ in that ball with $|\xi_i(x,y)-\xi_i^{(0)}(x,y)|\le C_2\varepsilon$; since $\partial_\xi\mathcal{F}|_{\mathcal{F}=0}=-I+O(\varepsilon)$ is invertible, the real-analytic Implicit Function Theorem gives $\xi\in C^\omega((-3\pi,3\pi)^2,\R^3)$.
+
+By Proposition~\ref{prop:QP3}, $\mathcal{F}(x,y;\xi)=0$ implies $\mathcal{F}((x,y)+\gamma_1;\xi+(2\pi,0,-2\pi))=0$ and $\mathcal{F}((x,y)+\gamma_2;\xi+(2\pi,-2\pi,0))=0$. Patching translates of $(-3\pi,3\pi)^2$ by uniqueness in $\overline{B}(\xi^{(0)},\frac{\pi}{2})$ yields a global map $\xi\in C^\omega(\R^2,\R^3)$ with exact $\Ghex$-equivariance and $D_6$-equivariance ($\xi(R_{240^\circ}z)=(\xi_2,\xi_3,\xi_1)(z)$, $\xi(x,-y)=(\xi_1,\xi_3,\xi_2)(x,y)$, $\xi(-z)=-\xi(z)$), so $\tilde R_i(x,y):=1+\varepsilon g(\xi_i(x,y))\in C^\omega(\Thex)$. Differentiating $\mathcal{F}_i(x,y;\xi(x,y))\equiv 0$ in $x,y$ and using $\partial_{\xi_j}\mathcal{F}_i|_{\mathcal{F}=0}=0$ ($j\neq i$) yields $\cos\varphi_i+(\partial_{\xi_i}\mathcal{F}_i)\partial_x\xi_i=0$ and $\sin\varphi_i+(\partial_{\xi_i}\mathcal{F}_i)\partial_y\xi_i=0$; eliminating $\partial_{\xi_i}\mathcal{F}_i\neq 0$ gives $-\sin\varphi_i\,\partial_x\xi_i+\cos\varphi_i\,\partial_y\xi_i=0$, which is identically~\eqref{eq:RIn} for $n=3$. Setting $(u,v,\Lambda_\varepsilon):=\Psi_3^{-1}(\tilde R_1,\tilde R_2,\tilde R_3)\in C^\omega(\Thex)$, Lemma~\ref{lem:RI} yields $\{H_\varepsilon,F_\varepsilon\}\equiv 0$ with $F_\varepsilon\in C^\omega(T^*\Thex)$. By~\eqref{eq:L3},
+\[
+\Lambda_\varepsilon(x,y) = 1 + \frac{2}{9}\varepsilon\left[g(x) + g\!\left(\frac{x-\sqrt{3}y}{2}\right) + g\!\left(\frac{x+\sqrt{3}y}{2}\right)\right] + O(\varepsilon^2),
+\]
+so $\widehat{\Lambda_\varepsilon}(1,0)=\frac{2}{9}\varepsilon\hat g_1 + O(\varepsilon^2)\neq 0$ for $\varepsilon\in(0,\varepsilon_*(g)]$. Because $\Lambda_\varepsilon$ is $D_6$-invariant, its Fourier support contains $\{1,\omega,\omega^2\}$ on three $60^\circ$-spaced lines (Figure~\ref{fig:fourier}(a)), and Theorem~\ref{thm:exclusion} establishes properties~(1)--(4).
+
+\emph{Moduli embedding.} On $\BMB$, $\sum_{m=1}^N c_m < 1$, so every $g_{\mathbf{c}}$ is entire with $\|g_{\mathbf{c}}\|_{H^\infty(|\operatorname{Im}\xi|<1)}\le\cosh(N)$ and $\|g_{\mathbf{c}}-g_{\tilde{\mathbf{c}}}\|_{H^\infty}\le\cosh(N)\|\mathbf{c}-\tilde{\mathbf{c}}\|_{\ell^1}$. Real-analytic dependence of $\Gamma_{ij},c_{ij}$ on $\varepsilon g_{\mathbf{c}}$ together with the linear contractions and IFT gives $\|\xi[\mathbf{c}]-\xi[\tilde{\mathbf{c}}]\|_{C^0(\R^2)}\le C_N'\varepsilon\|\mathbf{c}-\tilde{\mathbf{c}}\|_{\ell^1}$. Writing $\mathcal{E}_{\mathbf{c}}(x,y):=\Lambda_{\varepsilon,\mathbf{c}}(x,y)-(1+\frac{2}{9}\varepsilon[g_{\mathbf{c}}(x)+g_{\mathbf{c}}(\frac{x-\sqrt{3}y}{2})+g_{\mathbf{c}}(\frac{x+\sqrt{3}y}{2})])$, we obtain
+\[
+\|\mathcal{E}_{\mathbf{c}}\|_{C^0}\le C_N^{(0)}\varepsilon^2, \qquad
+\|\mathcal{E}_{\mathbf{c}}-\mathcal{E}_{\tilde{\mathbf{c}}}\|_{C^0}\le C_N^{(1)}\varepsilon^2\|\mathbf{c}-\tilde{\mathbf{c}}\|_{\ell^1}, \qquad
+\widehat{\Lambda_{\varepsilon,\mathbf{c}}}(m,0)=\frac{\varepsilon}{9}c_m + \widehat{\mathcal{E}_{\mathbf{c}}}(m,0)\in\R
+\]
+for $1\le m\le N$ (since $\Lambda_{\varepsilon,\mathbf{c}}$ is real and even). Choosing $\varepsilon_N>0$ with $C_N^{(0)}\varepsilon_N < \frac{1}{288 N^3}$ and $N C_N^{(1)}\varepsilon_N \le \frac{1}{18}$ ensures every $\widehat{\Lambda_{\varepsilon,\mathbf{c}}}(m,0)>0$, and equality of the continuous isometry invariants $(|\widehat{\Lambda_{\varepsilon,\mathbf{c}}}(m,0)|)_{m=1}^N\in\R^N$ (Theorem~\ref{thm:exclusion}(5)) forces $\frac{\varepsilon}{9}\|\mathbf{c}-\tilde{\mathbf{c}}\|_{\ell^1}\le\frac{\varepsilon}{18}\|\mathbf{c}-\tilde{\mathbf{c}}\|_{\ell^1}$, hence $\mathbf{c}=\tilde{\mathbf{c}}$. Because the Gromov--Hausdorff space of compact metric spaces up to isometry is Hausdorff and $\mathbf{c}\mapsto[\met_{\varepsilon,\mathbf{c}}]$ is continuous (from uniform $C^0$-convergence of $\Lambda_{\varepsilon,\mathbf{c}}$), compactness of $\BMB$ yields a continuous topological embedding into the space of Riemannian isometry classes.
+
+\emph{Morse--Bott integrability ($12$ critical circles).} By homogeneity in $p$, fix $E=\frac{1}{2}$ and identify $\Sigma_{1/2}=\Thex\times(\R/2\pi\Z)$ via $p=\sqrt{\Lambda}(\cos\theta,\sin\theta)$. A point $(x,y,\theta)\in\Sigma_{1/2}$ is critical for $F_{\varepsilon,\mathbf{c}}|_{\Sigma_{1/2}}$ if and only if (i)~$\partial_\theta F_{\varepsilon,\mathbf{c}}=0$, i.e., $\theta\in\{\theta_i(x,y),\theta_i(x,y)+\pi : i=1,2,3\}$, and (ii)~by the envelope theorem, $\nabla_{x,y}\tilde R_i = \varepsilon g_{\mathbf{c}}'(\xi_i)\nabla\xi_i = 0$. Since $\nabla\xi_i\neq 0$ everywhere and $|\sin(m\xi)|\le m|\sin\xi|$, on $\BMB$ we have
+\[
+\left|\sum_{m=2}^N m c_m\sin(m\xi)\right| \le \left(\sum_{m=2}^N \frac{m^2}{8 N^3}\right)|\sin\xi| < \frac{1}{8}|\sin\xi| \le \frac{1}{2}c_1|\sin\xi|
+\]
+(as $4N^3-3N^2-N+6>0$ for all $N\ge 1$), so $g_{\mathbf{c}}'(\xi)=0$ on $\R/2\pi\Z$ if and only if $\xi\in\{0,\pi\}$, where $|g_{\mathbf{c}}''(\xi)|\ge c_1-\sum_{m=2}^N m^2 c_m > \frac{1}{8}>0$. Because $\xi_1(z+\gamma_j)=\xi_1(z)+2\pi$ ($j=1,2$) and $\xi_1(z+\gamma_1-\gamma_2)=\xi_1(z)$, the map $z\mapsto\xi_1(z)\pmod{2\pi}$ is a primitive circle-valued submersion $\Thex\to\R/2\pi\Z$ (inducing a surjection on $\pi_1$, so by Ehresmann's theorem---or directly since $\xi_i=\xi_i^{(0)}+O_{C^1}(\varepsilon)$---each fiber is connected); thus each level set $\{\xi_i\equiv 0\}$ and $\{\xi_i\equiv\pi\}$ is a single embedded real-analytic circle $S^1\subset\Thex$. The $6$ angle sections $\theta_i,\theta_i+\pi$ are pairwise disjoint, giving $3\times 2\times 2 = 12$ pairwise disjoint real-analytic critical circles in $\Sigma_{1/2}$. In local coordinates $(\xi_i,\eta_i,\theta)$ on $\Sigma_{1/2}$ (with $\eta_i$ parametrizing the critical circle), differentiating $\partial_\theta F_{\varepsilon,\mathbf{c}}(x,y,\theta_i(x,y))\equiv 0$ identifies the Schur complement of the transverse $2\times 2$ Hessian in $(\xi_i,\theta)$ with $\partial_{\xi_i}^2[F_{\varepsilon,\mathbf{c}}(x,y,\theta_i(x,y))]=\pm\varepsilon g_{\mathbf{c}}''(\xi_i)$, so
+\[
+\det\Hess_{(\xi_i,\theta)}\bigl(F_{\varepsilon,\mathbf{c}}|_{\Sigma_{1/2}}\bigr)
+= \bigl(\partial_\theta^2 F_{\varepsilon,\mathbf{c}}\bigr)\cdot\bigl(\pm\varepsilon g_{\mathbf{c}}''(\xi_i)\bigr)
+= \bigl(\pm 9\Lambda^{3/2}+O(\varepsilon)\bigr)\cdot\bigl(\pm\varepsilon g_{\mathbf{c}}''(\xi_i)\bigr) \neq 0.
+\]
+Hence every critical circle is transversely non-degenerate.
+\end{proof}
+
+\section{Real-analytic minimal-degree-4 disproof on \texorpdfstring{$\Tsq$}{T2\_sq} (Theorem~\ref{thm:main2})}
+\label{sec:n4}
+
+We now turn to the quartic case ($n=4$) on the square torus $\Tsq$, where two new features enter beyond Section~\ref{sec:n3}: the four characteristic directions split into two $D_4$-orbits (axial and diagonal, with period ratio $\sqrt{2}$), requiring a coupled two-component contraction $\mathcal{L}_4$, and ruling out hidden cubic integrals requires a quantitative Wirtinger--Parseval exclusion across four dual-lattice lines (Theorem~\ref{thm:excl4}; Figure~\ref{fig:fourier}(b)).
+
+\input{figures/fig4_fourier_exclusion.tex}
+
+\subsection{Quartic normal form \texorpdfstring{$\Psi_4$}{Psi\_4} and minimal-degree-4 exclusion}
+
+Consider the homogeneous quartic polynomial on $T^*\Tsq$:
+\[
+F_4(x,y,p_1,p_2) := 8p_2^4 + (p_1^2+p_2^2)\bigl(b_0 p_1^2 + b_1 p_1 p_2 + b_2 p_2^2\bigr).
+\]
+Using $8\sin^4\theta = \cos(4\theta)-4\cos(2\theta)+3$ and setting $w_0:=3+\frac{b_0+b_2}{2}$, $u:=-4+\frac{b_0-b_2}{2}$, $v:=\frac{b_1}{2}$, we have $F_4|_{H=1/2}=\Lambda^2 g_4(\theta)$ with $g_4(\theta):=w_0+u\cos(2\theta)+v\sin(2\theta)+\cos(4\theta)$. At $(0,0,0,1)$, $g_4'(\theta)=-4\sin(4\theta)=0$ has four simple critical angles in $\R/\pi\Z$: $\theta_1^{(0)}=0$, $\theta_2^{(0)}=\frac{\pi}{2}$ ($g_4''=-16$) and $\theta_3^{(0)}=\frac{\pi}{4}$, $\theta_4^{(0)}=\frac{3\pi}{4}$ ($g_4''=+16$). Define $\Psi_4(w_0,u,v,\Lambda):=(\Lambda^2 g_4(\theta_1),\Lambda^2 g_4(\theta_2),-\Lambda^2 g_4(\theta_3),-\Lambda^2 g_4(\theta_4))=:(\tilde R_1,\tilde R_2,\tilde R_3,\tilde R_4)$. At $(0,0,0,1)$, $\Psi_4=(1,1,1,1)$ and with $\delta:=2(\Lambda-1)$,
+\begin{equation}
+\label{eq:J4}
+\delta\tilde R_1 = \delta+w_0+u, \quad \delta\tilde R_2 = \delta+w_0-u, \quad \delta\tilde R_3 = \delta-w_0-v, \quad \delta\tilde R_4 = \delta-w_0+v,
+\end{equation}
+giving $\det D\Psi_4(0,0,0,1)=+16\neq 0$ and $\Lambda-1 = \frac{1}{8}\sum_{j=1}^4\delta\tilde R_j + O(|\delta\tilde R|^2)$. Thus $\Psi_4^{-1}$ extends holomorphically to $Q_{\delta_0}^{\C}:=\{|\tilde R_j-1|\le\delta_0\}$ ($\Lambda>\frac{1}{2}$ on $Q_{\delta_0}$), with exact $D_4$ symmetries: $S_y$ ($v\mapsto -v$, swapping $\tilde R_3\leftrightarrow\tilde R_4$) sends $(\theta_1,\theta_2,\theta_3,\theta_4)\mapsto(-\theta_1,\pi-\theta_2,\pi-\theta_4,\pi-\theta_3)$, and $S_{xy}$ ($u\mapsto -u$, swapping $\tilde R_1\leftrightarrow\tilde R_2$) sends $(\theta_1,\theta_2,\theta_3,\theta_4)\mapsto(\frac{\pi}{2}-\theta_2,\frac{\pi}{2}-\theta_1,\frac{\pi}{2}-\theta_3,\frac{3\pi}{2}-\theta_4)$.
+
+\begin{theorem}[Minimal-degree-4 exclusion on $\Tsq$]
+\label{thm:excl4}
+Let $\Lambda_\varepsilon\in C^2(\Tsq,\R_{>0})$ satisfy $\|\Lambda_\varepsilon-1\|_{L^\infty}\le C_*\varepsilon$ and $|\widehat{\Lambda_\varepsilon}(k)|\ge c_*\varepsilon$ ($c_*>0$) at all four modes $k\in\{1,i,1+i,1-i\}\subset\Z^2$. Then there exists $\varepsilon_*=\varepsilon_*(C_*,c_*)>0$ such that for every $\varepsilon\in(0,\varepsilon_*]$, $\met_\varepsilon=\Lambda_\varepsilon|dz|^2$ is non-flat (with $K_{\met_\varepsilon}$ taking both signs) and every $C^1$ polynomial first integral of degree $\le 3$ has the form $c_2 H_\varepsilon + c_0$ ($c_2,c_0\in\R$).
+\end{theorem}
+
+\begin{proof}
+Separating $F=F_3+F_2+F_1+F_0$ by momentum degree gives $\{H_\varepsilon,F_d\}\equiv 0$ for $d=0,1,2,3$. Since $\{1,i,1+i,1-i\}$ spans four distinct lines (Figure~\ref{fig:fourier}(b)), Theorem~\ref{thm:exclusion} yields non-flatness, $F_0\equiv c_0$, $F_1\equiv 0$, and $F_2=c_2 H_\varepsilon$. Write $F_3=\operatorname{Re}(c\,p^3)+|p|^2\operatorname{Re}(A\bar p)$ ($c,A\in\C$). The $p^4$-harmonic of~\eqref{eq:PB} gives $\partial_z c=0$, so $c\in\C$ is constant by Liouville's theorem. Dividing the remaining terms of~\eqref{eq:PB} by $|p|^2$ and separating the $p^2$ and $|p|^2$ harmonics yields (with $W:=\Lambda_\varepsilon A=W_0+\tilde W$ and $\lambda:=\Lambda_\varepsilon-1=\widehat\lambda_0+\tilde\lambda$)
+\begin{equation}
+\label{eq:C3}
+\partial_{\bar z} W = -3\bar c\,\partial_z\lambda, \qquad \operatorname{Re}\bigl(\partial_z(\Lambda_\varepsilon W)\bigr) = 0.
+\end{equation}
+The first equation gives $\widehat W_k = -3\bar c\frac{\bar k}{k}\hat\lambda_k$ for all $k\in\Z^2\setminus\{0\}$, whence $\|\tilde W\|_{L^2}=3|c|\|\tilde\lambda\|_{L^2}$ by Parseval (normalized $L^2(\Tsq)$ norm). Taking the $k$-th Fourier mode of $\partial_z(\Lambda_\varepsilon W)+\partial_{\bar z}(\Lambda_\varepsilon\overline W)=0$ gives
+\[
+\bigl[-3(1+\widehat\lambda_0)\operatorname{Re}(c\,k^3) + |k|^2\operatorname{Re}(\overline{W_0}k)\bigr]\hat\lambda_k
+= -\frac{|k|^2}{2}\Bigl[\bar k\,\widehat{(\tilde\lambda\tilde W)}_k + k\,\overline{\widehat{(\tilde\lambda\tilde W)}_{-k}}\Bigr].
+\]
+By Cauchy--Schwarz, the right-hand side is bounded by $|k|^3\|\tilde\lambda\|_{L^2}\|\tilde W\|_{L^2}\le 3|k|^3 C_*^2\varepsilon^2|c|$. Dividing by $|\hat\lambda_k|\ge c_*\varepsilon$ on $k\in\{1,i,1+i,1-i\}$ (where $|k|^3\le 2\sqrt{2}$) gives $|P_3(k)|\le C_1\varepsilon|c|$ ($C_1:=\frac{6\sqrt{2}C_*^2}{c_*}$) for $P_3(k):=-3\operatorname{Re}(\tilde c\,k^3)+|k|^2\operatorname{Re}(\overline{W_0}k)$ ($\tilde c:=(1+\widehat\lambda_0)c=\tilde c_1+i\tilde c_2$, $W_0=w_1+iw_2$). Evaluating $P_3(1)=-3\tilde c_1+w_1$, $P_3(i)=-3\tilde c_2+w_2$, and $P_3(1\pm i)=6\tilde c_1\pm 6\tilde c_2+2w_1\pm 2w_2$ yields
+\[
+12\tilde c_1 = \frac{P_3(1+i)+P_3(1-i)}{2} - 2P_3(1), \qquad 12\tilde c_2 = \frac{P_3(1+i)-P_3(1-i)}{2} - 2P_3(i),
+\]
+so $(1+\widehat\lambda_0)|c|\le\frac{\sqrt{2}}{4}C_1\varepsilon|c|$. For $\varepsilon\in(0,\varepsilon_*]$ with $\frac{\sqrt{2}}{4}C_1\varepsilon_*<\frac{1}{2}$ and $|\widehat\lambda_0|<\frac{1}{4}$, this forces $c=0$, hence $\tilde W\equiv 0$, $P_3(1)=P_3(i)=0\implies W_0=0$, and $F_3\equiv 0$.
+\end{proof}
+
+\subsection{4D linear Tsarev--Goursat contraction, zero-defect proof, and 16 Morse--Bott circles}
+
+Define the $D_4$-symmetrized normal angles on $Q_{\delta_0}^{\C}$ by $\varphi_1:=\theta_1+\frac{\pi}{2}$ ($\approx\frac{\pi}{2}$), $\varphi_2:=\theta_2-\frac{\pi}{2}$ ($\approx 0$), $\varphi_3:=\theta_3-\frac{\pi}{2}$ ($\approx-\frac{\pi}{4}$), and $\varphi_4:=\theta_4-\frac{\pi}{2}$ ($\approx+\frac{\pi}{4}$), whose flat projections $x\cos\varphi_i^{(0)}+y\sin\varphi_i^{(0)}$ are $(y,x,\frac{x-y}{\sqrt{2}},\frac{x+y}{\sqrt{2}})$, with $|\sin(\varphi_j-\varphi_i)|\ge\frac{1}{2}$ on $Q_{\delta_0}^{\C}$. On $\mathcal{S}_{1/2}^{(4)}$, set
+\begin{align*}
+\tilde R_1(\xi_1) &:= 1+\varepsilon g_A(\xi_1), & \tilde R_2(\xi_2) &:= 1+\varepsilon g_A(\xi_2), \\
+\tilde R_3(\xi_3) &:= 1+\varepsilon g_B(\sqrt{2}\xi_3), & \tilde R_4(\xi_4) &:= 1+\varepsilon g_B(\sqrt{2}\xi_4),
+\end{align*}
+with periods $(2\pi,2\pi,\sqrt{2}\pi,\sqrt{2}\pi)$. Let $M_g$ bound both $\|g_A\|_{H^\infty}$ and $\|g_B\|_{H^\infty}$ on $\{|\operatorname{Im}\xi|<1\}$. Since $|\operatorname{Im}(\sqrt{2}\xi_{3,4})|<\frac{1}{\sqrt{2}}<1-\frac{1}{4}$, Cauchy's integral formula on disks of radii $\frac{1}{2}$ and $\frac{1}{4}$ yields $\|g_A'\|_{H^\infty(|\operatorname{Im}\xi|<1/2)}\le 2M_g$ and $\|\frac{d}{d\xi}[g_B(\sqrt{2}\xi)]\|_{H^\infty(|\operatorname{Im}\xi|<1/2)}\le 4\sqrt{2}\,M_g$, giving $|\Gamma_{ij}|\le C_0\varepsilon$ and $|c_{ij}|\le 2$ on $\mathcal{S}_{1/2}^{(4)}$. By Lemma~\ref{lem:tsarev} ($\partial_{\tilde R_i}\Lambda|_{\text{flat}}=\frac{1}{8}>0$), (TS$_4$) is identically compatible on $\mathcal{S}_{1/2}^{(4)}$.
+
+For $33C_0\varepsilon\le\frac{1}{2}$ and $(\phi_A,\phi_B)\in(H^{\infty,\mathrm{odd}}_\alpha)^2$, Lemma~\ref{lem:lift}(2) ($d=4$, $R=2\pi$, $A_4(2\pi)<16$) yields the unique lift $\widetilde S=\widetilde S[\phi_A,\phi_B]$ with data $(\phi_A,\phi_A,\phi_B,\phi_B)$. By uniqueness and Schwarz reflection, $\widetilde S$ is real on $\R^4$ and obeys exact $D_4$ symmetries: central inversion $\widetilde S(-\xi)=-\widetilde S(\xi)$; $S_y$: $\widetilde S(-\xi_1,\xi_2,\xi_4,\xi_3)=(-\widetilde S_1,\widetilde S_2,\widetilde S_4,\widetilde S_3)(\xi)$; and $S_{xy}$: $\widetilde S(\xi_2,\xi_1,-\xi_3,\xi_4)=(\widetilde S_2,\widetilde S_1,-\widetilde S_3,\widetilde S_4)(\xi)$. Under the horizontal period $(2\pi,0)$, the period shift is $\tau_1(\xi):=\xi+(0,2\pi,\sqrt{2}\pi,\sqrt{2}\pi)$ with affine solution $U_i^{(1)}(\xi):=2\pi\cos\varphi_i(\xi)$ having symmetry-axis values $(0,2\pi,\sqrt{2}\pi,\sqrt{2}\pi)$. Set
+\begin{align*}
+\mathcal{G}_A(\phi_A,\phi_B)(\xi_2) &:= \widetilde S_2(0,\xi_2+2\pi,\sqrt{2}\pi,\sqrt{2}\pi) - \widetilde S_2(0,\xi_2+2\pi,0,0), \\
+\mathcal{G}_B(\phi_A,\phi_B)(\xi_3) &:= \widetilde S_3(0,2\pi,\xi_3+\sqrt{2}\pi,\sqrt{2}\pi) - \widetilde S_3(0,0,\xi_3+\sqrt{2}\pi,0),
+\end{align*}
+with symmetrizations $\mathcal{G}_{A,\mathrm{sym}}(b):=\frac{1}{2}(\mathcal{G}_A(b)+\mathcal{G}_A(-b-2\pi))$ and $\mathcal{G}_{B,\mathrm{sym}}(c):=\frac{1}{2}(\mathcal{G}_B(c)+\mathcal{G}_B(-c-\sqrt{2}\pi))$. Integrating (TS$_4$) along two bounded axis segments (total length $<10$ for $\mathcal{G}_A$ and $<12$ for $\mathcal{G}_B$) via~\eqref{eq:SLd} ($A_4<16$) and $e^{2\pi\alpha}<2$ gives $\|\mathcal{G}_{A,\mathrm{sym}}\|_\alpha\le 1440C_0\varepsilon M_\phi$ and $\|\mathcal{G}_{B,\mathrm{sym}}\|_\alpha\le 1728C_0\varepsilon M_\phi$ ($M_\phi:=\max(\|\phi_A\|_\alpha,\|\phi_B\|_\alpha)$). By Lemma~\ref{lem:Iodd} ($\|\mathcal{I}_{\mathrm{odd}}^{(2\pi)}\|\le 8$, $\|\mathcal{I}_{\mathrm{odd}}^{(\sqrt{2}\pi)}\|\le 10$), fixing $34560C_0\varepsilon_0\le 1$ makes
+\[
+\mathcal{L}_4(\phi_A,\phi_B) := \Bigl(\xi_2 - \mathcal{I}_{\mathrm{odd}}^{(2\pi)}(\mathcal{G}_{A,\mathrm{sym}}),\;\; \xi_3 - \mathcal{I}_{\mathrm{odd}}^{(\sqrt{2}\pi)}(\mathcal{G}_{B,\mathrm{sym}})\Bigr)
+\]
+a strict $\frac{1}{2}$-contraction on $(H^{\infty,\mathrm{odd}}_\alpha)^2$, with unique fixed point $(\phi_A^*,\phi_B^*)=(\id,\id)+O_{H^\infty_\alpha}(\varepsilon)$ obeying $\Delta_{2\pi}\phi_A^*=2\pi-\mathcal{G}_{A,\mathrm{sym}}$ and $\Delta_{\sqrt{2}\pi}\phi_B^*=\sqrt{2}\pi-\mathcal{G}_{B,\mathrm{sym}}$.
+
+\begin{proposition}[Simultaneous central-inversion zero-defect proof on $\mathcal{S}_{1/2}^{(4)}$]
+\label{prop:QP4}
+At $\widetilde S:=\widetilde S[\phi_A^*,\phi_B^*]$, both period-defect solutions $D_1\widetilde S_i(\xi):=\widetilde S_i(\tau_1\xi)-\widetilde S_i(\xi)-U_i^{(1)}(\xi)$ and $D_2\widetilde S_i(\xi):=\widetilde S_i(\xi_1+2\pi,\xi_2,\xi_3-\sqrt{2}\pi,\xi_4+\sqrt{2}\pi)-\widetilde S_i(\xi)-2\pi\sin\varphi_i(\xi)$ vanish identically on $\mathcal{S}_{1/2}^{(4)}$.
+\end{proposition}
+
+\begin{proof}
+Set $E_1(\xi_1):=D_1\widetilde S_1(\xi_1,0,0,0)$, $\delta_A(\xi_2):=D_1\widetilde S_2(0,\xi_2,0,0)$, and $\delta_B(\xi_3):=D_1\widetilde S_3(0,0,\xi_3,0)$. By $S_y$ symmetry, $D_1\widetilde S_4(0,0,0,\xi_4)=\delta_B(\xi_4)$ and $E_1(-\xi_1)=-E_1(\xi_1)$. By~\eqref{eq:SLd} and the fixed-point equations, $M:=\max(\|E_1\|_\alpha,\|\delta_A\|_\alpha,\|\delta_B\|_\alpha)<\infty$, and Lemma~\ref{lem:lift}(2) bounds $D_1\widetilde S$ by $16M$ on all four slabs. Central inversion, oddness of $E_1$, and the fixed-point equations yield
+\begin{align*}
+D_1\widetilde S_1(\xi_1,-2\pi,-\sqrt{2}\pi,-\sqrt{2}\pi) &= -E_1(\xi_1), \\
+D_1\widetilde S_2(0,\xi_2,-\sqrt{2}\pi,-\sqrt{2}\pi) &= -\delta_A(\xi_2), \\
+D_1\widetilde S_3(0,-2\pi,\xi_3,-\sqrt{2}\pi) &= -\delta_B(\xi_3).
+\end{align*}
+Integrating (TS$_4$) for $D_1\widetilde S_1,D_1\widetilde S_2,D_1\widetilde S_3$ along piecewise-axis paths of lengths $2\pi+2\sqrt{2}\pi<16$, $2\sqrt{2}\pi<10$, and $2\pi+\sqrt{2}\pi<12$ via~\eqref{eq:SLd} gives simultaneously $2\|E_1\|_\alpha\le 768C_0\varepsilon M$, $2\|\delta_A\|_\alpha\le 480C_0\varepsilon M$, and $2\|\delta_B\|_\alpha\le 576C_0\varepsilon M$, whence $2M\le 768C_0\varepsilon M < M$ and $M=0$. Thus $D_1\widetilde S\equiv 0$ on $\mathcal{S}_{1/2}^{(4)}$. Conjugating by $S_{xy}$ sends $(D_1\widetilde S_1,D_1\widetilde S_2,D_1\widetilde S_3,D_1\widetilde S_4)\circ S_{xy}=(D_2\widetilde S_2,D_2\widetilde S_1,-D_2\widetilde S_3,D_2\widetilde S_4)$, forcing $D_2\widetilde S\equiv 0$ identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main2}]
+\emph{Hodograph recovery and properties~(1)--(3).} On $\mathcal{F}_i(x,y;\xi):=x\cos\varphi_i(\xi)+y\sin\varphi_i(\xi)-\widetilde S_i(\xi)$ ($i=1,\dots,4$), (TS$_4$) forces $\partial_{\xi_j}\mathcal{F}_i|_{\mathcal{F}=0}\equiv 0$ ($j\neq i$) and $\partial_{\xi_i}\mathcal{F}_i|_{\mathcal{F}=0}=-1+O(\varepsilon)$ (shrinking $\varepsilon$ so that $3C_0\varepsilon(6\pi+1)\le\frac{1}{2}$ makes the unweighted Volterra lift a $\frac{1}{2}$-contraction on $\{|\operatorname{Re}\xi_j|\le 6\pi+\frac{1}{4},\;|\operatorname{Im}\xi_j|\le\frac{1}{4}\}$, and Cauchy's formula in all coordinates gives $\widetilde S_i(\xi)=\xi_i+O_{C^1}(\varepsilon)$ on $K_4:=[-6\pi,6\pi]^4$). For all $(x,y)\in[-3\pi,3\pi]^2$, $\xi\mapsto\xi+\mathcal{F}(x,y;\xi)$ is a $\frac{1}{2}$-contraction on $\overline{B}(\xi^{(0)}(x,y),\frac{\pi}{2})$. Patching translates via Proposition~\ref{prop:QP4} gives a global $\Gsq$- and $D_4$-equivariant real-analytic map $\xi\in C^\omega(\R^2,\R^4)$ solving~\eqref{eq:RIn} for $n=4$. Setting $(w_0,u,v,\Lambda_\varepsilon):=\Psi_4^{-1}(\tilde R)\in C^\omega(\Tsq)$, Lemma~\ref{lem:RI} yields $\{H_\varepsilon,F_4\}\equiv 0$ with $F_4\in C^\omega(T^*\Tsq)$ and
+\begin{equation}
+\label{eq:L4}
+\Lambda_\varepsilon(x,y) = 1 + \frac{\varepsilon}{8}\bigl[g_A(x) + g_A(y) + g_B(x-y) + g_B(x+y)\bigr] + O(\varepsilon^2).
+\end{equation}
+Since $\widehat{\Lambda_\varepsilon}(1,0)=\widehat{\Lambda_\varepsilon}(0,1)=\frac{\varepsilon}{8}\hat g_{A,1}+O(\varepsilon^2)$ and $\widehat{\Lambda_\varepsilon}(1,\pm 1)=\frac{\varepsilon}{8}\hat g_{B,1}+O(\varepsilon^2)$ are all nonzero for $\varepsilon\in(0,\varepsilon_*]$, Theorem~\ref{thm:excl4} rules out flatness and every polynomial integral of degree $\le 3$ independent of $H_\varepsilon$ (leaving only $c_2 H_\varepsilon + c_0$), and Theorem~\ref{thm:exclusion}(4) gives functional independence.
+
+\emph{Moduli embedding.} For $\mathbf{c}\in\BMB$ with $g_A=g_{\mathbf{c}}$ and $g_B(\xi)=\cos\xi$, we have $\widehat{\Lambda_{\varepsilon,\mathbf{c}}}(m,0)=\frac{\varepsilon}{16}c_m + \widehat{\mathcal{E}_{\mathbf{c}}}(m,0)\in\R$ ($1\le m\le N$) with $O_N(\varepsilon^2)$ Lipschitz stability. For a uniform threshold $\varepsilon_N>0$ and every fixed $\varepsilon\in(0,\varepsilon_N]$, Theorem~\ref{thm:exclusion}(5) yields a continuous topological embedding of $\BMB$ into the space of Riemannian isometry classes.
+
+\emph{Morse--Bott integrability ($16$ critical circles).} Both $\xi_1,\xi_2\pmod{2\pi}$ and $\sqrt{2}\xi_3,\sqrt{2}\xi_4\pmod{2\pi}$ are primitive real-analytic circle-valued submersions $\Tsq\to\R/2\pi\Z$ (since $\sqrt{2}\xi_3$ shifts by $+2\pi$ under $(2\pi,0)$ and is invariant under $(2\pi,2\pi)$). Hence $g_{\mathbf{c}}'(\xi_{1,2})=0$ and $g_B'(\sqrt{2}\xi_{3,4})=0$ produce $4\times 2\times 2=16$ disjoint real-analytic critical circles on every $\{H=E\}\cong\T^3$; in these rescaled circle coordinates and $\theta$, the transverse Schur-complement Hessian determinant equals $(\pm 16\Lambda^2+O(\varepsilon))(\pm\varepsilon g''(\cdot))\neq 0$.
+\end{proof}
+
+\section{Real-analytic minimal-degree-6 disproof on \texorpdfstring{$\Thex$}{T2\_hex} (Theorem~\ref{thm:main3})}
+\label{sec:n6}
+
+Finally, we prove Theorem~\ref{thm:main3} for the sextic case ($n=6$) on $\Thex$, combining Orbit~A (three $60^\circ$-spaced directions) with Orbit~B (three $30^\circ$-rotated directions, period ratio $\sqrt{3}$). Two additional mechanisms enter: ruling out all lower degrees $1\le d\le 5$ simultaneously via six dual-lattice modes (Theorem~\ref{thm:excl6}; Figure~\ref{fig:fourier}(c)), and eliminating a double-period axis defect $\delta_5$ via the exact $C_3$-cocycle identity~\eqref{eq:C3ID} (Proposition~\ref{prop:QP6}).
+
+\subsection{Sextic normal form \texorpdfstring{$\Psi_6$}{Psi\_6} and minimal-degree-6 exclusion}
+
+On $T^*\Thex$, define the homogeneous sextic momentum polynomial
+\begin{multline*}
+F_6(x,y,p_1,p_2) := \operatorname{Re}\bigl((p_1+ip_2)^6\bigr)
++ (p_1^2+p_2^2)\Bigl[w_0(p_1^2+p_2^2)^2 + u_2(p_1^2+p_2^2)(p_1^2-p_2^2) \\
++ 2v_2(p_1^2+p_2^2)p_1 p_2 + u_4(p_1^4-6p_1^2p_2^2+p_2^4) + 4v_4 p_1 p_2(p_1^2-p_2^2)\Bigr].
+\end{multline*}
+On $H=\frac{1}{2}$, $F_6|_{H=1/2}=\Lambda^3 g_6(\theta)$ where $g_6(\theta)=w_0+u_2\cos(2\theta)+v_2\sin(2\theta)+u_4\cos(4\theta)+v_4\sin(4\theta)+\cos(6\theta)$. At $(0,0,0,0,0,1)$, $g_6'(\theta)=-6\sin(6\theta)=0$ has six simple critical angles in $\R/\pi\Z$ splitting into two $C_3$-orbits: Orbit~A ($\theta_1^{(0)}=\frac{\pi}{2},\theta_2^{(0)}=\frac{\pi}{6},\theta_3^{(0)}=\frac{5\pi}{6}$, $g_6=-1$, $g_6''=+36$) and Orbit~B ($\theta_4^{(0)}=0,\theta_5^{(0)}=\frac{2\pi}{3},\theta_6^{(0)}=\frac{\pi}{3}$, $g_6=+1$, $g_6''=-36$). Define $\Psi_6(w_0,u_2,v_2,u_4,v_4,\Lambda):=(-\Lambda^3 g_6(\theta_1),-\Lambda^3 g_6(\theta_2),-\Lambda^3 g_6(\theta_3),\Lambda^3 g_6(\theta_4),\Lambda^3 g_6(\theta_5),\Lambda^3 g_6(\theta_6))$. Setting $\delta:=3(\Lambda-1)$, the envelope theorem gives
+\begin{align*}
+\delta\tilde R_1 &= (\delta-w_0)+(u_2-u_4), &
+\delta\tilde R_{2,3} &= (\delta-w_0)-\tfrac{1}{2}(u_2-u_4)\mp\tfrac{\sqrt{3}}{2}(v_2+v_4), \\
+\delta\tilde R_4 &= (\delta+w_0)+(u_2+u_4), &
+\delta\tilde R_{5,6} &= (\delta+w_0)-\tfrac{1}{2}(u_2+u_4)\mp\tfrac{\sqrt{3}}{2}(v_2-v_4),
+\end{align*}
+which decouples into two $3\times 3$ blocks with $|\det D\Psi_6(0,\dots,0,1)|=162\neq 0$ and $\Lambda-1=\frac{1}{18}\sum_{j=1}^6\delta\tilde R_j + O(|\delta\tilde R|^2)$. Thus $\Psi_6^{-1}$ extends holomorphically to $Q_{\delta_0}^{\C}:=\{|\tilde R_j-1|\le\delta_0\}$ ($\Lambda>\frac{1}{2}$ on $Q_{\delta_0}$), with exact $D_6$ symmetries: under $\sigma_C(\tilde R):=(\tilde R_2,\tilde R_3,\tilde R_1,\tilde R_5,\tilde R_6,\tilde R_4)$ (induced on coordinates by $R_{240^\circ}$), $\theta_2(\tilde R)\equiv\theta_1(\sigma_C\tilde R)-\frac{\pi}{3}$, $\theta_3(\tilde R)\equiv\theta_1(\sigma_C^2\tilde R)+\frac{\pi}{3}$, $\theta_5(\tilde R)\equiv\theta_4(\sigma_C\tilde R)-\frac{\pi}{3}$, $\theta_6(\tilde R)\equiv\theta_4(\sigma_C^2\tilde R)+\frac{\pi}{3}\pmod{\pi}$; $S_x,S_y$ swap $2\leftrightarrow 3$ and $5\leftrightarrow 6$; and $\Lambda(\tilde R)$ is $D_6$-invariant.
+
+\begin{theorem}[Minimal-degree-6 exclusion on $\Thex$]
+\label{thm:excl6}
+Let $\Lambda_\varepsilon\in C^2(\Thex,\R_{>0})$ satisfy $\|\Lambda_\varepsilon-1\|_{L^\infty},\|\nabla\Lambda_\varepsilon\|_{L^\infty}\le C_*\varepsilon$ and $|\widehat{\Lambda_\varepsilon}(k_j)|\ge c_*\varepsilon$ ($c_*>0$) on all six fundamental modes $k_1=1,k_2=\omega,k_3=\omega^2$ ($|k|=1$) and $k_4=i\sqrt{3},k_5=1+\omega,k_6=\omega-2$ ($|k|=\sqrt{3}$) in $\Ghex^*$. Then there exists $\varepsilon_*=\varepsilon_*(C_*,c_*)>0$ such that for every $\varepsilon\in(0,\varepsilon_*]$, $\met_\varepsilon=\Lambda_\varepsilon|dz|^2$ is non-flat (with $K_{\met_\varepsilon}$ taking both signs) and every $C^1$ polynomial first integral of degree $\le 5$ is a polynomial in $H_\varepsilon$ alone: $c_4 H_\varepsilon^2 + c_2 H_\varepsilon + c_0$ ($c_4,c_2,c_0\in\R$).
+\end{theorem}
+
+\begin{proof}
+Separate $F=\sum_{d=0}^5 F_d$ by momentum degree ($\{H_\varepsilon,F_d\}\equiv 0$), write $\lambda:=\Lambda_\varepsilon-1=\widehat\lambda_0+\tilde\lambda$, and normalize $L^2(\Thex)$ by area $|\Thex|$.
+
+\emph{Degrees $0,1,2$ and non-flatness.} Immediate from connectedness ($F_0\equiv c_0$) and Theorem~\ref{thm:exclusion} ($K_{\met_\varepsilon}$ takes both signs, $F_1\equiv 0$, $F_2=c_2 H_\varepsilon$).
+
+\emph{Degree $3$.} From~\eqref{eq:C3}, on $\{k_1,\dots,k_6\}$ (Figure~\ref{fig:fourier}(c)) we get $|P_3(k)|\le C_3\varepsilon|c|$ for $P_3(k):=-3\operatorname{Re}(\tilde c\,k^3)+|k|^2\operatorname{Re}(\overline{W_0}k)$ ($\tilde c=(1+\widehat\lambda_0)c=\tilde c_1+i\tilde c_2$, $W_0=w_1+iw_2$). Direct evaluation gives $P_3(1)=-3\tilde c_1+w_1$, $P_3(\omega)-P_3(\omega^2)=6\tilde c_1+w_1$, $P_3(\omega)+P_3(\omega^2)=\sqrt{3}w_2$, and $P_3(i\sqrt{3})=-9\sqrt{3}\tilde c_2+3\sqrt{3}w_2$, whence $9\tilde c_1 = P_3(\omega)-P_3(\omega^2)-P_3(1)$ and $9\sqrt{3}\tilde c_2 = 3(P_3(\omega)+P_3(\omega^2))-P_3(i\sqrt{3})$. Shrinking $\varepsilon$ forces $c=0\implies W_0=0\implies F_3\equiv 0$.
+
+\emph{Degree $4$.} Write $F_4=\operatorname{Re}(c\,p^4)+|p|^2\operatorname{Re}(A p^2)+|p|^4\phi$ ($c,A\in\C$, $\phi\in\R$). Separating the $p^5$, $|p|^2 p^3$, and $|p|^4 p$ harmonics in~\eqref{eq:PB} gives $c\in\C$ constant and, with $W_2:=\Lambda_\varepsilon A=W_{2,0}+\tilde W_2$ and $\Phi:=\Lambda_\varepsilon^2\phi\in\R$,
+\[
+\partial_z W_2 = -4c\,\partial_{\bar z}\lambda, \qquad 2\partial_z\Phi = -\partial_{\bar z}(\Lambda_\varepsilon W_2) - \Lambda_{\varepsilon,\bar z} W_2.
+\]
+Hence $\widehat{(W_2)}_k = -4c\frac{k}{\bar k}\hat\lambda_k$ for all $k\in\Ghex^*\setminus\{0\}$ ($\|\tilde W_2\|_{L^2}=4|c|\|\tilde\lambda\|_{L^2}$), and applying $\operatorname{Im}\partial_{\bar z}$ in Fourier modes (via integration by parts, valid for $C^1$ coefficients as in Theorem~\ref{thm:exclusion}) eliminates $\Phi$: $\operatorname{Im}[\partial_{\bar z}^2(\Lambda_\varepsilon W_2)+\partial_{\bar z}(\Lambda_{\varepsilon,\bar z}W_2)]=0$. Bounding the nonlinear terms via Cauchy--Schwarz (using $\|\nabla\Lambda_\varepsilon\|_{L^\infty}\le C_*\varepsilon$) and dividing by $|\hat\lambda_k|\ge c_*\varepsilon$ gives $|P_4(k)|\le C_4'\varepsilon|c|$ on $\{k_1,\dots,k_6\}$ for $P_4(k):=\operatorname{Im}(\tilde c\,k^4)-\frac{1}{2}|k|^2\operatorname{Im}(W_{2,0}k^2)$ ($\tilde c=(1+\widehat\lambda_0)c=\tilde c_1+i\tilde c_2$, $W_{2,0}=w_1+iw_2$). Since $P_4(1)=\tilde c_2-\frac{1}{2}w_2$, $\frac{1}{9}P_4(i\sqrt{3})=\tilde c_2+\frac{1}{2}w_2$, $P_4(\omega^2)-P_4(\omega)=\sqrt{3}(\tilde c_1+\frac{1}{2}w_1)$, and $\frac{1}{9}(P_4(k_5)-P_4(k_6))=\sqrt{3}(\tilde c_1-\frac{1}{2}w_1)$, adding pairs isolates $2\tilde c_2$ and $2\sqrt{3}\tilde c_1$, forcing $c=0\implies W_2\equiv 0\implies\partial_z\Phi\equiv 0\implies F_4=c_4 H_\varepsilon^2$.
+
+\emph{Degree $5$.} Write $F_5=\operatorname{Re}(c\,p^5)+|p|^2\operatorname{Re}(A p^3)+|p|^4\operatorname{Re}(B p)$ ($c,A,B\in\C$). Separating the $p^6$, $|p|^2 p^4$, $|p|^4 p^2$, and $|p|^6$ harmonics in~\eqref{eq:PB} gives $c\in\C$ constant and, with $W_3:=\Lambda_\varepsilon A=W_{3,0}+\tilde W_3$ and $W_1:=\Lambda_\varepsilon^2 B=W_{1,0}+\tilde W_1$,
+\[
+\partial_z W_3 = -5c\,\partial_{\bar z}\lambda, \qquad
+\partial_z W_1 = -\partial_{\bar z}(\Lambda_\varepsilon W_3) - 2\Lambda_{\varepsilon,\bar z} W_3, \qquad
+\operatorname{Re}\bigl(\partial_{\bar z}(\Lambda_\varepsilon W_1)\bigr)=0.
+\]
+Hence $\widehat{(W_3)}_k = -5c\frac{k}{\bar k}\hat\lambda_k$ for all $k\in\Ghex^*\setminus\{0\}$ ($\|\tilde W_3\|_{L^2}=5|c|\|\tilde\lambda\|_{L^2}$), and taking Fourier modes via integration by parts gives
+\[
+\widehat{(W_1)}_k = \left[5(1+\widehat\lambda_0)c\frac{k^2}{\bar k^2} - 3 W_{3,0}\frac{k}{\bar k}\right]\hat\lambda_k + \widehat{(R_1)}_k \qquad (k\in\Ghex^*\setminus\{0\}),
+\]
+where $R_1\in L^2(\Thex)$ is defined in Fourier modes by $\widehat{(R_1)}_0 := 0$ and $\partial_z R_1 = -\partial_{\bar z}(\tilde\lambda\tilde W_3)-2(\partial_{\bar z}\tilde\lambda)\tilde W_3$. Because $\min_{k\in\Ghex^*\setminus\{0\}}|k|=1$, Parseval yields $\|R_1\|_{L^2}\le 25 C_*^2\varepsilon^2|c|$ and $\|\tilde W_1\|_{L^2}\le C'(|c|+|W_{3,0}|)\varepsilon$. Substituting into $\operatorname{Re}(\partial_{\bar z}(\Lambda_\varepsilon W_1))=0$ and dividing by $|\hat\lambda_k|\ge c_*\varepsilon$ gives $|P_5(k)|\le C_5\varepsilon(|c|+|W_{3,0}|)$ on $\{k_1,\dots,k_6\}$ for
+\[
+P_5(k) := \operatorname{Re}\bigl((a_5+ib_5)k^5\bigr) + |k|^2\operatorname{Re}\bigl((a_3+ib_3)k^3\bigr) + |k|^4\operatorname{Re}\bigl((a_1+ib_1)k\bigr),
+\]
+where $a_5+ib_5:=5(1+\widehat\lambda_0)^2 c$, $a_3+ib_3:=-3(1+\widehat\lambda_0)W_{3,0}$, and $a_1+ib_1:=W_{1,0}$. Direct inversion on $\{k_1,\dots,k_6\}$ gives
+\begin{align*}
+a_3 &= \frac{P_5(1)-P_5(\omega)+P_5(\omega^2)}{3}, &
+b_3 &= \frac{P_5(i\sqrt{3})-P_5(k_5)-P_5(k_6)}{27\sqrt{3}}, \\
+a_5+a_1 &= \frac{2P_5(1)+P_5(\omega)-P_5(\omega^2)}{3}, &
+b_5+b_1 &= -\frac{2P_5(i\sqrt{3})+P_5(k_5)+P_5(k_6)}{27\sqrt{3}}, \\
+a_5-a_1 &= \frac{P_5(k_6)-P_5(k_5)}{27}, &
+b_5-b_1 &= \frac{P_5(\omega)+P_5(\omega^2)}{\sqrt{3}}.
+\end{align*}
+Thus $|a_5|,|b_5|,|a_3|,|b_3|\le C_5'\varepsilon(|c|+|W_{3,0}|)$, forcing $c=0$ and $W_{3,0}=0$ for small $\varepsilon$, whence $W_3\equiv 0$, $R_1\equiv 0$, $\tilde W_1\equiv 0$, $a_1=b_1=0$, and $F_5\equiv 0$.
+\end{proof}
+
+\subsection{6D linear Tsarev--Goursat contraction, \texorpdfstring{$C_3$}{C\_3}-cocycle elimination, and 24 Morse--Bott circles}
+
+On $Q_{\delta_0}^{\C}$, define the six $D_6$-symmetrized normal angles $\varphi_1:=\theta_1-\frac{\pi}{2}$ ($\approx 0$), $\varphi_2:=\theta_2+\frac{\pi}{2}$ ($\approx\frac{2\pi}{3}$), $\varphi_3:=\theta_3+\frac{\pi}{2}$ ($\approx\frac{4\pi}{3}$), $\varphi_4:=\theta_4+\frac{\pi}{2}$ ($\approx\frac{\pi}{2}$), $\varphi_5:=\theta_5+\frac{\pi}{2}$ ($\approx\frac{7\pi}{6}$), and $\varphi_6:=\theta_6-\frac{\pi}{2}$ ($\approx-\frac{\pi}{6}$), whose flat projections $x\cos\varphi_i^{(0)}+y\sin\varphi_i^{(0)}$ are $(x,-\frac{1}{2}x+\frac{\sqrt{3}}{2}y,-\frac{1}{2}x-\frac{\sqrt{3}}{2}y,\; y,-\frac{\sqrt{3}}{2}x-\frac{1}{2}y,\frac{\sqrt{3}}{2}x-\frac{1}{2}y)$, with $|\sin(\varphi_j-\varphi_i)|\ge\frac{1}{4}$ on $Q_{\delta_0}^{\C}$. On $\mathcal{S}_{1/2}^{(6)}$, set
+\begin{align*}
+\tilde R_j(\xi_j) &:= 1+\varepsilon g_A(\xi_j) \qquad (j=1,2,3,\ T_A:=2\pi), \\
+\tilde R_j(\xi_j) &:= 1+\varepsilon g_B(\sqrt{3}\xi_j) \qquad (j=4,5,6,\ T_B:=\tfrac{2\pi}{\sqrt{3}}).
+\end{align*}
+Let $M_g$ bound both $\|g_A\|_{H^\infty}$ and $\|g_B\|_{H^\infty}$ on $\{|\operatorname{Im}\xi|<1\}$. Since $|\operatorname{Im}(\sqrt{3}\xi_{4,5,6})|<\frac{\sqrt{3}}{2}<1-\frac{1}{8}$, Cauchy's integral formula on disks of radii $\frac{1}{2}$ and $\frac{1}{8}$ bounds $\|g_A'\|_{H^\infty(|\operatorname{Im}\xi|<1/2)}\le 2M_g$ and $\|\frac{d}{d\xi}[g_B(\sqrt{3}\xi)]\|_{H^\infty(|\operatorname{Im}\xi|<1/2)}\le 8\sqrt{3}\,M_g$, yielding $|\Gamma_{ij}|\le C_0\varepsilon$ and $|c_{ij}|\le 2$ on $\mathcal{S}_{1/2}^{(6)}$. By Lemma~\ref{lem:tsarev} ($\partial_{\tilde R_i}\Lambda|_{\text{flat}}=\frac{1}{18}>0$), (TS$_6$) is identically compatible on $\mathcal{S}_{1/2}^{(6)}$.
+
+Fix slab radius $R:=\frac{5\pi}{2}$ (every shift component of $\tau_1,\tau_2$ below has magnitude $\le 2T_B=\frac{4\pi}{\sqrt{3}}<R$). For $33C_0\varepsilon\le\frac{1}{2}$ and $(\phi_A,\phi_B)\in(H^{\infty,\mathrm{odd}}_\alpha)^2$, Lemma~\ref{lem:lift}(2) ($d=6$, $R=\frac{5\pi}{2}$, $A_6:=A_6(\frac{5\pi}{2})<96$) yields the unique lift $\widetilde S=\widetilde S[\phi_A,\phi_B]$ with data $(\phi_A,\phi_A,\phi_A,\phi_B,\phi_B,\phi_B)$, which by uniqueness and Schwarz reflection is real on $\R^6$ and obeys exact $D_6$ symmetries: under $C_3$, $\widetilde S\circ\sigma_C = (\widetilde S_2,\widetilde S_3,\widetilde S_1,\widetilde S_5,\widetilde S_6,\widetilde S_4)$; under $S_y$,
+\[
+\widetilde S(\xi_1,\xi_3,\xi_2,-\xi_4,-\xi_6,-\xi_5) = (\widetilde S_1,\widetilde S_3,\widetilde S_2,-\widetilde S_4,-\widetilde S_6,-\widetilde S_5)(\xi);
+\]
+under $S_x$,
+\[
+\widetilde S(-\xi_1,-\xi_3,-\xi_2,\xi_4,\xi_6,\xi_5) = (-\widetilde S_1,-\widetilde S_3,-\widetilde S_2,\widetilde S_4,\widetilde S_6,\widetilde S_5)(\xi);
+\]
+and central inversion $\widetilde S(-\xi)=-\widetilde S(\xi)$. Under $\gamma_1=(2\pi,\frac{2\pi}{\sqrt{3}})$ and $\gamma_2=S_y(\gamma_1)$, the exact lattice shifts are
+\[
+\tau_1(\xi) := \xi + (T_A,0,-T_A,\; T_B,-2T_B,T_B), \qquad
+\tau_2(\xi) := \xi + (T_A,-T_A,0,\; -T_B,-T_B,2T_B),
+\]
+with affine solutions $U_i^{(1)}:=U_i^{(\gamma_1)}$ and $U_i^{(2)}:=U_i^{(\gamma_2)}$ whose symmetry-axis values are $(T_A,0,-T_A)$ on Orbit~A and $(T_B,-2T_B,T_B)$ on Orbit~B for $U^{(1)}$, and $(T_A,-T_A,0)$ on Orbit~A and $(-T_B,-T_B,2T_B)$ on Orbit~B for $U^{(2)}$, respectively. Define
+\begin{align*}
+\mathcal{G}_A(a) &:= \widetilde S_1(a+T_A,0,-T_A,T_B,-2T_B,T_B) - \widetilde S_1(a+T_A,0,0,0,0,0), \\
+\mathcal{G}_B(d) &:= \widetilde S_4(T_A,0,-T_A,d+T_B,-2T_B,T_B) - \widetilde S_4(0,0,0,d+T_B,0,0),
+\end{align*}
+and their symmetrizations $\mathcal{G}_{A,\mathrm{sym}}(a):=\frac{1}{2}(\mathcal{G}_A(a)+\mathcal{G}_A(-a-T_A))$ and $\mathcal{G}_{B,\mathrm{sym}}(d):=\frac{1}{2}(\mathcal{G}_B(d)+\mathcal{G}_B(-d-T_B))$ (with respect to $T_A$ and $T_B$, respectively). Integrating along bounded axis paths (length $<28$) via~\eqref{eq:SLd} bounds $\|\mathcal{G}_{A,\mathrm{sym}}\|_\alpha,\|\mathcal{G}_{B,\mathrm{sym}}\|_\alpha\le 252 A_6 C_0\varepsilon M_\phi$. By Lemma~\ref{lem:Iodd} ($\|\mathcal{I}_{\mathrm{odd}}^{(T_A)}\|\le 8$, $\|\mathcal{I}_{\mathrm{odd}}^{(T_B)}\|\le 12$), fixing $6048 A_6 C_0\varepsilon_0\le 1$ makes
+\[
+\mathcal{L}_6(\phi_A,\phi_B) := \Bigl(a - \mathcal{I}_{\mathrm{odd}}^{(T_A)}(\mathcal{G}_{A,\mathrm{sym}}),\;\; d - \mathcal{I}_{\mathrm{odd}}^{(T_B)}(\mathcal{G}_{B,\mathrm{sym}})\Bigr)
+\]
+a strict $\frac{1}{2}$-contraction on $(H^{\infty,\mathrm{odd}}_\alpha)^2$, giving a unique fixed point $(\phi_A^*,\phi_B^*)=(\id,\id)+O_{H^\infty_\alpha}(\varepsilon)$ obeying $\Delta_{T_A}\phi_A^*=T_A-\mathcal{G}_{A,\mathrm{sym}}$ and $\Delta_{T_B}\phi_B^*=T_B-\mathcal{G}_{B,\mathrm{sym}}$.
+
+\begin{proposition}[Global $\Ghex$-quasiperiodicity via central inversion and $C_3$-cocycle elimination]
+\label{prop:QP6}
+At $\widetilde S:=\widetilde S[\phi_A^*,\phi_B^*]$, both defect solutions $D_1\widetilde S_i(\xi):=\widetilde S_i(\tau_1\xi)-\widetilde S_i(\xi)-U_i^{(1)}(\xi)$ and $D_2\widetilde S_i(\xi):=\widetilde S_i(\tau_2\xi)-\widetilde S_i(\xi)-U_i^{(2)}(\xi)$ vanish identically on $\mathcal{S}_{1/2}^{(6)}$.
+\end{proposition}
+
+\begin{proof}
+Set $\delta_A(a):=D_1\widetilde S_1(a,0,0,0,0,0)$, $E_2(b):=D_1\widetilde S_2(0,b,0,0,0,0)$, $\delta_B(d):=D_1\widetilde S_4(0,0,0,d,0,0)$, and $\delta_5(e):=D_1\widetilde S_5(0,0,0,0,e,0)$. By $D_6$ symmetry: $D_1\widetilde S_3(0,0,c,0,0,0)=-\delta_A(-c)$ ($C_3,S_y$, central inversion), $D_1\widetilde S_6(0,0,0,0,0,f)=+\delta_B(f)$ ($C_3,S_x$), and $E_2(-b)=-E_2(b)$ ($C_3,S_x$). Using $\phi_B^*(e-2T_B)-\phi_B^*(e)+2T_B=\mathcal{G}_{B,\mathrm{sym}}(e-T_B)+\mathcal{G}_{B,\mathrm{sym}}(e-2T_B)\in H^\infty_\alpha$ for $\delta_5$, we have $M:=\max(\|\delta_A\|_\alpha,\|E_2\|_\alpha,\|\delta_B\|_\alpha,\|\delta_5\|_\alpha)<\infty$, and Lemma~\ref{lem:lift}(2) bounds both $D_1\widetilde S$ and $D_2\widetilde S$ (which is $S_y$-conjugate to $D_1\widetilde S$) by $A_6 M$ on all six slabs.
+
+\emph{Step A (Central-inversion bounds on $\delta_A,E_2,\delta_B$).} Central inversion, the fixed-point equations, and oddness of $E_2$ give $D_1\widetilde S_1(a,0,T_A,-T_B,2T_B,-T_B)=-\delta_A(a)$, $D_1\widetilde S_2(-T_A,b,T_A,-T_B,2T_B,-T_B)=-E_2(b)$, and $D_1\widetilde S_4(-T_A,0,T_A,d,2T_B,-T_B)=-\delta_B(d)$. Integrating (TS$_6$) along piecewise-axis paths of length $<30$ via~\eqref{eq:SLd} yields $2\max(\|\delta_A\|_\alpha,\|E_2\|_\alpha,\|\delta_B\|_\alpha)\le 90 A_6 C_0\varepsilon M$.
+
+\emph{Step B ($C_3$-cocycle elimination of double-period Axis~5 $\delta_5$).} Because $R_{240^\circ}(\gamma_1)=\gamma_2-\gamma_1$, the cyclic shift satisfies $\sigma_C(\tau_1-\id)=\tau_2-\tau_1$, so $C_3$-symmetry gives $\delta_5(e)=D_{\gamma_2-\gamma_1}\widetilde S_4(0,0,0,e,0,0)$, where the exact cocycle identity
+\begin{equation}
+\label{eq:C3ID}
+D_{\gamma_2-\gamma_1}\widetilde S_4(\xi) = D_2\widetilde S_4(\tau_1^{-1}\xi) - D_1\widetilde S_4(\tau_1^{-1}\xi)
+\end{equation}
+holds identically on $\mathcal{S}_{1/2}^{(6)}$. At $\xi=(0,0,0,e,0,0)$, $\tau_1^{-1}\xi=(-T_A,0,T_A,e-T_B,2T_B,-T_B)$, where Step~A gives $D_1\widetilde S_4(\tau_1^{-1}\xi)=-\delta_B(e-T_B)$. Meanwhile, $S_y$ gives $D_2\widetilde S_4(0,0,0,e-T_B,0,0)=-D_1\widetilde S_4(0,0,0,T_B-e,0,0)=-\delta_B(T_B-e)$; integrating $D_2\widetilde S_4$ from $(0,0,0,e-T_B,0,0)$ to $\tau_1^{-1}\xi$ along four bounded axis segments (length $<28$) via~\eqref{eq:SLd} yields $|D_2\widetilde S_4(\tau_1^{-1}\xi)+\delta_B(T_B-e)|\le 84 A_6 C_0\varepsilon M e^{\alpha|\operatorname{Re}(e-T_B)|}$. Combining both estimates in~\eqref{eq:C3ID} with $e^{\alpha T_B}<2$ gives $\|\delta_5\|_\alpha\le 4\|\delta_B\|_\alpha + 168 A_6 C_0\varepsilon M \le 348 A_6 C_0\varepsilon M$.
+
+Since $6048 A_6 C_0\varepsilon\le 1$, we obtain $M\le 348 A_6 C_0\varepsilon M < \frac{1}{15}M$, forcing $M=0$ and $D_1\widetilde S\equiv 0$; $S_y$-symmetry gives $D_2\widetilde S\equiv 0$ identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main3}]
+\emph{Hodograph recovery and properties~(1)--(3).} On $\mathcal{F}_i(x,y;\xi):=x\cos\varphi_i(\xi)+y\sin\varphi_i(\xi)-\widetilde S_i(\xi)$ ($i=1,\dots,6$), (TS$_6$) forces $\partial_{\xi_j}\mathcal{F}_i|_{\mathcal{F}=0}\equiv 0$ ($j\neq i$) and $\partial_{\xi_i}\mathcal{F}_i|_{\mathcal{F}=0}=-1+O(\varepsilon)$ (shrinking $\varepsilon$ so that $3C_0\varepsilon(6\pi+1)\le\frac{1}{2}$ makes the unweighted Volterra lift a $\frac{1}{2}$-contraction on $\{|\operatorname{Re}\xi_j|\le 6\pi+\frac{1}{4},\;|\operatorname{Im}\xi_j|\le\frac{1}{4}\}$, and Cauchy's formula in all coordinates gives $\widetilde S_i(\xi)=\xi_i+O_{C^1}(\varepsilon)$ on $K_6:=[-6\pi,6\pi]^6$). For all $(x,y)\in[-3\pi,3\pi]^2$, $\xi\mapsto\xi+\mathcal{F}(x,y;\xi)$ is a $\frac{1}{2}$-contraction on $\overline{B}(\xi^{(0)}(x,y),\frac{\pi}{2})$. Patching via Proposition~\ref{prop:QP6} gives a global $\Ghex$- and $D_6$-equivariant map $\xi\in C^\omega(\R^2,\R^6)$ solving~\eqref{eq:RIn} for $n=6$. Setting $(w_0,\dots,\Lambda_\varepsilon):=\Psi_6^{-1}(\tilde R)\in C^\omega(\Thex)$, Lemma~\ref{lem:RI} yields $\{H_\varepsilon,F_6\}\equiv 0$ with $F_6\in C^\omega(T^*\Thex)$ and
+\begin{equation}
+\label{eq:L6}
+\begin{aligned}
+\Lambda_\varepsilon(x,y) = 1 + \frac{\varepsilon}{18}\Bigl[&g_A(x)+g_A\!\Bigl(\frac{x-\sqrt{3}y}{2}\Bigr)+g_A\!\Bigl(\frac{x+\sqrt{3}y}{2}\Bigr) \\
+&+ g_B(\sqrt{3}y)+g_B\!\Bigl(\frac{3x+\sqrt{3}y}{2}\Bigr)+g_B\!\Bigl(\frac{3x-\sqrt{3}y}{2}\Bigr)\Bigr] + O(\varepsilon^2).
+\end{aligned}
+\end{equation}
+By the real-analytic Implicit Function Theorem and Cauchy's strip bounds, $\|\Lambda_\varepsilon-1\|_{L^\infty},\|\nabla\Lambda_\varepsilon\|_{L^\infty}\le C_*\varepsilon$, and all six fundamental Fourier modes $\{k_1,\dots,k_6\}$ have magnitude $\frac{\varepsilon}{18}|\hat g_{A,1}|+O(\varepsilon^2)$ or $\frac{\varepsilon}{18}|\hat g_{B,1}|+O(\varepsilon^2)$; hence Theorem~\ref{thm:excl6} rules out flatness and every polynomial integral of degree $\le 5$ independent of $H_\varepsilon$ (leaving only polynomials in $H_\varepsilon$ alone), while Theorem~\ref{thm:exclusion}(4) gives functional independence.
+
+\emph{Moduli embedding.} For $\mathbf{c}\in\BMB$ with $g_A=g_{\mathbf{c}}$ and $g_B(\xi)=\cos\xi$, $\widehat{\Lambda_{\varepsilon,\mathbf{c}}}(m,0)=\frac{\varepsilon}{36}c_m+\widehat{\mathcal{E}_{\mathbf{c}}}(m,0)\in\R$ ($1\le m\le N$) has zero first-order interference from Orbit~B and $O_N(\varepsilon^2)$ Lipschitz stability. For a uniform threshold $\varepsilon_N>0$ and every fixed $\varepsilon\in(0,\varepsilon_N]$, Theorem~\ref{thm:exclusion}(5) yields a continuous topological embedding of $\BMB$ into the space of Riemannian isometry classes.
+
+\emph{Morse--Bott integrability ($24$ critical circles).} Both $\xi_1\pmod{2\pi}$ and $\sqrt{3}\xi_4\pmod{2\pi}$ are primitive circle-valued submersions $\Thex\to\R/2\pi\Z$ (since $\sqrt{3}\xi_4$ shifts by $+2\pi$ under $\gamma_1$ and is invariant under $\gamma_1+\gamma_2$, a $\Z$-basis of $\Ghex$). Hence Orbit~A ($3\times 2\times 2=12$) and Orbit~B ($3\times 2\times 2=12$) produce exactly $24$ disjoint real-analytic critical circles on every $\{H=E\}\cong\T^3$; in these rescaled circle coordinates and $\theta$, the transverse Schur-complement Hessian determinant equals $(\pm 36\Lambda^3+O(\varepsilon))(\pm\varepsilon g''(\cdot))\neq\nobreak 0$.
+\end{proof}
+
+\input{sec789_expanded_addon.tex}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorems~\ref{thm:main1}--\ref{thm:main3} overturn the long-standing expectation that geodesic flows on the 2-torus admit only linear and quadratic polynomial integrals: the Bolsinov--Kozlov--Fomenko (1995) conjecture~\mbox{\cite[\S6(a)]{BKF1995}} and Kozlov's conjecture are false in both the real-analytic and smooth Morse--Bott categories across all three crystallographic degrees $n\in\{3,4,6\}$, and Theorem~\ref{thm:main1} ($n=3$) refutes the cubic conjectures of Bolsinov--Matveev--Miranda--Tabachnikov~\cite[Conjecture~3.2]{BMMT2018} and Burns--Matveev~\cite[Conjecture~10.2.1]{BurnsMatveev2021} in both regularity classes. At the same time, our counterexamples sit cleanly alongside every known obstruction. They are globally strictly hyperbolic, consistent with Bialy and Mironov's exclusion of elliptic regions~\cite{BialyMironov2011b}; they necessarily carry infinitely many nonzero Fourier modes (as required by Kozlov and Denisova's reducibility theorem for finite trigonometric-polynomial conformal factors~\cite{KozlovDenisova1994}); and they bifurcate from flat crystallographic tori rather than non-flat Liouville metrics, complementing Henheik's deformational rigidity theorem for specified conformal deformations preserving rational invariant tori~\cite{Henheik2025}. Unlike formal power series constructions~\cite{BialyMironov2015}, our Tsarev--Goursat fixed point automatically selects a rapidly decaying real-analytic Fourier profile on $\Ghex^*$ and $\Gsq^*$.
+
+By the crystallographic restriction theorem, $\Thex$ ($D_6$: $n=3,6$) and $\Tsq$ ($D_4$: $n=4$) are the only 2-tori whose lattice symmetries supply an orthogonal reflection reversing every characteristic direction. Yet Lemma~\ref{lem:tsarev} establishes full Tsarev compatibility for \emph{every} degree $n\ge 3$. In particular, for $n=5$ the flat background $g_5^{(0)}(\theta) = \sin(5\theta)+\frac{11}{3}\sin(3\theta)+16\sin\theta$ has five simple critical directions with rational slopes $\{\infty,\pm 1,\pm 2\}$, an invertible $5\times 5$ Vandermonde Jacobian, and full 5D compatibility~(TS$_5$). In the proposed $D_2$-symmetric scheme on the rhombic torus $\R^2/\Grhomb$ ($\Grhomb := \Z(2\pi,2\pi)+\Z(-2\pi,2\pi)$) detailed in Section~\ref{sec:n5frontier}, fixing arbitrary even input profiles $(g_1,g_2,g_3)$ leaves two residual 1D periodicity conditions unconstrained by lattice reflection symmetry (an even period-drift on the zero-shift axis and an uncoupled triple-period axis), whereas allowing $(g_1,g_2,g_3)$ to vary alongside the three odd axis data $(\phi_1,\phi_2,\phi_4)$ places six 1D functional unknowns against five 1D residual conditions. Recording this residual count makes no Fredholm, rank, or existence claim, while motivating our first conjecture.
+
+\begin{conjecture}[Non-crystallographic minimal degrees $n=5$ and $n\ge 7$]
+\label{conj:noncryst}
+For every integer $n\ge 5$ with $n\neq 6$, there exists a non-flat real-analytic Riemannian metric $\met=\Lambda(x,y)(dx^2+dy^2)$ on a 2-torus $\R^2/\Gamma$ whose geodesic flow admits a real-analytic homogeneous degree-$n$ polynomial first integral functionally independent of $H$ and no nontrivial polynomial first integral of degree $\le n-1$. In particular, for $n=5$ on $\R^2/\Grhomb$, an infinite-dimensional family of such real-analytic metrics exists near the rational-slope background $g_5^{(0)}(\theta)=\sin(5\theta)+\frac{11}{3}\sin(3\theta)+16\sin\theta$.
+\end{conjecture}
+
+A second natural frontier concerns the global continuation of our real-analytic branches as the perturbation amplitude $\varepsilon$ grows. Along the one-parameter cubic branch $\met_\varepsilon$ of Theorem~\ref{thm:main1} with $g(\xi)=\cos\xi$, define the Euclidean complex analyticity strip width of $\Lambda_\varepsilon$ in $\C^2$ by
+\[
+\rho(\varepsilon) := \sup\Bigl\{\rho>0 : \Lambda_\varepsilon\text{ extends holomorphically to }\{(x,y)\in\C^2 : (\operatorname{Im} x)^2+(\operatorname{Im} y)^2 < \rho^2\}\Bigr\}.
+\]
+In Section~\ref{sec:numerics}, finite-window spectral diagnostics on the midpoint-gauge Picard branch of Theorem~\ref{thm:cinfty3} (agreeing with Theorem~\ref{thm:main1} to $O(\varepsilon)$ and differing at $O(\varepsilon^2)$) track solutions smoothly up to $\varepsilon=0.40$; even-bin 1D Fourier decay fits of the forward label displacement follow $1.0033\ln(1/\varepsilon)+1.1371$ over $\varepsilon\in[0.05,0.40]$ (reaching $2.002$ at $\varepsilon=0.40$, alongside $2.009$ along the single dual-lattice conformal-factor slice $k=m+\omega$). While finite-window slice fits do not establish isotropy or the true maximal strip width in $\C^2$, they are consistent with the scale $\varepsilon\cosh\rho\sim O(1)$ near the hyperbolic discriminant boundary of $\Psi_3^{-1}$ and motivate our second conjecture.
+
+\begin{conjecture}[Maximal hyperbolic amplitude and analyticity-strip breakdown]
+\label{conj:breakdown}
+Along the one-parameter real-analytic branch $\met_\varepsilon$ of Theorem~\ref{thm:main1} with $g(\xi)=\cos\xi$ on $\Thex$ (and analogously on the midpoint-gauge branch of Theorem~\ref{thm:cinfty3}), there exists a finite maximal hyperbolic amplitude $\varepsilon_{\max}(3)\in(0,\infty)$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item For every $\varepsilon\in(0,\varepsilon_{\max}(3))$, the Euclidean analyticity strip width $\rho(\varepsilon)$ of $\Lambda_\varepsilon$ is strictly finite (no non-flat member of the branch is entire on $\C^2$) and satisfies $\rho(\varepsilon) = \ln(c_3/\varepsilon) + o(1)$ as $\varepsilon\to 0^+$ for a positive constant $c_3$; and
+  \item As $\varepsilon\uparrow\varepsilon_{\max}(3)$, $\rho(\varepsilon)\to 0^+$ as the image $(\tilde R_1,\tilde R_2,\tilde R_3)(\Thex)$ touches the discriminant boundary of $\Psi_3^{-1}$ where two characteristic directions coalesce, with no real-analytic global continuation crossing into a mixed hyperbolic--elliptic regime.
+\end{enumerate}
+\end{conjecture}
+
+Resolving either question would illuminate whether the crystallographic reflection mechanism uncovered here is only the first tier of a complete classification of higher-degree integrable geodesic flows on the 2-torus, and how far global real-analyticity persists toward the boundary of strict hyperbolicity.
+
+\par\vspace{1.2\baselineskip}\noindent\begin{minipage}{\textwidth}
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+\end{minipage}\par\medskip
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.8pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{AgapovBialyMironov2017}
+S.~V.~Agapov, M.~Bialy, and A.~E.~Mironov,
+\emph{Integrable magnetic geodesic flows on 2-torus: new examples via quasi-linear system of PDEs},
+Comm.\ Math.\ Phys.\ \textbf{351} (2017), no.~3, 993--1007.
+
+\bibitem{BialyMironov2011a}
+M.~Bialy and A.~E.~Mironov,
+\emph{Rich quasi-linear system for integrable geodesic flows on 2-torus},
+Discrete Contin.\ Dyn.\ Syst.\ \textbf{29} (2011), no.~1, 81--90.
+
+\bibitem{BialyMironov2011b}
+M.~Bialy and A.~E.~Mironov,
+\emph{Cubic and quartic integrals for geodesic flow on 2-torus via a system of the hydrodynamic type},
+Nonlinearity \textbf{24} (2011), no.~12, 3541--3554.
+
+\bibitem{BialyMironov2015}
+M.~Bialy and A.~E.~Mironov,
+\emph{Integrable geodesic flows on 2-torus: formal solutions and variational principle},
+J.\ Geom.\ Phys.\ \textbf{87} (2015), 39--47.
+
+\bibitem{BolsinovFomenko2000}
+A.~V.~Bolsinov and A.~T.~Fomenko,
+\emph{Integrable Geodesic Flows on Two-Dimensional Surfaces},
+Kluwer Academic/Plenum Publishers, New York, 2000.
+
+\bibitem{BolsinovFomenko2004}
+A.~V.~Bolsinov and A.~T.~Fomenko,
+\emph{Integrable Hamiltonian Systems: Geometry, Topology, Classification},
+Chapman \& Hall/CRC, Boca Raton, FL, 2004.
+
+\bibitem{BKF1995}
+A.~V.~Bolsinov, V.~V.~Kozlov, and A.~T.~Fomenko,
+\emph{The Maupertuis principle and geodesic flows on the sphere arising from integrable cases in the dynamics of a rigid body},
+Uspekhi Mat.\ Nauk \textbf{50}:3 (303) (1995), 3--32; English transl., Russian Math.\ Surveys \textbf{50}:3 (1995), 473--501.
+
+\bibitem{BMMT2018}
+A.~V.~Bolsinov, V.~S.~Matveev, E.~Miranda, and S.~Tabachnikov,
+\emph{Open problems, questions and challenges in finite-dimensional integrable systems},
+Phil.\ Trans.\ R.\ Soc.\ A \textbf{376} (2018), no.~2131, 20170430.
+
+\bibitem{BurnsMatveev2021}
+K.~Burns and V.~S.~Matveev,
+\emph{Open problems and questions about geodesics},
+Ergodic Theory Dynam.\ Systems \textbf{41} (2021), no.~3, 641--684.
+
+\bibitem{DenisovaKozlov2000}
+N.~V.~Denisova and V.~V.~Kozlov,
+\emph{Polynomial integrals of reversible mechanical systems with a two-dimensional torus as the configuration space},
+Mat.\ Sb.\ \textbf{191}:2 (2000), 43--63; English transl., Sb.\ Math.\ \textbf{191}:2 (2000), 189--208.
+
+\bibitem{Goel2026Focused}
+D.~Goel,
+\emph{The Bolsinov--Kozlov--Fomenko (1995) conjecture on the 2-torus is false},
+preprint (2026), \url{https://doi.org/10.5281/zenodo.24770088}
+
+\bibitem{Henheik2025}
+J.~Henheik,
+\emph{Deformational rigidity of integrable metrics on the torus},
+Ergodic Theory Dynam.\ Systems \textbf{45} (2025), 467--503.
+
+\bibitem{Kiyohara2001}
+K.~Kiyohara,
+\emph{Two-dimensional geodesic flows having first integrals of higher degree},
+Math.\ Ann.\ \textbf{320} (2001), no.~3, 487--505.
+
+\bibitem{Kolokoltsov1982}
+V.~N.~Kolokol'tsov,
+\emph{Geodesic flows on two-dimensional manifolds with an additional first integral that is polynomial in the velocities},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{46}:5 (1982), 994--1010; English transl., Math.\ USSR-Izv.\ \textbf{21}:2 (1983), 291--306.
+
+\bibitem{Kozlov1979}
+V.~V.~Kozlov,
+\emph{Topological obstructions to the integrability of natural mechanical systems},
+Dokl.\ Akad.\ Nauk SSSR \textbf{249}:6 (1979), 1299--1302; English transl., Soviet Math.\ Dokl.\ \textbf{20} (1979), 1413--1415.
+
+\bibitem{Kozlov1996}
+V.~V.~Kozlov,
+\emph{Symmetries, Topology and Resonances in Hamiltonian Mechanics},
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3), Vol.~31, Springer, Berlin, 1996.
+
+\bibitem{KozlovDenisova1994}
+V.~V.~Kozlov and N.~V.~Denisova,
+\emph{Polynomial integrals of geodesic flows on a two-dimensional torus},
+Mat.\ Sb.\ \textbf{185}:12 (1994), 49--64; English transl., Russian Acad.\ Sci.\ Sb.\ Math.\ \textbf{83}:2 (1995), 469--481.
+
+\bibitem{Matveev2025}
+V.~S.~Matveev,
+\emph{Real-analyticity of 2-dimensional superintegrable metrics and solution of two Bolsinov--Kozlov--Fomenko conjectures},
+Regul.\ Chaotic Dyn.\ \textbf{30} (2025), no.~4, 677--687.
+
+\bibitem{MatveevShevchishin2010}
+V.~S.~Matveev and V.~V.~Shevchishin,
+\emph{Differential invariants for cubic integrals of geodesic flows on surfaces},
+J.\ Geom.\ Phys.\ \textbf{60} (2010), no.~6--8, 833--856.
+
+\bibitem{Taimanov2016}
+I.~A.~Taimanov,
+\emph{On first integrals of geodesic flows on a two-torus},
+Proc.\ Steklov Inst.\ Math.\ \textbf{295} (2016), 225--242.
+
+\bibitem{Tsarev1991}
+S.~P.~Tsarëv,
+\emph{The geometry of Hamiltonian systems of hydrodynamic type. The generalized hodograph method},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{54}:5 (1990), 1048--1068; English transl., Math.\ USSR-Izv.\ \textbf{37}:2 (1991), 397--419.
+
+\end{thebibliography}
+
+\end{document}
