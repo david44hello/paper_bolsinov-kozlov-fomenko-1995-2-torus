@@ -1,0 +1,30 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BKFTorusRegistry.Paper.nonvacuity_admissible_cos",
+    "BKFTorusRegistry.Paper.nonvacuity_BMB",
+    "BKFTorusRegistry.Paper.theorem_2_3_part1_curvature_signs",
+    "BKFTorusRegistry.Paper.theorem_2_3_part2_no_linear_integral",
+    "BKFTorusRegistry.Paper.theorem_2_3_part3_deg_le_2_reduction",
+    "BKFTorusRegistry.Paper.theorem_2_3_part4_functional_independence",
+    "BKFTorusRegistry.Paper.theorem_2_3_part5_isometry_fourier_invariant",
+    "BKFTorusRegistry.Paper.theorem_1_1_cubic_disproof",
+    "BKFTorusRegistry.Paper.theorem_1_1_cubic_gh_embedding",
+    "BKFTorusRegistry.Paper.theorem_5_1_minimal_deg4_exclusion",
+    "BKFTorusRegistry.Paper.theorem_1_2_quartic_disproof",
+    "BKFTorusRegistry.Paper.theorem_1_2_quartic_gh_embedding",
+    "BKFTorusRegistry.Paper.theorem_6_1_minimal_deg6_exclusion",
+    "BKFTorusRegistry.Paper.theorem_1_3_sextic_disproof",
+    "BKFTorusRegistry.Paper.theorem_1_3_sextic_gh_embedding",
+    "BKFTorusRegistry.Paper.sec1_1_smooth_category_refutation",
+    "BKFTorusRegistry.Paper.myers_steenrod_torus"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

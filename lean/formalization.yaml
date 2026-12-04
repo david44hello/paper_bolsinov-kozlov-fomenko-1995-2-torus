@@ -1,0 +1,220 @@
+version: v0.4
+project:
+  name: The Bolsinov-Kozlov-Fomenko (1995) Conjecture on the 2-Torus Is False
+  description: >-
+    This formalization proves unconditionally in Lean 4 from Lean's three standard axioms alone
+    (propext, Classical.choice, Quot.sound), with zero custom axioms, zero external mathematical
+    hypotheses, and zero sorry anywhere in the proof library, the real-analytic and smooth
+    Morse-Bott counterexamples to the Bolsinov-Kozlov-Fomenko (1995) conjecture on the 2-torus at
+    minimal integral degrees n = 3, 4, and 6 (Theorems 1.1, 1.2, and 1.3), together with
+    Theorems 2.3, 5.1, and 6.1, the smooth-category refutation, and an unconditional 2D
+    Myers-Steenrod existence theorem on conformal 2-tori: (1) non-flat real-analytic D_6- and
+    D_4-invariant conformal metrics on the hexagonal torus (n = 3, 6) and square torus (n = 4)
+    whose Gaussian curvature takes both strictly positive and strictly negative values; (2)
+    functionally independent homogeneous degree-n polynomial first integrals on every positive
+    energy surface with no nontrivial C^1 polynomial first integral of any lower degree (every
+    lower-degree C^1 polynomial integral is a polynomial in H, and in degree 3 there is no
+    nonzero Killing vector field); (3) for every N >= 1, compact N-dimensional Morse-Bott
+    families parametrized by B_N^{MB} with exactly 12, 16, and 24 pairwise disjoint embedded
+    real-analytic non-degenerate critical circles on every positive energy surface; and (4)
+    unconditional Gromov-Hausdorff topological embeddings (Topology.IsEmbedding) of B_N^{MB} into
+    GromovHausdorff.GHSpace via a self-contained proof that metric-space isometric C^2 conformal
+    2-tori on the same lattice admit a C^1 Riemannian isometry.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.DG
+  - math.DS
+  - math.SG
+  - math.CV
+  msc2020:
+  - 53D25
+  - 37J35
+  - 53C22
+  - 35L50
+sources:
+- title: The Bolsinov-Kozlov-Fomenko (1995) conjecture on the 2-torus is false
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24770088
+  type: paper
+  location: https://hexagonmath.org/2612.00314
+  relationship: formalizes
+- title: 'Expanded Version of "The Bolsinov-Kozlov-Fomenko (1995) conjecture on the 2-torus is false"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24770082
+  type: paper
+  location: https://hexagonmath.org/2612.00313
+  relationship: background
+status:
+  scope: >-
+    Formalizes the Focused paper (v1.20, Hexagon 2612.00314, Zenodo 10.5281/zenodo.24770088, 27
+    pp.) in Lean 4.35.0: all 35 mapped declarations in BKFTorus.Paper.Statements are proved
+    unconditionally from Lean's three standard axioms alone (propext, Classical.choice,
+    Quot.sound), with zero custom axioms, zero external hypotheses, and zero sorry anywhere in
+    lean/BKFTorus/. The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean,
+    588 lines / 32.2 KiB, namespace BKFTorusRegistry) compares 17 unconditional headline
+    declarations covering all six numbered theorems (Theorems 1.1, 1.2, 1.3 including both the
+    core counterexample/Morse-Bott statements and all three unconditional Gromov-Hausdorff
+    topological embeddings, Theorem 2.3 parts (1)-(5), Theorem 5.1, and Theorem 6.1), the 2D
+    Myers-Steenrod existence implication on conformal 2-tori (myers_steenrod_torus), the
+    smooth-category refutation (sec1_1_smooth_category_refutation), and the non-vacuity witnesses
+    for AdmissibleProfile and B_N^{MB}; lean/RegistrySolution.lean discharges all 17 directly
+    from the untouched BKFTorus.Paper.Statements library. The remaining 18 supporting
+    declarations in BKFTorus.Paper.Statements (Equation (2) complex Poisson bracket, Section 2.1
+    lattice duality, Lemmas 2.1, 2.2, 3.1, 3.2(2), and 4.1, existence/uniqueness/weighted-norm
+    bounds for Lemma 3.2(1), Sections 4.2/5.2/6.2 contraction and Propositions 4.2/5.2/6.2
+    quasiperiodicity, Section 4.3 profile critical points, Sections 5.1/6.1 normal-form
+    inversions, Section 7 quintic rational-slope flat background, and nonvacuity_CompatibleTS)
+    are all proved in the same library and checked by the 35-target companion comparator under
+    comparator/. Explicitly NOT formalized in Lean: Figure 2 (explanatory characteristic-fan and
+    trajectory-closure diagram), Conjectures 7.1 and 7.2 (open problems), historical/companion
+    literature pointers in Sections 1 and 7, and additional sections appearing only in the
+    background Expanded companion (Hexagon 2612.00313, Zenodo 10.5281/zenodo.24770082).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: Automated proof-engineering tools wrote Lean and ran machine verification checks under the author's direction.
+fidelity:
+  divergences: >-
+    None on any of the six numbered theorems (Theorems 1.1, 1.2, 1.3, 2.3, 5.1, and 6.1), the
+    three Gromov-Hausdorff embeddings, or the smooth-category refutation. To keep
+    lean/RegistryChallenge.lean self-contained, Mathlib-only, and free of proof-term overhead in
+    definitions (588 lines, zero sorry in definitions), the Gromov-Hausdorff statements in
+    BKFTorusRegistry quantify over a compact MetricSpace structure on TorusMetricSpace whose
+    distance function equals riemannianDist (uniquely determined by MetricSpace.ext) and
+    RegistrySolution instantiates it with BKFTorus's proved TorusMetric instances. Three scope
+    precisions are documented in lean/WHAT_TO_READ.md and lean/AUDIT_NOTES.md: (1)
+    myers_steenrod_torus exports the existential implication needed by the Gromov-Hausdorff
+    embeddings (metric-space isometric C^2 conformal 2-tori on the same lattice admit a C^1
+    Riemannian isometry), while the internal proof in BKFTorus/Proofs/MyersSteenrod2D.lean lifts
+    a given metric isometry e with projection identity hphi_proj; (2) outside the 17-target
+    RegistryChallenge.lean, in the companion 35-target suite lemma_3_2_part1_darboux_2d exports
+    existence, uniqueness, and the printed weighted-norm bounds for solutions of the 2D Darboux
+    integral equations on Omega_{2pi} without exposing the arbitrary-input 1/2-Lipschitz operator
+    bound in its public type; and (3) sec4_2, sec5_2, and sec6_2 define the operators L, L_4, L_6
+    by the printed explicit odd-inverse formulas inside QuasiperiodicityN{3,4,6}.lean while
+    exporting their period increments, contraction bounds, fixed-point closeness, and global
+    lattice quasiperiodicity.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    An independent cross-model reader matched all definitions, all 35 mapped declarations, and the
+    machine receipts against the posted Focused v1.20 paper (Hexagon 2612.00314, Zenodo
+    10.5281/zenodo.24770088, PDF MD5 8036ad87b75073d190f3d4bea7969e7a, TeX MD5
+    bf9b43f9bfef80de67570a0898d2b816), confirming unqualified fidelity for Theorems 1.1-1.3, all
+    three Gromov-Hausdorff embeddings, Theorems 2.3, 5.1, and 6.1, Lemmas 2.1, 2.2, 3.1, 3.2(2),
+    and 4.1, and the smooth refutation, and identifying the three scope precisions recorded in
+    fidelity.divergences above. On the byte-identical BKFTorus library and comparator/, an
+    independent verifier executed cold bash scripts/check.sh (35/35 standard axioms alone), full
+    kernel_replay.sh (23/23 declaration-bearing modules plus 6/6 export checkers: leanchecker,
+    leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron), standalone nanoda 0.4.32
+    (60,625 declarations), and 3-mode 35-target lake comparator (standard, 6-kernel --paranoid,
+    and external nanoda 0.4.32). For this pure Apache-2.0 palomar/v2.01 snapshot, an independent
+    verifier confirmed byte-identity of lean/BKFTorus/ and comparator/, verified zero license or
+    hygiene leaks and sole author metadata, ran the local Palomar metadata/source checks with
+    zero issues, and independently verified the 17-target RegistryChallenge/RegistrySolution
+    comparator (standard, external nanoda 0.4.32, all six external/paranoid kernels, and a
+    negative changed-statement control) alongside the packaging comparator run.
+alignment:
+  namespace: BKFTorusRegistry.Paper
+  statements:
+  - source: Non-vacuity witness for admissible profiles (Section 1, Theorem 1.1, p. 4)
+    lean: BKFTorusRegistry.Paper.nonvacuity_admissible_cos
+    module: RegistryChallenge
+    status: proved
+    note: Exhibits g(z) = cos z as a valid AdmissibleProfile on the strip {|Im z| < 1} (proved from BKFTorus.Paper.nonvacuity_admissible_cos).
+  - source: Non-vacuity and compactness of parameter cube B_N^{MB} (Equation (1), Section 1)
+    lean: BKFTorusRegistry.Paper.nonvacuity_BMB
+    module: RegistryChallenge
+    status: proved
+    note: Proves B_N^{MB} is nonempty and compact for every integer N >= 1 (proved from BKFTorus.Paper.nonvacuity_BMB).
+  - source: Theorem 2.3(1) Gaussian curvature formula and both signs (Section 2.4)
+    lean: BKFTorusRegistry.Paper.theorem_2_3_part1_curvature_signs
+    module: RegistryChallenge
+    status: proved
+    note: Proves K_g = -Delta(log Lambda)/(2 Lambda) from Christoffel symbols and strict positive/negative curvature under the three-distinct-lines Fourier support hypothesis (proved from BKFTorus.Paper.theorem_2_3_part1_curvature_signs).
+  - source: Theorem 2.3(2) No nonzero C^1 linear first integral (Section 2.4)
+    lean: BKFTorusRegistry.Paper.theorem_2_3_part2_no_linear_integral
+    module: RegistryChallenge
+    status: proved
+    note: Rules out any nonzero C^1 homogeneous linear first integral (Killing vector field) under the three-distinct-lines Fourier support hypothesis (proved from BKFTorus.Paper.theorem_2_3_part2_no_linear_integral).
+  - source: Theorem 2.3(3) Reduction of degree <= 2 polynomial first integrals (Section 2.4)
+    lean: BKFTorusRegistry.Paper.theorem_2_3_part3_deg_le_2_reduction
+    module: RegistryChallenge
+    status: proved
+    note: Proves every C^1 polynomial first integral of degree <= 2 has the form c_2 H + c_0 under the three-distinct-lines Fourier support hypothesis (proved from BKFTorus.Paper.theorem_2_3_part3_deg_le_2_reduction).
+  - source: Theorem 2.3(4) Functional independence of homogeneous degree-n integrals (Section 2.4)
+    lean: BKFTorusRegistry.Paper.theorem_2_3_part4_functional_independence
+    module: RegistryChallenge
+    status: proved
+    note: Proves dH and dF_n are linearly independent on a dense open subset of every positive energy surface H = E > 0 for every n >= 3 with nonzero top harmonic (proved from BKFTorus.Paper.theorem_2_3_part4_functional_independence).
+  - source: Theorem 2.3(5) Fourier-modulus invariance under C^1 Riemannian isometries (Section 2.4)
+    lean: BKFTorusRegistry.Paper.theorem_2_3_part5_isometry_fourier_invariant
+    module: RegistryChallenge
+    status: proved
+    note: Proves any C^1 Riemannian isometry between Aut(Gamma)-invariant conformal metrics on Gamma_hex or Gamma_sq preserves |Lambda_hat(k)| for all k in Gamma* (proved from BKFTorus.Paper.theorem_2_3_part5_isometry_fourier_invariant).
+  - source: Theorem 1.1 Cubic (n = 3) real-analytic Morse-Bott counterexample on T^2_hex (Section 1)
+    lean: BKFTorusRegistry.Paper.theorem_1_1_cubic_disproof
+    module: RegistryChallenge
+    status: proved
+    note: Real-analytic D_6-invariant conformal metrics on T^2_hex with minimal-degree-3 homogeneous integral, both curvature signs, no Killing field, no nontrivial degree <= 2 C^1 integral, 12 Morse-Bott critical circles on every positive energy surface, GH continuity, and pairwise C^1 non-isometry on B_N^{MB} (proved from BKFTorus.Paper.theorem_1_1_cubic_disproof).
+  - source: Theorem 1.1 Gromov-Hausdorff topological embedding of B_N^{MB} (Section 1)
+    lean: BKFTorusRegistry.Paper.theorem_1_1_cubic_gh_embedding
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional Topology.IsEmbedding of B_N^{MB} into GromovHausdorff.GHSpace by cubically integrable 12-circle Morse-Bott metrics for every N >= 1 (proved from BKFTorus.Paper.theorem_1_1_cubic_gh_embedding).
+  - source: Theorem 5.1 Minimal degree-4 Fourier exclusion on T^2_sq (Section 5.1)
+    lean: BKFTorusRegistry.Paper.theorem_5_1_minimal_deg4_exclusion
+    module: RegistryChallenge
+    status: proved
+    note: Proves both curvature signs and that every C^1 polynomial first integral of degree <= 3 reduces to c_2 H + c_0 for small-amplitude metrics on T^2_sq with four non-vanishing modes (proved from BKFTorus.Paper.theorem_5_1_minimal_deg4_exclusion).
+  - source: Theorem 1.2 Quartic (n = 4) real-analytic Morse-Bott counterexample on T^2_sq (Section 1)
+    lean: BKFTorusRegistry.Paper.theorem_1_2_quartic_disproof
+    module: RegistryChallenge
+    status: proved
+    note: Real-analytic D_4-invariant conformal metrics on T^2_sq with minimal-degree-4 homogeneous integral, both curvature signs, reduction of all degree <= 3 C^1 integrals to c_2 H + c_0, 16 Morse-Bott critical circles on every positive energy surface, GH continuity, and pairwise C^1 non-isometry on B_N^{MB} (proved from BKFTorus.Paper.theorem_1_2_quartic_disproof).
+  - source: Theorem 1.2 Gromov-Hausdorff topological embedding of B_N^{MB} (Section 1)
+    lean: BKFTorusRegistry.Paper.theorem_1_2_quartic_gh_embedding
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional Topology.IsEmbedding of B_N^{MB} into GromovHausdorff.GHSpace by quartically integrable 16-circle Morse-Bott metrics for every N >= 1 (proved from BKFTorus.Paper.theorem_1_2_quartic_gh_embedding).
+  - source: Theorem 6.1 Minimal degree-6 Fourier exclusion on T^2_hex (Section 6.1)
+    lean: BKFTorusRegistry.Paper.theorem_6_1_minimal_deg6_exclusion
+    module: RegistryChallenge
+    status: proved
+    note: Proves both curvature signs and that every C^1 polynomial first integral of degree <= 5 reduces to c_4 H^2 + c_2 H + c_0 for small-amplitude metrics on T^2_hex with six non-vanishing modes (proved from BKFTorus.Paper.theorem_6_1_minimal_deg6_exclusion).
+  - source: Theorem 1.3 Sextic (n = 6) real-analytic Morse-Bott counterexample on T^2_hex (Section 1)
+    lean: BKFTorusRegistry.Paper.theorem_1_3_sextic_disproof
+    module: RegistryChallenge
+    status: proved
+    note: Real-analytic D_6-invariant conformal metrics on T^2_hex with minimal-degree-6 homogeneous integral, both curvature signs, reduction of all degree <= 5 C^1 integrals to c_4 H^2 + c_2 H + c_0, 24 Morse-Bott critical circles on every positive energy surface, GH continuity, and pairwise C^1 non-isometry on B_N^{MB} (proved from BKFTorus.Paper.theorem_1_3_sextic_disproof).
+  - source: Theorem 1.3 Gromov-Hausdorff topological embedding of B_N^{MB} (Section 1)
+    lean: BKFTorusRegistry.Paper.theorem_1_3_sextic_gh_embedding
+    module: RegistryChallenge
+    status: proved
+    note: Unconditional Topology.IsEmbedding of B_N^{MB} into GromovHausdorff.GHSpace by sextically integrable 24-circle Morse-Bott metrics for every N >= 1 (proved from BKFTorus.Paper.theorem_1_3_sextic_gh_embedding).
+  - source: Section 1.1 Smooth (C^infinity) category refutation (Section 1.1)
+    lean: BKFTorusRegistry.Paper.sec1_1_smooth_category_refutation
+    module: RegistryChallenge
+    status: proved
+    note: Proves every real-analytic function on R^2 is C^infinity (using ContDiff R infty, not top), transferring Theorems 1.1-1.3 to the smooth Morse-Bott category (proved from BKFTorus.Paper.sec1_1_smooth_category_refutation).
+  - source: 2D Myers-Steenrod existence implication on conformal 2-tori (Sections 1 and 4.3)
+    lean: BKFTorusRegistry.Paper.myers_steenrod_torus
+    module: RegistryChallenge
+    status: proved
+    note: Proves unconditionally that metric-space isometric C^2 conformal 2-tori on the same lattice admit a C^1 Riemannian isometry (proved from BKFTorus.Paper.myers_steenrod_torus).
