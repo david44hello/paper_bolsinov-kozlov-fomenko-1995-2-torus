@@ -47,19 +47,19 @@
 
   \draw[blue!70!black, line width=0.85pt] (-1.68, 0) -- (1.68, 0);
   \draw[blue!70!black, line width=0.85pt] (0, -1.68) -- (0, 1.68);
-  \draw[orange!70!black, densely dashed, line width=0.85pt] (-1.50, -1.50) -- (1.50, 1.50);
-  \draw[orange!70!black, densely dashed, line width=0.85pt] (-1.50, 1.50) -- (1.50, -1.50);
+  \draw[orange!55!black, densely dashed, line width=0.85pt] (-1.50, -1.50) -- (1.50, 1.50);
+  \draw[orange!55!black, densely dashed, line width=0.85pt] (-1.50, 1.50) -- (1.50, -1.50);
 
   \foreach \x/\y in {0.82/0, -0.82/0, 0/0.82, 0/-0.82} {
     \fill[blue!75!black, draw=black, line width=0.5pt] (\x, \y) circle (2.8pt);
   }
   \foreach \x/\y in {0.82/0.82, -0.82/-0.82, 0.82/-0.82, -0.82/0.82} {
-    \node[fill=orange!80!black, draw=black, line width=0.5pt, minimum size=4.6pt, inner sep=0pt] at (\x, \y) {};
+    \node[fill=orange!65!black, draw=black, line width=0.5pt, minimum size=4.6pt, inner sep=0pt] at (\x, \y) {};
   }
   \node[blue!70!black, font=\scriptsize, fill=white, inner sep=1pt] at (1.14, 0.24) {$1$};
   \node[blue!70!black, font=\scriptsize, fill=white, inner sep=1pt] at (0.24, 1.14) {$i$};
-  \node[orange!70!black, font=\scriptsize, fill=white, inner sep=1pt] at (1.40, 0.90) {$1+i$};
-  \node[orange!70!black, font=\scriptsize, fill=white, inner sep=1pt] at (1.40, -0.90) {$1-i$};
+  \node[orange!55!black, font=\scriptsize, fill=white, inner sep=1pt] at (1.40, 0.90) {$1+i$};
+  \node[orange!55!black, font=\scriptsize, fill=white, inner sep=1pt] at (1.40, -0.90) {$1-i$};
   \node[font=\scriptsize, text=gray!35!black, align=center] at (0.0, -1.98) {8 marks ($\pm k$) span 4 lines};
 \end{scope}
 
@@ -84,22 +84,22 @@
     \fill[blue!75!black, draw=black, line width=0.5pt] (\ang:-0.76) circle (2.6pt);
   }
   \foreach \ang in {90, 30, 150} {
-    \draw[orange!70!black, densely dashed, line width=0.8pt] (\ang:-1.60) -- (\ang:1.60);
-    \node[fill=orange!80!black, draw=black, line width=0.5pt, minimum size=4.4pt, inner sep=0pt] at (\ang:1.316) {};
-    \node[fill=orange!80!black, draw=black, line width=0.5pt, minimum size=4.4pt, inner sep=0pt] at (\ang:-1.316) {};
+    \draw[orange!55!black, densely dashed, line width=0.8pt] (\ang:-1.60) -- (\ang:1.60);
+    \node[fill=orange!65!black, draw=black, line width=0.5pt, minimum size=4.4pt, inner sep=0pt] at (\ang:1.316) {};
+    \node[fill=orange!65!black, draw=black, line width=0.5pt, minimum size=4.4pt, inner sep=0pt] at (\ang:-1.316) {};
   }
   \node[blue!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.06, -0.22) {$k_1$};
-  \node[blue!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.72, 0.92) {$k_2$};
+  \node[blue!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.78, 0.90) {$k_2$};
   \node[blue!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (-0.84, 0.92) {$k_3$};
-  \node[orange!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.38, 1.50) {$k_4$};
-  \node[orange!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.52, 0.92) {$k_5$};
-  \node[orange!70!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (-1.54, 0.92) {$k_6$};
+  \node[orange!55!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.38, 1.50) {$k_4$};
+  \node[orange!55!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.52, 0.92) {$k_5$};
+  \node[orange!55!black, font=\scriptsize, fill=white, inner sep=0.8pt] at (-1.54, 0.92) {$k_6$};
   \node[font=\scriptsize, text=gray!35!black, align=center] at (0.0, -1.98) {12 marks ($\pm k_j$) span 6 lines};
 \end{scope}
 
 \node[draw=gray!45, fill=white, rounded corners=2pt, inner sep=3.5pt, font=\scriptsize] at (0, -2.58) {%
   \tikz[baseline=-0.5ex]\fill[blue!75!black,draw=black,line width=0.45pt] (0,0) circle (2.4pt);\;Orbit~A / axial modes ($|k|=1$)\quad
-  \tikz[baseline=-0.5ex,sharp corners]\fill[orange!80!black,draw=black,line width=0.45pt] (-2.2pt,-2.2pt) rectangle (2.2pt,2.2pt);\;Orbit~B / diagonal modes ($|k|=\sqrt{2},\sqrt{3}$)\quad
+  \tikz[baseline=-0.5ex,sharp corners]\fill[orange!65!black,draw=black,line width=0.45pt] (-2.2pt,-2.2pt) rectangle (2.2pt,2.2pt);\;Orbit~B / diagonal modes ($|k|=\sqrt{2},\sqrt{3}$)\quad
   \tikz[baseline=-0.5ex]\draw[red!70!black,densely dashed,line width=0.85pt] (0,0)--(0.45,0);\;quadratic 2-line obstruction%
 };
 

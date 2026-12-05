@@ -5,7 +5,7 @@
   x=1cm, y=1cm,
   font=\footnotesize,
   box/.style={draw, rounded corners=2.5pt, align=center, inner sep=2.5pt, line width=0.8pt},
-  known/.style={box, fill=gray!14, draw=gray!58!black, text=black},
+  known/.style={box, fill=green!14, draw=green!52!black, text=black},
   disproved/.style={box, fill=red!10, draw=red!74!black, line width=1.65pt, text=black},
   built/.style={box, fill=blue!7, draw=blue!62!black, line width=1.25pt, text=black},
   openbox/.style={box, fill=white, draw=gray!68!black, densely dashed, line width=0.85pt, text=black},
@@ -23,25 +23,25 @@
 
 \node[rowlbl, text=gray!35!black] at (-1.12, 4.38) {BEFORE\\{\scriptsize(1995--2026)}};
 
-\node[known, text width=1.96cm, minimum height=1.62cm] (b1) at (1.00, 4.38) {\textbf{Known}\\{\scriptsize Killing}\\{\scriptsize (deg $1$)}};
-\node[known, text width=1.96cm, minimum height=1.62cm] (b2) at (3.16, 4.38) {\textbf{Known}\\{\scriptsize Liouville}\\{\scriptsize (deg $2$)}};
-\node[openbox, text width=1.96cm, minimum height=1.62cm] (b3) at (5.32, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize BKF (1995)}\\{\scriptsize BMMT 3.2}};
-\node[openbox, text width=1.96cm, minimum height=1.62cm] (b4) at (7.48, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize formal only}\\{\scriptsize (BM 2015)}};
-\node[openbox, text width=1.96cm, minimum height=1.62cm] (b5) at (9.64, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize open;}\\{\scriptsize no example}};
-\node[openbox, text width=1.96cm, minimum height=1.62cm] (b6) at (11.80, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize Kozlov}\\{\scriptsize conjecture}};
-\node[openbox, text width=1.96cm, minimum height=1.62cm] (b7) at (13.96, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize open;}\\{\scriptsize no example}};
+\node[known, text width=1.84cm, minimum height=1.62cm] (b1) at (1.00, 4.38) {\textbf{Known}\\{\scriptsize Killing}\\{\scriptsize (deg $1$)}};
+\node[known, text width=1.84cm, minimum height=1.62cm] (b2) at (3.16, 4.38) {\textbf{Known}\\{\scriptsize Liouville}\\{\scriptsize (deg $2$)}};
+\node[openbox, text width=1.84cm, minimum height=1.62cm] (b3) at (5.32, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize BKF (1995)}\\{\scriptsize BMMT 3.2}};
+\node[openbox, text width=1.84cm, minimum height=1.62cm] (b4) at (7.48, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize formal only}\\{\scriptsize (BM 2015)}};
+\node[openbox, text width=1.84cm, minimum height=1.62cm] (b5) at (9.64, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize open;}\\{\scriptsize no example}};
+\node[openbox, text width=1.84cm, minimum height=1.62cm] (b6) at (11.80, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize Kozlov}\\{\scriptsize conjecture}};
+\node[openbox, text width=1.84cm, minimum height=1.62cm] (b7) at (13.96, 4.38) {{\scriptsize\textbf{Conj.: NONE}}\\{\scriptsize open;}\\{\scriptsize no example}};
 
 \node[rowlbl, text=red!74!black] at (-1.12, 1.88) {AFTER\\{\scriptsize(This paper)}};
 
-\node[known, text width=1.96cm, minimum height=1.72cm] (a1) at (1.00, 1.88) {\textbf{Known}\\{\scriptsize Killing}\\{\scriptsize (deg $1$)}};
-\node[known, text width=1.96cm, minimum height=1.72cm] (a2) at (3.16, 1.88) {\textbf{Known}\\{\scriptsize Liouville}\\{\scriptsize (deg $2$)}};
-\node[disproved, text width=1.96cm, minimum height=1.72cm] (a3) at (5.32, 1.88) {\setlength{\fboxsep}{1.5pt}\colorbox{red!74!black}{\color{white}\fontsize{6.3pt}{7.5pt}\selectfont\bfseries DISPROVED}\\[2pt]{\scriptsize $C^\omega$ on $\mathbb{T}^2_{\mathrm{hex}}$}\\{\scriptsize $12$ circles}};
-\node[disproved, text width=1.96cm, minimum height=1.72cm] (a4) at (7.48, 1.88) {\setlength{\fboxsep}{1.5pt}\colorbox{red!74!black}{\color{white}\fontsize{6.3pt}{7.5pt}\selectfont\bfseries DISPROVED}\\[2pt]{\scriptsize $C^\omega$ on $\mathbb{T}^2_{\mathrm{sq}}$}\\{\scriptsize $16$ circles}};
-\node[openbox, text width=1.96cm, minimum height=1.72cm] (a5) at (9.64, 1.88) {{\scriptsize\textbf{Still OPEN}}\\\ifdefined\isexpanded{\scriptsize local 5D (\S\ref{sec:n5frontier})}\\{\scriptsize (Conj.~\ref{conj:noncryst})}\else{\scriptsize non-cryst.}\\{\scriptsize (Conj.~\ref{conj:noncryst})}\fi};
-\node[disproved, text width=1.96cm, minimum height=1.72cm] (a6) at (11.80, 1.88) {\setlength{\fboxsep}{1.5pt}\colorbox{red!74!black}{\color{white}\fontsize{6.3pt}{7.5pt}\selectfont\bfseries DISPROVED}\\[2pt]{\scriptsize $C^\omega$ on $\mathbb{T}^2_{\mathrm{hex}}$}\\{\scriptsize $24$ circles}};
-\node[openbox, text width=1.96cm, minimum height=1.72cm] (a7) at (13.96, 1.88) {{\scriptsize\textbf{Still OPEN}}\\{\scriptsize non-cryst.}\\{\scriptsize (Conj.~\ref{conj:noncryst})}};
+\node[known, text width=1.84cm, minimum height=1.72cm] (a1) at (1.00, 1.88) {\textbf{Known}\\{\scriptsize Killing}\\{\scriptsize (deg $1$)}};
+\node[known, text width=1.84cm, minimum height=1.72cm] (a2) at (3.16, 1.88) {\textbf{Known}\\{\scriptsize Liouville}\\{\scriptsize (deg $2$)}};
+\node[disproved, text width=1.84cm, minimum height=1.72cm] (a3) at (5.32, 1.88) {\setlength{\fboxsep}{1.5pt}\colorbox{red!74!black}{\color{white}\fontsize{6.3pt}{7.5pt}\selectfont\bfseries DISPROVED}\\[2pt]{\scriptsize $C^\omega$ on $\mathbb{T}^2_{\mathrm{hex}}$}\\{\scriptsize $12$ circles}};
+\node[disproved, text width=1.84cm, minimum height=1.72cm] (a4) at (7.48, 1.88) {\setlength{\fboxsep}{1.5pt}\colorbox{red!74!black}{\color{white}\fontsize{6.3pt}{7.5pt}\selectfont\bfseries DISPROVED}\\[2pt]{\scriptsize $C^\omega$ on $\mathbb{T}^2_{\mathrm{sq}}$}\\{\scriptsize $16$ circles}};
+\node[openbox, text width=1.84cm, minimum height=1.72cm] (a5) at (9.64, 1.88) {{\scriptsize\textbf{Still OPEN}}\\\ifdefined\isexpanded{\scriptsize local 5D (\S\ref{sec:n5frontier})}\\{\scriptsize (Conj.~\ref{conj:noncryst})}\else{\scriptsize non-cryst.}\\{\scriptsize (Conj.~\ref{conj:noncryst})}\fi};
+\node[disproved, text width=1.84cm, minimum height=1.72cm] (a6) at (11.80, 1.88) {\setlength{\fboxsep}{1.5pt}\colorbox{red!74!black}{\color{white}\fontsize{6.3pt}{7.5pt}\selectfont\bfseries DISPROVED}\\[2pt]{\scriptsize $C^\omega$ on $\mathbb{T}^2_{\mathrm{hex}}$}\\{\scriptsize $24$ circles}};
+\node[openbox, text width=1.84cm, minimum height=1.72cm] (a7) at (13.96, 1.88) {{\scriptsize\textbf{Still OPEN}}\\{\scriptsize non-cryst.}\\{\scriptsize (Conj.~\ref{conj:noncryst})}};
 
-\foreach \i/\col in {1/gray!55, 2/gray!55, 3/red!74!black, 4/red!74!black, 5/gray!55, 6/red!74!black, 7/gray!55} {
+\foreach \i/\col in {1/green!52!black, 2/green!52!black, 3/red!74!black, 4/red!74!black, 5/gray!55, 6/red!74!black, 7/gray!55} {
   \draw[->, >=Stealth, line width=1.3pt, color=\col, shorten >=3pt, shorten <=3pt] (b\i.south) -- (a\i.north);
 }
 
@@ -57,10 +57,10 @@
 
 \node[rowlbl, text=gray!35!black] at (-1.12, -3.48) {BEFORE\\{\scriptsize(1995--2026)}};
 
-\node[openbox, text width=3.40cm, minimum height=1.36cm] (pb1) at (1.78, -3.48) {\textbf{OPEN}\\{\scriptsize No global $C^\infty$}\\{\scriptsize counterexample ($n\ge 3$)}};
-\node[openbox, text width=3.40cm, minimum height=1.36cm] (pb2) at (5.58, -3.48) {\textbf{OPEN}\\{\scriptsize Formal series only}\\{\scriptsize ($n=4$, Bialy--Mironov 2015)}};
-\node[openbox, text width=3.40cm, minimum height=1.36cm] (pb3) at (9.38, -3.48) {\textbf{Conj.: NONE}\\{\scriptsize BKF (1995) \S6(a)}\\{\scriptsize Bott conjecture}};
-\node[openbox, text width=3.40cm, minimum height=1.36cm] (pb4) at (13.18, -3.48) {\textbf{OPEN}\\{\scriptsize Zero non-flat examples}\\{\scriptsize at minimal deg $n\ge 3$}};
+\node[openbox, text width=3.40cm, minimum height=1.42cm] (pb1) at (1.78, -3.48) {\textbf{OPEN}\\{\scriptsize No global $C^\infty$}\\{\scriptsize counterexample ($n\ge 3$)}};
+\node[openbox, text width=3.40cm, minimum height=1.42cm] (pb2) at (5.58, -3.48) {\textbf{OPEN}\\{\scriptsize Formal series only}\\{\scriptsize ($n=4$, BM 2015)}};
+\node[openbox, text width=3.40cm, minimum height=1.42cm] (pb3) at (9.38, -3.48) {\textbf{Conj.: NONE}\\{\scriptsize BKF (1995) \S6(a)}\\{\scriptsize Bott conjecture}};
+\node[openbox, text width=3.40cm, minimum height=1.42cm] (pb4) at (13.18, -3.48) {\textbf{OPEN}\\{\scriptsize Zero non-flat examples}\\{\scriptsize at minimal deg $n\ge 3$}};
 
 \node[rowlbl, text=gray!25!black] at (-1.12, -5.92) {AFTER\\{\scriptsize(This paper)}};
 

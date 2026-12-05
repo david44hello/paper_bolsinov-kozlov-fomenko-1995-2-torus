@@ -1,0 +1,607 @@
+module
+
+/-
+BKFTorus/Defs/Basic.lean — core definitions for the paper
+"The Bolsinov--Kozlov--Fomenko (1995) conjecture on the 2-torus is false" (Dave Goel).
+Copyright (C) Dave Goel 2026--now.
+SPDX-License-Identifier: Apache-2.0
+-/
+
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Fourier.AddCircleMulti
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+
+@[expose] public section
+
+namespace BKFTorus
+
+open scoped ContDiff ComplexConjugate
+
+/-! ### 1. Full-rank lattices in `ℝ² ≅ ℂ`, dual lattices, and crystallographic symmetries -/
+
+/-- A full-rank lattice `Γ = ℤ·e₁ + ℤ·e₂ ⊂ ℂ ≅ ℝ²`. -/
+structure Lattice2D where
+  e1 : ℂ
+  e2 : ℂ
+  det_ne_zero : e1.re * e2.im - e1.im * e2.re ≠ 0
+
+namespace Lattice2D
+
+/-- Oriented area determinant `det(e₁, e₂)` of the basis of `Γ`. -/
+def det (Γ : Lattice2D) : ℝ :=
+  Γ.e1.re * Γ.e2.im - Γ.e1.im * Γ.e2.re
+
+/-- Linear coordinate map `(ℝ)² → ℂ` taking `(t₀, t₁)` to `t₀ • e₁ + t₁ • e₂`. -/
+noncomputable def coordMap (Γ : Lattice2D) (t : Fin 2 → ℝ) : ℂ :=
+  t 0 • Γ.e1 + t 1 • Γ.e2
+
+/-- Membership in the lattice `Γ = ℤ·e₁ + ℤ·e₂`. -/
+def mem (Γ : Lattice2D) (z : ℂ) : Prop :=
+  ∃ m n : ℤ, z = (m : ℝ) • Γ.e1 + (n : ℝ) • Γ.e2
+
+/-- The additive subgroup `Γ ⊂ ℂ`. -/
+def addSubgroup (Γ : Lattice2D) : AddSubgroup ℂ where
+  carrier := {z | Γ.mem z}
+  zero_mem' := ⟨0, 0, by simp⟩
+  add_mem' := by
+    rintro a b ⟨m₁, n₁, rfl⟩ ⟨m₂, n₂, rfl⟩
+    refine ⟨m₁ + m₂, n₁ + n₂, ?_⟩
+    push_cast
+    simp [add_smul]
+    abel
+  neg_mem' := by
+    rintro a ⟨m, n, rfl⟩
+    refine ⟨-m, -n, ?_⟩
+    push_cast
+    simp [neg_smul]
+    abel
+
+/-- Real Euclidean inner product on `ℂ ≅ ℝ²`: `⟨z, w⟩ = Re(z)Re(w) + Im(z)Im(w)`. -/
+def rInner (z w : ℂ) : ℝ :=
+  z.re * w.re + z.im * w.im
+
+/-- Membership in the dual lattice `Γ* = {k ∈ ℂ : ∀ γ ∈ Γ, ⟨k, γ⟩ ∈ 2πℤ}`. -/
+def dualMem (Γ : Lattice2D) (k : ℂ) : Prop :=
+  ∀ γ, Γ.mem γ → ∃ m : ℤ, rInner k γ = (2 * Real.pi) * (m : ℝ)
+
+/-- The quotient torus `ℂ / Γ`. -/
+abbrev Torus (Γ : Lattice2D) : Type := ℂ ⧸ Γ.addSubgroup
+
+end Lattice2D
+
+/-- Real Euclidean inner product on `ℂ ≅ ℝ²`. -/
+abbrev rInner (z w : ℂ) : ℝ := Lattice2D.rInner z w
+
+/-- `Γ`-periodicity of a function `f : ℂ → α`. -/
+def IsLatticePeriodic (Γ : Lattice2D) {α : Type*} (f : ℂ → α) : Prop :=
+  ∀ z : ℂ, ∀ m n : ℤ, f (z + (m : ℝ) • Γ.e1 + (n : ℝ) • Γ.e2) = f z
+
+/-- Orthogonal symmetry group `Aut(Γ) = {A ∈ O(2) : A Γ = Γ}` on `ℂ ≅ ℝ²`. -/
+def IsAutGamma (Γ : Lattice2D) (A : ℂ ≃ₗᵢ[ℝ] ℂ) : Prop :=
+  ∀ γ : ℂ, Γ.mem γ ↔ Γ.mem (A γ)
+
+/-- Primitive sixth root of unity `ω = e^{iπ/3} = (1/2, √3/2)`. -/
+noncomputable def omegaHex : ℂ :=
+  ⟨1 / 2, Real.sqrt 3 / 2⟩
+
+/-- Hexagonal lattice `Γ_hex = ℤ γ₁ + ℤ γ₂` with `γ₁ = (2π, 2π/√3)`, `γ₂ = (2π, -2π/√3)`. -/
+noncomputable def GammaHex : Lattice2D where
+  e1 := ⟨2 * Real.pi, 2 * Real.pi / Real.sqrt 3⟩
+  e2 := ⟨2 * Real.pi, -(2 * Real.pi / Real.sqrt 3)⟩
+  det_ne_zero := by
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    have hs3 : Real.sqrt 3 ≠ 0 := Real.sqrt_ne_zero'.mpr (by norm_num)
+    have hmul : (2 * Real.pi) * (-(2 * Real.pi / Real.sqrt 3)) -
+        (2 * Real.pi / Real.sqrt 3) * (2 * Real.pi) =
+        -(8 * Real.pi ^ 2 / Real.sqrt 3) := by ring
+    rw [hmul]
+    exact neg_ne_zero.mpr (div_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hpi)) hs3)
+
+/-- Square lattice `Γ_sq = (2πℤ)²`. -/
+noncomputable def GammaSq : Lattice2D where
+  e1 := ⟨2 * Real.pi, 0⟩
+  e2 := ⟨0, 2 * Real.pi⟩
+  det_ne_zero := by
+    have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
+    have hmul : (2 * Real.pi) * (2 * Real.pi) - 0 * 0 = 4 * Real.pi ^ 2 := by ring
+    rw [hmul]
+    exact mul_ne_zero (by norm_num) (pow_ne_zero 2 hpi)
+
+/-- Counterclockwise rotation by `120°` (`2π/3`) on `ℂ`. -/
+noncomputable def rot120 (z : ℂ) : ℂ :=
+  ⟨-(1 / 2 : ℝ), Real.sqrt 3 / 2⟩ * z
+
+/-- Counterclockwise rotation by `240°` (`4π/3`) on `ℂ`. -/
+noncomputable def rot240 (z : ℂ) : ℂ :=
+  ⟨-(1 / 2 : ℝ), -(Real.sqrt 3 / 2)⟩ * z
+
+/-- Reflection `S_y(x, y) = (x, -y)` (`z ↦ conj z`). -/
+def reflY (z : ℂ) : ℂ := starRingEnd ℂ z
+
+/-- Reflection `S_x(x, y) = (-x, y)` (`z ↦ -conj z`). -/
+def reflX (z : ℂ) : ℂ := -(starRingEnd ℂ z)
+
+/-- Diagonal reflection `S_{xy}(x, y) = (y, x)` (`z ↦ i · conj z`). -/
+def reflXY (z : ℂ) : ℂ := Complex.I * starRingEnd ℂ z
+
+/-- `D_6`-invariance of a function on `ℂ` (generated by `R_{120°}, S_x, S_y`). -/
+def IsD6Invariant {α : Type*} (f : ℂ → α) : Prop :=
+  (∀ z, f (rot120 z) = f z) ∧ (∀ z, f (reflY z) = f z) ∧ (∀ z, f (reflX z) = f z)
+
+/-- `D_4`-invariance of a function on `ℂ` (generated by `S_y, S_{xy}`). -/
+def IsD4Invariant {α : Type*} (f : ℂ → α) : Prop :=
+  (∀ z, f (reflY z) = f z) ∧ (∀ z, f (reflXY z) = f z)
+
+/-! ### 2. Partial/Wirtinger derivatives, curvature, Hamiltonian, and polynomial first integrals -/
+
+/-- Partial derivative `∂_x f` along `1 ∈ ℂ`. -/
+noncomputable def partialX {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : ℂ → E) (z : ℂ) : E :=
+  fderiv ℝ f z 1
+
+/-- Partial derivative `∂_y f` along `i ∈ ℂ`. -/
+noncomputable def partialY {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (f : ℂ → E) (z : ℂ) : E :=
+  fderiv ℝ f z Complex.I
+
+/-- Complex Wirtinger derivative `∂_z f = (1/2)(∂_x f - i ∂_y f)`. -/
+noncomputable def wirtingerZ (f : ℂ → ℂ) (z : ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (partialX f z - Complex.I * partialY f z)
+
+/-- Complex Wirtinger derivative `∂_{\bar z} f = (1/2)(∂_x f + i ∂_y f)`. -/
+noncomputable def wirtingerZBar (f : ℂ → ℂ) (z : ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (partialX f z + Complex.I * partialY f z)
+
+/-- Momentum Wirtinger derivative `∂_p G` for `G : ℂ × ℂ → ℂ`. -/
+noncomputable def wirtingerP (G : ℂ × ℂ → ℂ) (q : ℂ × ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (fderiv ℝ G q (0, 1) - Complex.I * fderiv ℝ G q (0, Complex.I))
+
+/-- Momentum Wirtinger derivative `∂_{\bar p} G` for `G : ℂ × ℂ → ℂ`. -/
+noncomputable def wirtingerPBar (G : ℂ × ℂ → ℂ) (q : ℂ × ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (fderiv ℝ G q (0, 1) + Complex.I * fderiv ℝ G q (0, Complex.I))
+
+/-- Spatial Wirtinger derivative `∂_z G` for `G : ℂ × ℂ → ℂ`. -/
+noncomputable def wirtingerZ2 (G : ℂ × ℂ → ℂ) (q : ℂ × ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (fderiv ℝ G q (1, 0) - Complex.I * fderiv ℝ G q (Complex.I, 0))
+
+/-- Spatial Wirtinger derivative `∂_{\bar z} G` for `G : ℂ × ℂ → ℂ`. -/
+noncomputable def wirtingerZBar2 (G : ℂ × ℂ → ℂ) (q : ℂ × ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (fderiv ℝ G q (1, 0) + Complex.I * fderiv ℝ G q (Complex.I, 0))
+
+/-- Euclidean Laplacian `Δ f = ∂_x² f + ∂_y² f`. -/
+noncomputable def laplacian (f : ℂ → ℝ) (z : ℂ) : ℝ :=
+  partialX (partialX f) z + partialY (partialY f) z
+
+/-- Levi-Civita Christoffel symbol `Γ^k_{ij}` for a conformal metric `g = Λ(x,y)(dx² + dy²)`,
+with indices `0 ↔ x`, `1 ↔ y`. -/
+noncomputable def christoffel (Λ : ℂ → ℝ) (k i j : Fin 2) (z : ℂ) : ℝ :=
+  let d : Fin 2 → ℝ := fun a => if a = 0 then partialX Λ z else partialY Λ z
+  let δ : Fin 2 → Fin 2 → ℝ := fun a b => if a = b then 1 else 0
+  (δ k i * d j + δ k j * d i - δ i j * d k) / (2 * Λ z)
+
+/-- Intrinsic Gaussian curvature `K_g = R^1_{212} / Λ` of the conformal metric `Λ(dx² + dy²)`,
+defined directly from the Levi-Civita Christoffel symbols. -/
+noncomputable def gaussianCurvature (Λ : ℂ → ℝ) (z : ℂ) : ℝ :=
+  let R1212 : ℝ :=
+    partialX (christoffel Λ 0 1 1) z - partialY (christoffel Λ 0 0 1) z +
+    ∑ m : Fin 2, (christoffel Λ 0 0 m z * christoffel Λ m 1 1 z -
+                  christoffel Λ 0 1 m z * christoffel Λ m 0 1 z)
+  R1212 / Λ z
+
+/-- Geodesic Hamiltonian `H(z, p) = |p|² / (2 Λ(z))` on `T*(ℝ²/Γ)`. -/
+noncomputable def Hamiltonian (Λ : ℂ → ℝ) (q : ℂ × ℂ) : ℝ :=
+  (q.2.re ^ 2 + q.2.im ^ 2) / (2 * Λ q.1)
+
+/-- Canonical Poisson bracket `{H, G} = ∇_p H · ∇_x G - ∇_x H · ∇_p G` on `T*ℝ² ≅ ℂ × ℂ`. -/
+noncomputable def PoissonBracket (H G : ℂ × ℂ → ℝ) (q : ℂ × ℂ) : ℝ :=
+  fderiv ℝ H q (0, 1) * fderiv ℝ G q (1, 0) +
+  fderiv ℝ H q (0, Complex.I) * fderiv ℝ G q (Complex.I, 0) -
+  fderiv ℝ H q (1, 0) * fderiv ℝ G q (0, 1) -
+  fderiv ℝ H q (Complex.I, 0) * fderiv ℝ G q (0, Complex.I)
+
+/-- Evaluation of a homogeneous degree-`n` momentum polynomial `∑_{j=0}^n c_j(z) p₁^j p₂^{n-j}`. -/
+def evalHomogMom (n : ℕ) (c : Fin (n + 1) → ℂ → ℝ) (q : ℂ × ℂ) : ℝ :=
+  ∑ j : Fin (n + 1), c j q.1 * q.2.re ^ (j : ℕ) * q.2.im ^ (n - (j : ℕ))
+
+/-- A `C¹` polynomial in momenta of degree `≤ d` with `Γ`-periodic `C¹` coefficients. -/
+structure C1MomPoly (d : ℕ) (Γ : Lattice2D) where
+  coeff : (k : Fin (d + 1)) → Fin ((k : ℕ) + 1) → ℂ → ℝ
+  c1 : ∀ k j, ContDiff ℝ 1 (coeff k j)
+  periodic : ∀ k j, IsLatticePeriodic Γ (coeff k j)
+
+/-- Evaluation of a `C¹` momentum polynomial on `ℂ × ℂ`. -/
+def C1MomPoly.eval {d : ℕ} {Γ : Lattice2D} (F : C1MomPoly d Γ) (q : ℂ × ℂ) : ℝ :=
+  ∑ k : Fin (d + 1), evalHomogMom (k : ℕ) (F.coeff k) q
+
+/-- `F` is a first integral of the geodesic flow of `Λ(dx² + dy²)` (equivalently `{H, F} ≡ 0`). -/
+def IsFirstIntegral (Λ : ℂ → ℝ) (F : ℂ × ℂ → ℝ) : Prop :=
+  ∀ z p : ℂ, PoissonBracket (Hamiltonian Λ) F (z, p) = 0
+
+/-- Functional independence of `F` and `H` on the energy surface `Σ_E = {H = E}`:
+`dH ∧ dF ≠ 0` (i.e. `dH` and `dF` are linearly independent over `ℝ`) on a dense open subset
+of `{q : ℂ × ℂ | H(q) = E}`. -/
+def FunctionallyIndependentOnEnergy (Λ : ℂ → ℝ) (F : ℂ × ℂ → ℝ) (E : ℝ) : Prop :=
+  let energySurf := {q : ℂ × ℂ // Hamiltonian Λ q = E}
+  let S : Set energySurf := {q | LinearIndependent ℝ ![fderiv ℝ (Hamiltonian Λ) q.1, fderiv ℝ F q.1]}
+  IsOpen S ∧ Dense S
+
+/-! ### 3. Area-normalized Fourier coefficients on `ℝ²/Γ` -/
+
+/-- Area-normalized Fourier coefficient `f̂(k) = (1/|ℝ²/Γ|) ∫_{ℝ²/Γ} f(z) e^{-i⟨k,z⟩} dx dy`,
+written in normalized lattice coordinates `(0, 1]²`. -/
+noncomputable def torusFourierCoeff (Γ : Lattice2D) (f : ℂ → ℂ) (k : ℂ) : ℂ :=
+  ∫ x in {x : Fin 2 → ℝ | ∀ i, x i ∈ Set.Ioc (0 : ℝ) 1},
+    Complex.exp (-Complex.I * (rInner k (Γ.coordMap x) : ℂ)) * f (Γ.coordMap x)
+
+/-- Real-valued wrapper for area-normalized Fourier coefficients of `Λ : ℂ → ℝ`. -/
+noncomputable def torusFourierCoeffR (Γ : Lattice2D) (f : ℂ → ℝ) (k : ℂ) : ℂ :=
+  torusFourierCoeff Γ (fun z => (f z : ℂ)) k
+
+/-- Three nonzero vectors in `ℂ ≅ ℝ²` lie on three pairwise distinct lines through the origin. -/
+def OnThreeDistinctLines (k₁ k₂ k₃ : ℂ) : Prop :=
+  k₁ ≠ 0 ∧ k₂ ≠ 0 ∧ k₃ ≠ 0 ∧
+  (∀ t : ℝ, k₁ ≠ (t : ℂ) * k₂) ∧
+  (∀ t : ℝ, k₁ ≠ (t : ℂ) * k₃) ∧
+  (∀ t : ℝ, k₂ ≠ (t : ℂ) * k₃)
+
+/-! ### 4. Conformal Riemannian isometries, path-length distance, and Morse--Bott critical circles -/
+
+/-- A `C¹` Riemannian isometry `φ : (ℝ²/Γ, Λ₁|dz|²) → (ℝ²/Γ, Λ₂|dz|²)`, represented by its
+`C¹` diffeomorphism lift `φ : ℂ → ℂ` with inverse `ψ : ℂ → ℂ` descending to a bijection on `ℂ/Γ`
+and preserving the conformal metric tensor. -/
+structure C1RiemannianIsometry (Γ : Lattice2D) (Λ₁ Λ₂ : ℂ → ℝ) where
+  toFun : ℂ → ℂ
+  invFun : ℂ → ℂ
+  c1_to : ContDiff ℝ 1 toFun
+  c1_inv : ContDiff ℝ 1 invFun
+  left_inv : Function.LeftInverse invFun toFun
+  right_inv : Function.RightInverse invFun toFun
+  equivar_to : ∀ z γ, Γ.mem γ → Γ.mem (toFun (z + γ) - toFun z)
+  equivar_inv : ∀ z γ, Γ.mem γ → Γ.mem (invFun (z + γ) - invFun z)
+  preserves_metric : ∀ z v w : ℂ,
+    Λ₂ (toFun z) * rInner (fderiv ℝ toFun z v) (fderiv ℝ toFun z w) = Λ₁ z * rInner v w
+
+/-- A continuous strictly positive `Γ`-periodic conformal factor `Λ` on `ℝ²/Γ`. -/
+structure ConformalFactor (Γ : Lattice2D) where
+  toFun : ℂ → ℝ
+  continuous : Continuous toFun
+  periodic : IsLatticePeriodic Γ toFun
+  pos : ∀ z, 0 < toFun z
+
+instance {Γ : Lattice2D} : CoeFun (ConformalFactor Γ) (fun _ => ℂ → ℝ) := ⟨ConformalFactor.toFun⟩
+
+/-- Path length `∫₀¹ √(Λ(γ(t))) ‖γ'(t)‖ dt` of a `C¹` curve `γ : ℝ → ℂ`. -/
+noncomputable def conformalPathLength (Λ : ℂ → ℝ) (γ : ℝ → ℂ) : ℝ :=
+  ∫ t in (0 : ℝ)..1, Real.sqrt (Λ (γ t)) * ‖deriv γ t‖
+
+/-- Riemannian path-length distance between two points of `ℂ/Γ` for the conformal metric `Λ|dz|²`. -/
+noncomputable def riemannianDist (Γ : Lattice2D) (Λ : ℂ → ℝ) (x y : Γ.Torus) : ℝ :=
+  sInf {L : ℝ | ∃ γ : ℝ → ℂ, ContDiff ℝ 1 γ ∧
+    (γ 0 : Γ.Torus) = x ∧ (γ 1 : Γ.Torus) = y ∧ L = conformalPathLength Λ γ}
+
+/-- Pullback of `F` to the isoenergy manifold `Σ_E = {H = E} ≅ (ℂ/Γ) × (ℝ/2πℤ)` via
+`p = √(2 E Λ(z)) (cos θ, sin θ)`. -/
+noncomputable def energyPullback (Λ : ℂ → ℝ) (F : ℂ × ℂ → ℝ) (E : ℝ) (u : ℂ × ℝ) : ℝ :=
+  F (u.1, (Real.sqrt (2 * E * Λ u.1) : ℂ) * Complex.exp ((u.2 : ℂ) * Complex.I))
+
+/-- Quotient model `(ℂ/Γ) × (ℝ/2πℤ)` of the isoenergy manifold `Σ_E = {H = E} ≅ 𝕋³`. -/
+noncomputable abbrev IsoEnergyQuot (Γ : Lattice2D) : Type :=
+  Γ.Torus × AddCircle (2 * Real.pi)
+
+/-- Projection `ℂ × ℝ → (ℂ/Γ) × (ℝ/2πℤ)`. -/
+noncomputable def toIsoEnergyQuot (Γ : Lattice2D) (u : ℂ × ℝ) : IsoEnergyQuot Γ :=
+  ((u.1 : Γ.Torus), (u.2 : AddCircle (2 * Real.pi)))
+
+/-- `F|_{Σ_E}` is a Bott (Morse--Bott) first integral whose critical set consists of exactly `M`
+pairwise disjoint embedded real-analytic non-degenerate critical circles `S¹`. -/
+def IsMorseBottCriticalCircles (Γ : Lattice2D) (Λ : ℂ → ℝ) (F : ℂ × ℂ → ℝ)
+    (E : ℝ) (M : ℕ) : Prop :=
+  ∃ C : Fin M → Set (IsoEnergyQuot Γ),
+    (Pairwise fun a b => Disjoint (C a) (C b)) ∧
+    (⋃ k, C k) = {q : IsoEnergyQuot Γ | ∃ u : ℂ × ℝ,
+      toIsoEnergyQuot Γ u = q ∧ fderiv ℝ (energyPullback Λ F E) u = 0} ∧
+    (∀ k : Fin M, ∃ (L : ℝ) (_ : 0 < L) (γ : ℝ → ℂ × ℝ),
+      AnalyticOnNhd ℝ γ Set.univ ∧
+      (∀ t : ℝ, toIsoEnergyQuot Γ (γ (t + L)) = toIsoEnergyQuot Γ (γ t)) ∧
+      (∀ t : ℝ, deriv γ t ≠ 0) ∧
+      (∃ qγ : AddCircle L → IsoEnergyQuot Γ,
+        (∀ t : ℝ, qγ (t : AddCircle L) = toIsoEnergyQuot Γ (γ t)) ∧
+        Topology.IsEmbedding qγ ∧
+        Set.range qγ = C k) ∧
+      (∀ t : ℝ, ∃ v₁ v₂ : ℂ × ℝ,
+        LinearIndependent ℝ ![deriv γ t, v₁, v₂] ∧
+        let H11 := fderiv ℝ (fun u => fderiv ℝ (energyPullback Λ F E) u v₁) (γ t) v₁
+        let H12 := fderiv ℝ (fun u => fderiv ℝ (energyPullback Λ F E) u v₁) (γ t) v₂
+        let H21 := fderiv ℝ (fun u => fderiv ℝ (energyPullback Λ F E) u v₂) (γ t) v₁
+        let H22 := fderiv ℝ (fun u => fderiv ℝ (energyPullback Λ F E) u v₂) (γ t) v₂
+        H11 * H22 - H12 * H21 ≠ 0))
+
+/-! ### 5. Exponentially weighted strip Banach space `H^∞_{1/10}`, `I^{(T)}`, and `B_N^{MB}` -/
+
+/-- Fixed exponential weight `α = 1/10`. -/
+noncomputable def alphaWeight : ℝ := 1 / 10
+
+/-- Complex strip `{|Im z| < 1/2}`. -/
+def stripHalf : Set ℂ := {z : ℂ | |z.im| < 1 / 2}
+
+/-- Profile strip `{|Im z| < 1}`. -/
+def stripOne : Set ℂ := {z : ℂ | |z.im| < 1}
+
+/-- `d`-dimensional half-width complex strip `S_{1/2}^{(d)}`. -/
+def stripD (d : ℕ) : Set (Fin d → ℂ) := {ξ | ∀ j, |(ξ j).im| < 1 / 2}
+
+/-- Single-unbounded-coordinate slab `S_{1/2, R}^{(d, k)}`. -/
+def slabD (d : ℕ) (k : Fin d) (R : ℝ) : Set (Fin d → ℂ) :=
+  {ξ ∈ stripD d | ∀ j, j ≠ k → |(ξ j).re| ≤ R}
+
+/-- Complex domain `Ω_{2π} = {|Im a|, |Im c| < 1/2, |Re c| ≤ 2π}` for the 2D Darboux system. -/
+def omega2Pi : Set (ℂ × ℂ) :=
+  {p | |p.1.im| < 1 / 2 ∧ |p.2.im| < 1 / 2 ∧ |p.2.re| ≤ 2 * Real.pi}
+
+/-- Elements of `H^∞_{1/10}`: holomorphic on `S_{1/2}`, real-valued on `ℝ`, exponentially bounded,
+canonically extended by `0` outside `S_{1/2}` so `weightedNorm` separates distinct elements. -/
+structure HInftyAlpha where
+  toFun : ℂ → ℂ
+  holo : DifferentiableOn ℂ toFun stripHalf
+  real_sym : ∀ z ∈ stripHalf, starRingEnd ℂ (toFun (starRingEnd ℂ z)) = toFun z
+  bdd : ∃ C : ℝ, ∀ z ∈ stripHalf, Real.exp (-alphaWeight * |z.re|) * ‖toFun z‖ ≤ C
+  zero_outside : ∀ z, z ∉ stripHalf → toFun z = 0
+
+instance : CoeFun HInftyAlpha (fun _ => ℂ → ℂ) := ⟨HInftyAlpha.toFun⟩
+
+/-- Weighted norm `‖F‖_α = sup_{|Im z| < 1/2} e^{-α|Re z|} |F(z)|` on `H^∞_{1/10}`. -/
+noncomputable def HInftyAlpha.weightedNorm (F : HInftyAlpha) : ℝ :=
+  sSup {r : ℝ | ∃ z ∈ stripHalf, r = Real.exp (-alphaWeight * |z.re|) * ‖F z‖}
+
+/-- Weighted distance `‖F - G‖_α = sup_{|Im z| < 1/2} e^{-α|Re z|} |F(z) - G(z)|` on `H^∞_{1/10}`. -/
+noncomputable def weightedDiffNorm (F G : ℂ → ℂ) : ℝ :=
+  sSup {r : ℝ | ∃ z ∈ stripHalf, r = Real.exp (-alphaWeight * |z.re|) * ‖F z - G z‖}
+
+/-- Odd subspace `H^{∞,odd}_{1/10} = {φ ∈ H^∞_{1/10} : φ(-z) = -φ(z)}`. -/
+def IsOddOnStrip (F : ℂ → ℂ) : Prop :=
+  ∀ z ∈ stripHalf, F (-z) = -F z
+
+/-- Identity function `φ₀(z) = z` on `ℂ`. -/
+def phi0Fun (z : ℂ) : ℂ := z
+
+/-- Logistic splitting `F_+(z) = F(z) / (1 + e^{-z/2})`. -/
+noncomputable def splitPlus (F : ℂ → ℂ) (z : ℂ) : ℂ :=
+  F z / (1 + Complex.exp (-z / 2))
+
+/-- Logistic splitting `F_-(z) = F(z) / (1 + e^{+z/2})`. -/
+noncomputable def splitMinus (F : ℂ → ℂ) (z : ℂ) : ℂ :=
+  F z / (1 + Complex.exp (z / 2))
+
+/-- Explicit zero-strip-loss difference inverse
+`(I^{(T)} F)(z) = ∑_{k=1}^∞ F_+(z - kT) - ∑_{k=0}^∞ F_-(z + kT)`. -/
+noncomputable def diffInverseOp (T : ℝ) (F : ℂ → ℂ) (z : ℂ) : ℂ :=
+  (∑' k : ℕ, splitPlus F (z - ((k + 1 : ℕ) : ℂ) * (T : ℂ))) -
+  (∑' k : ℕ, splitMinus F (z + (k : ℂ) * (T : ℂ)))
+
+/-- Odd symmetrization `(I_{odd}^{(T)} F)(z) = (1/2)((I^{(T)} F)(z) - (I^{(T)} F)(-z))`. -/
+noncomputable def diffInverseOddOp (T : ℝ) (F : ℂ → ℂ) (z : ℂ) : ℂ :=
+  (1 / 2 : ℂ) * (diffInverseOp T F z - diffInverseOp T F (-z))
+
+/-- Admissible real-analytic even `2π`-periodic input profile `g` on `{|Im ξ| < 1}` with
+nonzero first Fourier cosine coefficient `ĝ₁ = (1/2π) ∫₀^{2π} g(ξ) cos ξ dξ ≠ 0`. -/
+structure AdmissibleProfile where
+  toFun : ℂ → ℂ
+  holo : DifferentiableOn ℂ toFun stripOne
+  bounded : ∃ M : ℝ, ∀ z ∈ stripOne, ‖toFun z‖ ≤ M
+  real_on_real : ∀ x : ℝ, (toFun x).im = 0
+  even : ∀ z ∈ stripOne, toFun (-z) = toFun z
+  periodic : ∀ z ∈ stripOne, toFun (z + 2 * Real.pi) = toFun z
+  first_fourier_ne_zero :
+    (1 / (2 * Real.pi)) * ∫ x in (0 : ℝ)..(2 * Real.pi), (toFun x).re * Real.cos x ≠ 0
+
+instance : CoeFun AdmissibleProfile (fun _ => ℂ → ℂ) := ⟨AdmissibleProfile.toFun⟩
+
+/-- Compact `N`-dimensional parameter cube `B_N^{MB}` from equation (1). -/
+def BMB (N : ℕ) : Set (Fin N → ℝ) :=
+  {c | (∀ h : 0 < N, c ⟨0, h⟩ ∈ Set.Icc (1 / 4 : ℝ) (1 / 2)) ∧
+       (∀ m : Fin N, 1 ≤ (m : ℕ) →
+         c m ∈ Set.Icc (1 / (16 * (N : ℝ) ^ 3)) (1 / (8 * (N : ℝ) ^ 3)))}
+
+/-- Finite cosine profile `g_c(ξ) = ∑_{m=1}^N c_m cos(m ξ)` for `c ∈ B_N^{MB}`. -/
+noncomputable def profileGc (N : ℕ) (c : Fin N → ℝ) (z : ℂ) : ℂ :=
+  ∑ m : Fin N, (c m : ℂ) * Complex.cos ((((m : ℕ) + 1 : ℕ) : ℂ) * z)
+
+/-! ### 6. Compatible linear Tsarev--Goursat systems `(TS_d)` and normal forms `Ψ₃, Ψ₄, Ψ₆` -/
+
+/-- A `d`-dimensional holomorphic linear support-function system `(TS_d)` on `S_{1/2}^{(d)}`:
+`∂_{ξ_j} S̃_i = Γ_{ij}(ξ) (S̃_j - c_{ij}(ξ) S̃_i)` (`i ≠ j`), with uniform bounds
+`|Γ_{ij}| ≤ C₀ ε`, `|c_{ij}| ≤ 2`, and identical mixed-partial compatibility. -/
+structure CompatibleTS (d : ℕ) (C0 ε : ℝ) where
+  Γcoef : Fin d → Fin d → (Fin d → ℂ) → ℂ
+  cCoef : Fin d → Fin d → (Fin d → ℂ) → ℂ
+  holo_Γ : ∀ i j, i ≠ j → DifferentiableOn ℂ (Γcoef i j) (stripD d)
+  holo_c : ∀ i j, i ≠ j → DifferentiableOn ℂ (cCoef i j) (stripD d)
+  bound_Γ : ∀ i j, i ≠ j → ∀ ξ ∈ stripD d, ‖Γcoef i j ξ‖ ≤ C0 * ε
+  bound_c : ∀ i j, i ≠ j → ∀ ξ ∈ stripD d, ‖cCoef i j ξ‖ ≤ 2
+  compat_offdiag : ∀ i j k : Fin d, i ≠ j → i ≠ k → j ≠ k → ∀ ξ ∈ stripD d,
+    fderiv ℂ (Γcoef i j) ξ (Pi.single k 1) =
+      Γcoef i k ξ * Γcoef k j ξ +
+      Γcoef i j ξ * Γcoef j k ξ * cCoef j k ξ -
+      Γcoef i j ξ * Γcoef i k ξ * cCoef i k ξ
+  compat_diag : ∀ i j k : Fin d, i ≠ j → i ≠ k → j ≠ k → ∀ ξ ∈ stripD d,
+    fderiv ℂ (fun η => Γcoef i j η * cCoef i j η) ξ (Pi.single k 1) =
+      fderiv ℂ (fun η => Γcoef i k η * cCoef i k η) ξ (Pi.single j 1)
+
+/-- A holomorphic solution `S̃ : (Fin d → ℂ) → (Fin d → ℂ)` of `(TS_d)` on `S_{1/2}^{(d)}`. -/
+def IsTSSolution {d : ℕ} {C0 ε : ℝ} (sys : CompatibleTS d C0 ε)
+    (S : (Fin d → ℂ) → (Fin d → ℂ)) : Prop :=
+  (∀ m, DifferentiableOn ℂ (fun ξ => S ξ m) (stripD d)) ∧
+  (∀ i j, i ≠ j → ∀ ξ ∈ stripD d,
+    fderiv ℂ (fun η => S η i) ξ (Pi.single j 1) =
+      sys.Γcoef i j ξ * (S ξ j - sys.cCoef i j ξ * S ξ i))
+
+/-- Cubic angular profile `g₃(θ; u, v) = v cos θ + u sin θ - sin(3θ)`. -/
+noncomputable def g3Profile (u v θ : ℂ) : ℂ :=
+  v * Complex.cos θ + u * Complex.sin θ - Complex.sin (3 * θ)
+
+/-- Quartic angular profile `g₄(θ; w₀, u, v) = w₀ + u cos(2θ) + v sin(2θ) + cos(4θ)`. -/
+noncomputable def g4Profile (w0 u v θ : ℂ) : ℂ :=
+  w0 + u * Complex.cos (2 * θ) + v * Complex.sin (2 * θ) + Complex.cos (4 * θ)
+
+/-- Sextic angular profile `g₆(θ; w₀, u₂, v₂, u₄, v₄)`. -/
+noncomputable def g6Profile (w0 u2 v2 u4 v4 θ : ℂ) : ℂ :=
+  w0 + u2 * Complex.cos (2 * θ) + v2 * Complex.sin (2 * θ) +
+  u4 * Complex.cos (4 * θ) + v4 * Complex.sin (4 * θ) + Complex.cos (6 * θ)
+
+/-- Quintic flat rational-slope background `g₅^{(0)}(θ) = sin(5θ) + (11/3) sin(3θ) + 16 sin θ`. -/
+noncomputable def g5Flat (θ : ℝ) : ℝ :=
+  Real.sin (5 * θ) + (11 / 3 : ℝ) * Real.sin (3 * θ) + 16 * Real.sin θ
+
+/-! ### 7. Named domain and normal-form helpers (no optional-argument binders) -/
+
+/-- Real open cube `{R : Fin n → ℝ | ∀ j, |R j - R0 j| < δ0}`. -/
+def realPolydisk {n : ℕ} (R0 : Fin n → ℝ) (δ0 : ℝ) : Set (Fin n → ℝ) :=
+  {R | ∀ j, |R j - R0 j| < δ0}
+
+/-- Complex open polydisk `{R : Fin n → ℂ | ∀ j, ‖R j - R0 j‖ < δ0}`. -/
+def complexPolydisk {n : ℕ} (R0 : Fin n → ℝ) (δ0 : ℝ) : Set (Fin n → ℂ) :=
+  {R | ∀ j, ‖R j - (R0 j : ℂ)‖ < δ0}
+
+/-- Homogeneous degree-`n` momentum polynomial `F_n = F_n^{(0)}(p) + |p|² Q_{n-2}(z, p)`
+used in Lemma 2.1. -/
+def riemannFn (n : ℕ) (c0 : Fin (n + 1) → ℝ) (Q : Fin (n - 2 + 1) → ℂ → ℝ) (q : ℂ × ℂ) : ℝ :=
+  evalHomogMom n (fun j _ => c0 j) q +
+    (q.2.re ^ 2 + q.2.im ^ 2) * evalHomogMom (n - 2) Q q
+
+/-- Angular restriction `g_n(z, θ)` of `riemannFn` on the unit circle `|p| = 1`. -/
+noncomputable def riemannGn (n : ℕ) (c0 : Fin (n + 1) → ℝ)
+    (Q : Fin (n - 2 + 1) → ℂ → ℝ) (z : ℂ) (t : ℝ) : ℝ :=
+  let u : ℂ := ⟨Real.cos t, Real.sin t⟩
+  evalHomogMom n (fun j _ => c0 j) (z, u) + evalHomogMom (n - 2) Q (z, u)
+
+/-- Normal-form homogeneous degree-`n` momentum polynomial at parameter `(A, Q_{n-4})` in Lemma 2.2. -/
+def tsarevNormalF (n : ℕ) (c A : ℂ) (Q4 : Fin (n - 4 + 1) → ℝ) (p : ℂ) : ℝ :=
+  (c * p ^ n).re + (p.re ^ 2 + p.im ^ 2) * (A * p ^ (n - 2)).re +
+    (if 4 ≤ n then (p.re ^ 2 + p.im ^ 2) ^ 2 *
+      evalHomogMom (n - 4) (fun j _ => Q4 j) (0, p) else 0)
+
+/-- Angular restriction of `tsarevNormalF` on the unit circle `|p| = 1`. -/
+noncomputable def tsarevNormalG (n : ℕ) (c A : ℂ) (Q4 : Fin (n - 4 + 1) → ℝ) (t : ℝ) : ℝ :=
+  tsarevNormalF n c A Q4 ⟨Real.cos t, Real.sin t⟩
+
+/-- Construction predicate tying a cubic (`n = 3`) counterexample `(Λ, cF)` on `𝕋²_hex` to its
+input profile `g` and perturbation amplitude `ε`: real-analytic `D_6`-invariant metric,
+real-analytic homogeneous cubic first integral whose signed Riemann invariants equal
+`1 + ε Re(g(ξ_i(z)))` along real-analytic `Γ_hex`-equivariant hodograph coordinates `ξ`
+within `π/2` of the flat hexagonal projections, satisfying properties (1)--(4) of Theorem 1.1. -/
+def IsCubicCounterexampleFor (g : ℂ → ℂ) (ε : ℝ)
+    (Λ : ConformalFactor GammaHex) (cF : Fin 4 → ℂ → ℝ) : Prop :=
+  AnalyticOnNhd ℝ Λ Set.univ ∧
+  IsD6Invariant Λ.toFun ∧
+  (∀ j, AnalyticOnNhd ℝ (cF j) Set.univ ∧ IsLatticePeriodic GammaHex (cF j)) ∧
+  let F : ℂ × ℂ → ℝ := evalHomogMom 3 cF
+  -- Profile & amplitude binding via the recovered Riemann invariants `1 + ε g(ξ_i)`
+  (∃ (ξ : ℂ → Fin 3 → ℝ) (θ : Fin 3 → ℂ → ℝ),
+    (∀ i, AnalyticOnNhd ℝ (fun z => ξ z i) Set.univ) ∧
+    (∀ z, ξ (z + GammaHex.e1) = ![ξ z 0 + 2 * Real.pi, ξ z 1, ξ z 2 - 2 * Real.pi]) ∧
+    (∀ z, ξ (z + GammaHex.e2) = ![ξ z 0 + 2 * Real.pi, ξ z 1 - 2 * Real.pi, ξ z 2]) ∧
+    (∀ z, |ξ z 0 - z.re| < Real.pi / 2 ∧
+          |ξ z 1 - (-(1 / 2 : ℝ) * z.re + (Real.sqrt 3 / 2) * z.im)| < Real.pi / 2 ∧
+          |ξ z 2 - (-(1 / 2 : ℝ) * z.re - (Real.sqrt 3 / 2) * z.im)| < Real.pi / 2) ∧
+    (∀ z, ∀ i : Fin 3,
+      let g3z : ℝ → ℝ := fun t => F (z, (Real.sqrt (Λ z) : ℂ) * Complex.exp ((t : ℂ) * Complex.I))
+      let sgn : ℝ := if i = 0 then 1 else -1
+      deriv g3z (θ i z) = 0 ∧ sgn * g3z (θ i z) = 1 + ε * (g (ξ z i)).re)) ∧
+  -- (1) homogeneous cubic first integral functionally independent of H
+  IsFirstIntegral Λ F ∧
+  (∀ E > 0, FunctionallyIndependentOnEnergy Λ F E) ∧
+  -- (2) non-flat: K takes both signs
+  (∃ zpos, 0 < gaussianCurvature Λ zpos) ∧
+  (∃ zneg, gaussianCurvature Λ zneg < 0) ∧
+  -- (3) no nonzero Killing field (no nontrivial C¹ linear integral)
+  (∀ a b : ℂ → ℝ, ContDiff ℝ 1 a → ContDiff ℝ 1 b →
+    IsLatticePeriodic GammaHex a → IsLatticePeriodic GammaHex b →
+    IsFirstIntegral Λ (fun q => a q.1 * q.2.re + b q.1 * q.2.im) →
+    (∀ z, a z = 0) ∧ (∀ z, b z = 0)) ∧
+  -- (4) every C¹ polynomial integral of degree ≤ 2 is c₂ H + c₀
+  (∀ P : C1MomPoly 2 GammaHex, IsFirstIntegral Λ P.eval →
+    ∃ c2 c0 : ℝ, ∀ z p, P.eval (z, p) = c2 * Hamiltonian Λ (z, p) + c0)
+
+/-- Construction predicate tying a quartic (`n = 4`) counterexample `(Λ, cF)` on `𝕋²_sq` to its
+input profiles `(gA, gB)` and amplitude `ε`, satisfying properties (1)--(3) of Theorem 1.2. -/
+def IsQuarticCounterexampleFor (gA gB : ℂ → ℂ) (ε : ℝ)
+    (Λ : ConformalFactor GammaSq) (cF : Fin 5 → ℂ → ℝ) : Prop :=
+  AnalyticOnNhd ℝ Λ Set.univ ∧
+  IsD4Invariant Λ.toFun ∧
+  (∀ j, AnalyticOnNhd ℝ (cF j) Set.univ ∧ IsLatticePeriodic GammaSq (cF j)) ∧
+  let F : ℂ × ℂ → ℝ := evalHomogMom 4 cF
+  -- Profile & amplitude binding via the recovered Riemann invariants
+  (∃ (ξ : ℂ → Fin 4 → ℝ) (θ : Fin 4 → ℂ → ℝ),
+    (∀ i, AnalyticOnNhd ℝ (fun z => ξ z i) Set.univ) ∧
+    (∀ z, ξ (z + GammaSq.e1) =
+      ![ξ z 0, ξ z 1 + 2 * Real.pi, ξ z 2 + Real.sqrt 2 * Real.pi, ξ z 3 + Real.sqrt 2 * Real.pi]) ∧
+    (∀ z, ξ (z + GammaSq.e2) =
+      ![ξ z 0 + 2 * Real.pi, ξ z 1, ξ z 2 - Real.sqrt 2 * Real.pi, ξ z 3 + Real.sqrt 2 * Real.pi]) ∧
+    (∀ z, |ξ z 0 - z.im| < Real.pi / 2 ∧
+          |ξ z 1 - z.re| < Real.pi / 2 ∧
+          |ξ z 2 - ((z.re - z.im) / Real.sqrt 2)| < Real.pi / 2 ∧
+          |ξ z 3 - ((z.re + z.im) / Real.sqrt 2)| < Real.pi / 2) ∧
+    (∀ z, ∀ i : Fin 4,
+      let g4z : ℝ → ℝ := fun t => F (z, (Real.sqrt (Λ z) : ℂ) * Complex.exp ((t : ℂ) * Complex.I))
+      let sgn : ℝ := if (i = 0 ∨ i = 1) then 1 else -1
+      let target : ℝ :=
+        if (i = 0 ∨ i = 1) then 1 + ε * (gA (ξ z i)).re
+        else 1 + ε * (gB (Real.sqrt 2 * ξ z i)).re
+      deriv g4z (θ i z) = 0 ∧ sgn * g4z (θ i z) = target)) ∧
+  IsFirstIntegral Λ F ∧
+  (∀ E > 0, FunctionallyIndependentOnEnergy Λ F E) ∧
+  (∃ zpos, 0 < gaussianCurvature Λ zpos) ∧
+  (∃ zneg, gaussianCurvature Λ zneg < 0) ∧
+  (∀ P : C1MomPoly 3 GammaSq, IsFirstIntegral Λ P.eval →
+    ∃ c2 c0 : ℝ, ∀ z p, P.eval (z, p) = c2 * Hamiltonian Λ (z, p) + c0)
+
+/-- Construction predicate tying a sextic (`n = 6`) counterexample `(Λ, cF)` on `𝕋²_hex` to its
+input profiles `(gA, gB)` and amplitude `ε`, satisfying properties (1)--(3) of Theorem 1.3. -/
+def IsSexticCounterexampleFor (gA gB : ℂ → ℂ) (ε : ℝ)
+    (Λ : ConformalFactor GammaHex) (cF : Fin 7 → ℂ → ℝ) : Prop :=
+  AnalyticOnNhd ℝ Λ Set.univ ∧
+  IsD6Invariant Λ.toFun ∧
+  (∀ j, AnalyticOnNhd ℝ (cF j) Set.univ ∧ IsLatticePeriodic GammaHex (cF j)) ∧
+  let F : ℂ × ℂ → ℝ := evalHomogMom 6 cF
+  -- Profile & amplitude binding via the recovered Riemann invariants
+  (∃ (ξ : ℂ → Fin 6 → ℝ) (θ : Fin 6 → ℂ → ℝ),
+    let TA : ℝ := 2 * Real.pi
+    let TB : ℝ := 2 * Real.pi / Real.sqrt 3
+    (∀ i, AnalyticOnNhd ℝ (fun z => ξ z i) Set.univ) ∧
+    (∀ z, ξ (z + GammaHex.e1) =
+      ![ξ z 0 + TA, ξ z 1, ξ z 2 - TA, ξ z 3 + TB, ξ z 4 - 2 * TB, ξ z 5 + TB]) ∧
+    (∀ z, ξ (z + GammaHex.e2) =
+      ![ξ z 0 + TA, ξ z 1 - TA, ξ z 2, ξ z 3 - TB, ξ z 4 - TB, ξ z 5 + 2 * TB]) ∧
+    (∀ z, |ξ z 0 - z.re| < Real.pi / 2 ∧
+          |ξ z 1 - (-(1 / 2 : ℝ) * z.re + (Real.sqrt 3 / 2) * z.im)| < Real.pi / 2 ∧
+          |ξ z 2 - (-(1 / 2 : ℝ) * z.re - (Real.sqrt 3 / 2) * z.im)| < Real.pi / 2 ∧
+          |ξ z 3 - z.im| < Real.pi / 2 ∧
+          |ξ z 4 - (-(Real.sqrt 3 / 2) * z.re - (1 / 2 : ℝ) * z.im)| < Real.pi / 2 ∧
+          |ξ z 5 - ((Real.sqrt 3 / 2) * z.re - (1 / 2 : ℝ) * z.im)| < Real.pi / 2) ∧
+    (∀ z, ∀ i : Fin 6,
+      let g6z : ℝ → ℝ := fun t => F (z, (Real.sqrt (Λ z) : ℂ) * Complex.exp ((t : ℂ) * Complex.I))
+      let sgn : ℝ := if (i : ℕ) < 3 then -1 else 1
+      let target : ℝ :=
+        if (i : ℕ) < 3 then 1 + ε * (gA (ξ z i)).re
+        else 1 + ε * (gB (Real.sqrt 3 * ξ z i)).re
+      deriv g6z (θ i z) = 0 ∧ sgn * g6z (θ i z) = target)) ∧
+  IsFirstIntegral Λ F ∧
+  (∀ E > 0, FunctionallyIndependentOnEnergy Λ F E) ∧
+  (∃ zpos, 0 < gaussianCurvature Λ zpos) ∧
+  (∃ zneg, gaussianCurvature Λ zneg < 0) ∧
+  (∀ P : C1MomPoly 5 GammaHex, IsFirstIntegral Λ P.eval →
+    ∃ c4 c2 c0 : ℝ, ∀ z p,
+      P.eval (z, p) = c4 * (Hamiltonian Λ (z, p)) ^ 2 + c2 * Hamiltonian Λ (z, p) + c0)
+
+end BKFTorus
