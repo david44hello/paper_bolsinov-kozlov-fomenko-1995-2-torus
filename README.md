@@ -24,3 +24,15 @@ These results (focused paper) are verified in Lean 4 using only Lean's three sta
 - `tex/expanded/` — public LaTeX source for the expanded version (`v2.00`).
 - `lean/` — Lean 4 statements and proofs of Theorems 1.1–1.3, 2.3, 5.1, and 6.1, Lemmas 2.1, 2.2, 3.1, 3.2(2), and 4.1, the existence, uniqueness, and norm bounds of Lemma 3.2(1), the lattice quasiperiodicity of Propositions 4.2, 5.2, and 6.2, the 2D Myers–Steenrod existence implication on conformal 2-tori, and supporting results (all 35 mapped declarations in `lean/` proved unconditionally from Lean's three standard axioms `propext`, `Classical.choice`, and `Quot.sound` alone, with zero custom axioms, zero external hypotheses, and zero proof holes in `lean/`). See [lean/README.md](lean/README.md), [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv), and [lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md).
 - `comparator/` — `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 35 formal declarations against `lean/`. See [comparator/README.md](comparator/README.md).
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v3`** — [`timestamps/v3/TIMESTAMP_PROOF.md`](timestamps/v3/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v3/SHA256SUMS.txt`](timestamps/v3/SHA256SUMS.txt) (43 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 16:05:27 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 16:05 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
