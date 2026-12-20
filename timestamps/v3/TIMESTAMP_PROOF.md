@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 16:05:29 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `06e717ecd5899a2fd88244e7d2b654184f1c8106529244605b68d078e6f1f9a7`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 16:05:27 UTC** (signed by DigiCert, serial `0x15B4D021644D11352C7AF9211D73489D`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 16:05 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980952 at 2026-12-20 16:21:22 UTC** (block hash `00000000000000000000c81276e5eadf28c3a0e06761091811f578b690acaba5`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -61,8 +61,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `06e717ecd5899a2fd88244e7d2b654184f1c8106529244605b68d078e6f1f9a7`) at **`2026-12-20 16:05:27 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf.tsr` certifies `Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf` (SHA-256 `f1304d2600983ee01c9194d770649451256975ba4f7710f7d3a932490d39898c`) at **`2026-12-20 16:05:27 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `06e717ecd5899a2fd88244e7d2b654184f1c8106529244605b68d078e6f1f9a7`) — **Pending Bitcoin confirmation — submitted 2026-12-20 16:05 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf.ots` certifies `Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf` (SHA-256 `f1304d2600983ee01c9194d770649451256975ba4f7710f7d3a932490d39898c`) — **Pending Bitcoin confirmation — submitted 2026-12-20 16:05 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `06e717ecd5899a2fd88244e7d2b654184f1c8106529244605b68d078e6f1f9a7`) — **Confirmed in Bitcoin block #980952 at `2026-12-20 16:21:22 UTC`** (block `00000000000000000000c81276e5eadf28c3a0e06761091811f578b690acaba5`).
+- **OpenTimestamps (`.ots`):** `Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf.ots` certifies `Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf` (SHA-256 `f1304d2600983ee01c9194d770649451256975ba4f7710f7d3a932490d39898c`) — **Confirmed in Bitcoin block #980952 at `2026-12-20 16:21:22 UTC`** (block `00000000000000000000c81276e5eadf28c3a0e06761091811f578b690acaba5`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25455359
