@@ -7,10 +7,10 @@
 - Preprints (`paper/`, `tex/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
 - Lean 4 formalization and comparator (`lean/`, `comparator/`): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
 
-## Papers (Focused `v5`, Expanded `v3`)
+## Papers (Focused `v5`, Expanded `v4`)
 
 - Focused paper (`v5`, 27 pp.): [Hexagon](https://hexagonmath.org/2612.00314) · [Zenodo (`v5`)](https://doi.org/10.5281/zenodo.25549394) · [MathPreprints](https://mathpreprints.org/QESID.PWAZV) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.24770088)
-- Expanded version (`v3`, 36 pp., its Sections 7–9 are not covered by Lean): [Hexagon](https://hexagonmath.org/2612.00313) · [Zenodo (`v3`)](https://doi.org/10.5281/zenodo.25542576) · [MathPreprints](https://mathpreprints.org/HQZQR.GXHGP) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.24770082)
+- Expanded version (`v4`, 36 pp., its Sections 7–9 are not covered by Lean): [Hexagon](https://hexagonmath.org/2612.00313) · [Zenodo (`v4`)](https://doi.org/10.5281/zenodo.25549695) · [MathPreprints](https://mathpreprints.org/HQZQR.GXHGP) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.24770082)
 - Palomar Registry entry (`PALOMAR-2026-12-04-000093`, version 1): [Palomar](https://palomar-registry.org/entry?id=PALOMAR-2026-12-04-000093&version=1)
 
 ## Lean 4 Verification
@@ -21,7 +21,7 @@ Lean 4 source: https://github.com/david44hello/paper_bolsinov-kozlov-fomenko-199
 
 - `paper/` — frozen PDF of the focused paper (`Goel_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v5.pdf`).
 - `tex/short/` — public LaTeX source for the focused paper (`v5`, `main.tex`).
-- `paper/expanded/` — expanded version (`v3`): `Goel_Expanded_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.pdf` and its LaTeX source `Goel_Expanded_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v3.tex`.
+- `paper/expanded/` — expanded version (`v4`): `Goel_Expanded_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v4.pdf` and its LaTeX source `Goel_Expanded_Bolsinov_Kozlov_Fomenko_1995_conjecture_2-torus_v4.tex`.
 - `lean/` — Lean 4 statements and proofs of Theorems 1.1–1.3, 2.3, 5.1, and 6.1, Lemmas 2.1, 2.2, 3.1, 3.2(2), and 4.1, the existence, uniqueness, and norm bounds of Lemma 3.2(1), the lattice quasiperiodicity of Propositions 4.2, 5.2, and 6.2, the 2D Myers–Steenrod existence implication on conformal 2-tori, and supporting results (all 35 mapped declarations in `lean/` proved unconditionally from Lean's three standard axioms `propext`, `Classical.choice`, and `Quot.sound` alone, with zero custom axioms, zero external hypotheses, and zero proof holes in `lean/`). See [lean/README.md](lean/README.md), [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv), and [lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md).
 - `comparator/` — `lake comparator` challenge ([comparator/Challenge.lean](comparator/Challenge.lean)) and configuration ([comparator/comparator.json](comparator/comparator.json)) comparing all 35 formal declarations against `lean/`. See [comparator/README.md](comparator/README.md).
 
